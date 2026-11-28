@@ -15,5 +15,7 @@
   "grasp_frame_verified": false,
   "human_review": "pending",
   "default_anchored_plan_unchanged": true,
-  "default_anchored_plan_sha256": "d959421d8cfdc8f0fcae3eeca1ee10b3fa5571cf9e2abd091c42bb69382a157e"
+  "default_anchored_plan_sha256": "d959421d8cfdc8f0fcae3eeca1ee10b3fa5571cf9e2abd091c42bb69382a157e",
+  "grasp_pose_review": "preferred_by_user",
+  "review_feedback": "review_feedback.json"
 }

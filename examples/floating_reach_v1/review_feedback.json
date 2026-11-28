@@ -1,0 +1,12 @@
+{
+  "date": "2026-11-28",
+  "source": "project_owner_conversation",
+  "scope": "grasp pose shown in floating_reach_v1/reach_02",
+  "grasp_pose_review": "preferred_by_user",
+  "feedback": "The user finds this grasp pose much better than the earlier poses.",
+  "next_repair_constraint": "Preserve the preferred shoulder/elbow configuration and make local corrections from measured pose and velocity. Recheck the swept hand and balance.",
+  "whole_motion_review": "not_assessed_by_this_feedback",
+  "grasp_frame_verified": false,
+  "manipulation_success": false,
+  "reviewed_video_sha256": "39fffbbb175898b0fb6723120fcba0dfa21a8196a24fb20f2d1f49d7821d199f"
+}

@@ -65,7 +65,10 @@ starts 3 cm farther from the table; the original crouched pose intersected the
 table edge. It is not a matched-reset comparison with the anchored episode.
 The diners are held at an observed snapshot for this isolated test. Food placement
 is corrected only on collision-disabled decoration during rendering. Playback is
-1× with whole-body and arm views. Naturalness remains subject to human review.
+1× with whole-body and arm views. On 2026-11-28, the user preferred this grasp
+pose over the earlier versions. Preserve this shoulder/elbow configuration during
+local alignment repairs. Whole-motion acceptance and physical grasp validation
+remain pending; see [the scoped feedback](../examples/floating_reach_v1/review_feedback.json).
 
 ## Reproduce a geometry proposal and run a bounded study
 

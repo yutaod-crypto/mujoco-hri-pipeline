@@ -10,6 +10,10 @@ Balance, position tracking, contact checks and exact issued-torque replay passed
 Diners are fixed at an observed snapshot; dynamic HRI coordination was not tested.
 The crouched reset starts 3 cm farther back than the anchored example.
 
+**Pose feedback (2026-11-28):** the user prefers this grasp pose. Preserve its
+shoulder/elbow configuration during local alignment corrections.
+[Recorded feedback and scope](review_feedback.json).
+
 - `report.json`: frozen physical reach result; does not claim manipulation success.
 - `replay_report.json`: 1,300 commands / 13,000 physics steps, zero state error.
 - `measured_motion.json`: actual arm and pelvis movement.
