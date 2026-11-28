@@ -19,7 +19,7 @@ paths inside this clone in a temporary scene; it never modifies the archive.
 Use `python scripts/fetch_examples.py ALIAS` for core evidence, adding `--cameras`
 for the optional camera archive. It rejects changed archives, unexpected members,
 path traversal and attempts to overwrite modified local evidence. Approximately
-1.8 GB of compressed data is available in the release, separate from Git history.
+1.68 GB of compressed data is available in the release, separate from Git history.
 
 Core recordings include scene/model configuration, source snapshots, declared reset,
 pre-action state and issued commands, terminal state, event/contact evidence and

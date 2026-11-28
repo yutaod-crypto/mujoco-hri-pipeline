@@ -81,6 +81,14 @@
   "gallery_browser_check": {
     "videos_loaded": 7,
     "all_reported_expected_duration": true,
-    "motion_visual_acceptance": "pending"
+    "motion_visual_acceptance": "pending",
+    "local_links_checked": 35,
+    "broken_links": 0
+  },
+  "github_ci": {
+    "passed": true,
+    "source_commit": "bbae7dc9254c9368225bf23b6ffddb5581a86834",
+    "url": "https://github.com/yutaod-crypto/mujoco-hri-pipeline/actions/runs/46110612931",
+    "initial_failure": "Runner lacked EGL system libraries; corrected in the source commit above."
   }
 }
