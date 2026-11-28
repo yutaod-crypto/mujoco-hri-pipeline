@@ -52,7 +52,8 @@ comparison metrics and the original baseline prefix. `files_sha256.json` binds t
 original replay inputs; the download manifest additionally covers package extras.
 The camera archive contains 175 frames per camera at 10 Hz, state indices and
 simulation timestamps. Segmentation channels are MuJoCo object ID and object type,
-with -1 background. `T_world_from_camera_optical` maps optical +X right, +Y down,
+with -1 background. Background depth may equal the far plane; mask it using
+the background segmentation value. `T_world_from_camera_optical` maps optical +X right, +Y down,
 +Z forward into world coordinates; depth is metres along the optical axis.
 Decorative food positions are exported separately from unchanged physics geometry.
 
