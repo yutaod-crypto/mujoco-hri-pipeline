@@ -1,0 +1,57 @@
+{
+  "candidate_eligible": true,
+  "phases": [
+    {
+      "candidate_eligible": true,
+      "checks": {
+        "solver_converged": true,
+        "palm_corridor": true,
+        "elbow_bend": true,
+        "upper_arm_elevation": true,
+        "elbow_corridor": true,
+        "endpoints_preserved": true
+      },
+      "max_palm_route_error_m": 0.0162880747392003,
+      "max_elbow_route_error_m": 0.034181522462097685,
+      "minimum_elbow_bend_deg": 58.48585846746731,
+      "maximum_upper_arm_elevation_deg": 95.82355067623976,
+      "maximum_wrist_deg": 79.99999999999999,
+      "evaluations": 33,
+      "physical_admission": false,
+      "human_naturalness_acceptance": false,
+      "phase": "left_ready",
+      "side": "left",
+      "before_path": {
+        "length_m": 0.6017144365163857,
+        "chord_m": 0.17004698318160993,
+        "length_to_chord": 3.5385187391049184,
+        "excess_length_m": 0.43166745333477574,
+        "maximum_distance_from_segment_m": 0.2341553384847536
+      },
+      "after_path": {
+        "length_m": 0.1756611382643154,
+        "chord_m": 0.17004698318160993,
+        "length_to_chord": 1.0330153171650776,
+        "excess_length_m": 0.005614155082705463,
+        "maximum_distance_from_segment_m": 0.011367741632562751
+      }
+    }
+  ],
+  "physical_admission": false,
+  "artifact_sha256": {
+    "turn_plan.json": "5c3041c0295f585b9db9bf2ac5147050727becb04d84f575856797798387ae4b",
+    "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+    "motion_intents.json": "0b877abb5da3a44830ae51d230167320077ea740b95587f8b4fe200e34b45ed4"
+  },
+  "source_sha256": {
+    "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+    "turn_plan.json": "a3b050fdbd0ec253a011654e7ecc6e0121dc3c10a3771c034edffc9b56e81716"
+  },
+  "timing": {
+    "method": "same controller quintic, duration bounded using each interpolated joint interval derivative",
+    "old_duration_s": 6.094,
+    "duration_s": 9.784,
+    "planned_peak_arm_speed_limit_rad_s": 0.85,
+    "geometry_changed": false
+  }
+}

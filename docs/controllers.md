@@ -50,3 +50,9 @@ Other scripts retain development utilities and rejected search approaches. They 
 not a universal task API. In particular, the checkpoint CLI expects a separately
 prepared study/runtime/admission ledger, and the old review builders are not the
 public release gallery generator. Do not invoke them blindly against release data.
+
+Experimental motion design and the paired local pickup use separate entrypoints:
+`prepare_motion_comparison.py`, `h103_design_motion.py --phase left_ready:left`,
+`fetch_motion_comparison.py` and `replay_motion_comparison.py`.
+See [the design guide](motion_design.md) for their bounded scope and commands.
+They do not replace `run_example.py plate` or the pinned verified runtime.

@@ -61,7 +61,10 @@ def save_checkpoint(path,env,controller,provenance):
 def compatible_suffix(old,new,index):
     # Global grasp/model assumptions remain fixed. Changed past/current phases
     # require an earlier checkpoint, even if their endpoint happens to match.
-    if digest({k:v for k,v in old.items()if k not in ('phases','path')})!=digest({k:v for k,v in new.items()if k not in ('phases','path')}):return False
+    # Admission annotations are not read by JointPlateSequence. They may bind a
+    # new future-path design without changing the already replayed prefix.
+    metadata={'phases','path','motion_design','motion_quality_gate'}
+    if digest({k:v for k,v in old.items()if k not in metadata})!=digest({k:v for k,v in new.items()if k not in metadata}):return False
     old_prefix=old['phases'][:index+1];new_prefix=new['phases'][:index+1]
     if digest(old_prefix)!=digest(new_prefix):return False
     names={p['name']for p in old_prefix}

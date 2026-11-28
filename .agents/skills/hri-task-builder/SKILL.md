@@ -32,6 +32,13 @@ object-relative contact frames, shoulder/elbow/torso posture and finger shape. K
 wrist adjustment and fallback available. Test full loaded paths, including inactive
 fingers, both arms, utensils, placement and withdrawal; endpoint IK is insufficient.
 
+Before connecting IK endpoints, read `docs/motion_design.md`. Choose compatible
+waiting/grasp/receiving postures, then specify palm AND torso-relative elbow routes.
+Do not substitute detour audits for motion design. Preserve bounded wrist fallback,
+but record its cost. A short hand path with more wrist bend or longer duration is
+not automatically more natural. Compare measured data from the same initial state.
+A local `allowed_stop_phase` admission cannot authorize a full or longer execution.
+
 Lower or withdraw idle arms to a nearby clear posture. Check reset/rejoining paths,
 including both arms during torso turns. Do not teleport the base/cart to simulate
 mobile repositioning: the released robot is anchored. Naturalness claims require

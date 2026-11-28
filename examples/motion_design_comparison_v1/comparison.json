@@ -1,0 +1,104 @@
+{
+  "passed": true,
+  "scope": "Paired pregrasp approach and physical pickup only; one nominal start, no new full handover or locomotion result",
+  "changed_phase": "left_ready",
+  "checks": {
+    "same_scene": true,
+    "same_start_state": true,
+    "new_local_trial_passed": true,
+    "new_fresh_control_replay": true,
+    "no_forbidden_contacts": true,
+    "plate_lifted": true,
+    "plate_not_table_supported": true,
+    "plate_tilt_below_12_deg": true,
+    "contact_force_below_25_n": true
+  },
+  "initial_state_errors": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl_before_command": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "metrics": {
+    "baseline": {
+      "phase": "left_ready",
+      "phase_start_s": 17.959999999998967,
+      "phase_end_s": 24.220000000006618,
+      "duration_s": 6.2600000000076506,
+      "hand_path": {
+        "length_m": 0.6030749919639036,
+        "chord_m": 0.16977054383642468,
+        "length_to_chord": 3.5522946344860116,
+        "excess_length_m": 0.4333044481274789,
+        "maximum_distance_from_segment_m": 0.23463564726429897
+      },
+      "minimum_elbow_bend_deg": 58.5151389677447,
+      "maximum_upper_arm_elevation_deg": 95.7495341076103,
+      "peak_wrist_pitch_yaw_deg": 41.2455264125461,
+      "peak_arm_speed_rad_s": 0.7964881802963141,
+      "joint_acceleration_rms_rad_s2": 0.15177474639620084,
+      "peak_palm_speed_m_s": 0.16415373599270994,
+      "state_count": 314,
+      "clip_start_s": 17.939999999998943,
+      "clip_end_s": 31.640000000015686,
+      "clip_state_count": 686
+    },
+    "new": {
+      "phase": "left_ready",
+      "phase_start_s": 17.959999999998967,
+      "phase_end_s": 27.92000000001114,
+      "duration_s": 9.960000000012172,
+      "hand_path": {
+        "length_m": 0.17642506037148925,
+        "chord_m": 0.1699203940040504,
+        "length_to_chord": 1.0382806690483768,
+        "excess_length_m": 0.006504666367438849,
+        "maximum_distance_from_segment_m": 0.014854728092131553
+      },
+      "minimum_elbow_bend_deg": 58.4899460361552,
+      "maximum_upper_arm_elevation_deg": 95.78281321436958,
+      "peak_wrist_pitch_yaw_deg": 79.98686700581065,
+      "peak_arm_speed_rad_s": 0.8322634380320473,
+      "joint_acceleration_rms_rad_s2": 0.20294506966611547,
+      "peak_palm_speed_m_s": 0.043468541035506056,
+      "state_count": 499,
+      "clip_start_s": 17.939999999998943,
+      "clip_end_s": 35.36000000000829,
+      "clip_state_count": 872
+    }
+  },
+  "delta": {
+    "hand_path_reduction_percent": 70.74575090620753,
+    "duration_change_s": 3.700000000004522,
+    "wrist_bend_change_deg": 38.74134059326455
+  },
+  "physical": {
+    "audit_rows": 17440,
+    "forbidden_contacts": 0,
+    "peak_force_n": 13.844179305976493,
+    "terminal_plate_lift_m": 0.12498841395580618,
+    "terminal_plate_tilt_deg": 3.46476723415541
+  },
+  "limitations": [
+    "Local checkpoint continuation, not a from-reset task execution",
+    "One nominal comparison; not a success-rate or generalization claim",
+    "Shorter approach uses more wrist bend and takes longer; not an overall naturalness improvement",
+    "Receiver preparation, carrying posture and withdrawal still require redesign"
+  ],
+  "human_review": "pending",
+  "artifact_sha256": {
+    "baseline": {
+      "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+      "trajectory.h5": "f43748a1a75f3bdb9012ca14f3732e245e3ab53576f3a1092684950ee195e419",
+      "actions.json": "b1a9d7cba7ee4b7ff47af6ecfe800457e29f18aef238d884f366f3867ed5a80e",
+      "measurements.json": "e2cb0d2fbb0ad05b15ca517d337659e482899c037f7f27dadf32cc01ed86f735"
+    },
+    "new": {
+      "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+      "trajectory.h5": "7a25c878252d055c5632681144d6419e1a38c352911847327e0f7ee7f2b289e3",
+      "actions.json": "caa6ffc51f0ce944346ae7f5f6d72cd932496058b9b503ce172128024480620a",
+      "measurements.json": "01f1187afa3a7d4ef093e22a4ccf39b2396dca5dd0d8a2ce785680b2cbdc8bee"
+    }
+  }
+}

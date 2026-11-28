@@ -19,8 +19,8 @@ def sha(path):
     return h.hexdigest()
 
 
-def fetch(name, cameras=False, local_archives=None):
-    manifest = json.loads((ROOT / 'examples/manifest.json').read_text())
+def fetch(name, cameras=False, local_archives=None, *, manifest_path=None):
+    manifest = json.loads((manifest_path or ROOT / 'examples/manifest.json').read_text())
     example = manifest['examples'][name]
     for kind in ('core', 'cameras') if cameras else ('core',):
         part = example['parts'].get(kind)

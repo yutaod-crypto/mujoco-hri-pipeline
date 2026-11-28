@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "scope": "Media/export integrity; physical validity is checked separately",
+  "video": {
+    "frames": 219,
+    "fps": 12.5,
+    "duration_s": 17.52,
+    "playback_speed": 1.0
+  },
+  "camera_hz": 10,
+  "camera_checks": {
+    "robot_head": {
+      "frames": 175,
+      "rgb_shape": [
+        175,
+        240,
+        320,
+        3
+      ],
+      "depth_range_m": [
+        0.08236844837665558,
+        2.334989547729492
+      ],
+      "segmentation": "MuJoCo object ID, object type; background -1",
+      "calibration_valid": true
+    },
+    "left_wrist": {
+      "frames": 175,
+      "rgb_shape": [
+        175,
+        240,
+        320,
+        3
+      ],
+      "depth_range_m": [
+        0.07160478085279465,
+        143.20584106445312
+      ],
+      "segmentation": "MuJoCo object ID, object type; background -1",
+      "calibration_valid": true
+    },
+    "right_wrist": {
+      "frames": 175,
+      "rgb_shape": [
+        175,
+        240,
+        320,
+        3
+      ],
+      "depth_range_m": [
+        0.13197191059589386,
+        2.278188943862915
+      ],
+      "segmentation": "MuJoCo object ID, object type; background -1",
+      "calibration_valid": true
+    }
+  },
+  "food_visual_ground_truth_separate": true
+}

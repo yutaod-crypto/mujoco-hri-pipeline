@@ -1,0 +1,24 @@
+{
+  "scope": "Paired pregrasp approach and physical pickup only; one nominal start, no new full handover or locomotion result",
+  "playback_speed": 1.0,
+  "fps": 12.5,
+  "frames": 219,
+  "camera_frames": 175,
+  "camera_hz": 10,
+  "camera_names": [
+    "robot_head",
+    "left_wrist",
+    "right_wrist"
+  ],
+  "complete_handover": false,
+  "human_review": "pending",
+  "artifact_sha256": {
+    "comparison.json": "8a58e38f2a14f1cecf6fe20e667368f229cb614ad575a1920c566baee0dcf006",
+    "reach_comparison.mp4": "abdd26cab0d3b5fe4770ca0c203916c08b132df589d6136f76b7cf2e8f594349",
+    "frame_map.json": "f991ba04f7973b48953f430c52af8f83b1e008f82b2ec138795cbed8c258908b",
+    "robot_cameras.h5": "7c25ed5c6a32c2a6648c006a6259f74ac51858c8bdbe3d353c9db5e0e6695604",
+    "presentation.json": "7db1921e1f0dcd7185b7e03307bf9badb04315e319a53fca090abf4e1c1e923d",
+    "export_audit.json": "85790631b1aef3b93cc3b0cdb89538fa7c5ce8340230f660eeb9858ab6536ace",
+    "food_visual_ground_truth.h5": "84d5dd56fe450d94a4282afab56d32d74d63aa5e8584429b6bc3ab021288ecf5"
+  }
+}

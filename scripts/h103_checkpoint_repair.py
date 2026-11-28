@@ -28,7 +28,7 @@ def build(episode,study,out,target):
  changed=check_runtime(episode,study);env,_=setup_function(study)(episode,False,True);plan=json.loads((episode/'turn_plan.json').read_text());policy=JointPlateSequence(plan)
  actions=json.loads((episode/'actions.json').read_text());measurements=json.loads((episode/'measurements.json').read_text());maximum=0.;started=time.monotonic()
  with h5py.File(episode/'trajectory.h5')as f:
-  times=f['time'][:];stop=int(np.searchsorted(times,target))
+  times=f['time'][:];stop=int(np.argmin(abs(times-target)))
   if stop<=0 or stop>=len(times)or abs(times[stop]-target)>1e-7:raise ValueError('Checkpoint time must match an archived pre-action state before failure')
   for i in range(stop+1):
    for name in ('qpos','qvel','ctrl','mocap_pos','mocap_quat'):
@@ -46,9 +46,14 @@ def build(episode,study,out,target):
 
 def resume(study,checkpoint,out,stop_phase,max_seconds,allow_suffix_edit=False):
  ledger_path=study/'local_attempts.json';ledger=json.loads(ledger_path.read_text());
+ if json.loads((study/'turn_plan.json').read_text()).get('motion_design',{}).get('required'):
+  from hri_benchmark.natural_reach import validate_motion_design
+  validate_motion_design(study,json.loads((study/'turn_plan.json').read_text()))
  if allow_suffix_edit:
   admission=json.loads((study/'turn_admission.json').read_text())
   if not admission['passed']:raise ValueError('Changed suffix requires passing geometry admission')
+  from hri_benchmark.natural_reach import validate_admission_scope
+  validate_admission_scope(admission,stop_phase)
   for name,expected in admission['artifact_sha256'].items():
    if hashlib.sha256((study/name).read_bytes()).hexdigest()!=expected:raise ValueError('Stale suffix admission: '+name)
   for name,expected in admission.get('runtime_sha256',{}).items():
@@ -57,7 +62,10 @@ def resume(study,checkpoint,out,stop_phase,max_seconds,allow_suffix_edit=False):
  out.mkdir(parents=True,exist_ok=False);setup=setup_function(study);env,_=setup(study,True,True);plan=json.loads((study/'turn_plan.json').read_text());policy=JointPlateSequence(plan);restored=restore_checkpoint(checkpoint,env,policy,allow_suffix_edit=allow_suffix_edit);start=float(env.data.time)
  ledger['attempts'].append(dict(path=str(out.relative_to(ROOT)),checkpoint=str(checkpoint.relative_to(ROOT)),start_time_s=start,stop_phase=stop_phase,max_seconds=max_seconds));ledger_path.write_text(json.dumps(ledger,indent=2))
  for name in ('scene.xml','scene.json','turn_plan.json','plan.json'):shutil.copy2(study/name,out/name)
- shutil.copytree(study/'runtime',out/'source/runtime');shutil.copy2(Path(__file__),out/'source/h103_checkpoint_repair.py')
+ if plan.get('motion_design',{}).get('required'):
+  for name in ('design_report.json','motion_intents.json'):shutil.copy2(study/name,out/name)
+ shutil.copytree(study/'runtime',out/'source/runtime');shutil.copy2(Path(__file__),out/'source/h103_checkpoint_repair.py');shutil.copy2(study/'scripts/h103_bimanual_trial.py',out/'source/h103_bimanual_trial.py')
+ (out/'source_sha256.json').write_text(json.dumps({str(p.relative_to(out/'source')):hashlib.sha256(p.read_bytes()).hexdigest()for p in sorted((out/'source').rglob('*.py'))},indent=2))
  (out/'execution.json').write_text(json.dumps(dict(scope='checkpoint local diagnostic',from_reset=False,full_task_success=False,start_time_s=start,checkpoint=str(checkpoint.relative_to(ROOT)),checkpoint_manifest=json.loads((checkpoint/'manifest.json').read_text()),initial_source=restored['provenance'],stop_phase=stop_phase),indent=2))
  guard=SweptHumanClearance.compile(env,[r for r in plan['path']if r['phase']in env.shared_spec['swept_entry_phases']]);records=[];actions=[];measurements=[];forbidden=[];maximum=dict(force_n=0.,arm_speed_rad_s=0.,hand_speed_rad_s=0.,protected_displacement_m=0.);error=None;passed=False;last_phase=policy.phase;checkpoint_phase=None
  with gzip.open(out/'physics_audit.jsonl.gz','wt')as audit:

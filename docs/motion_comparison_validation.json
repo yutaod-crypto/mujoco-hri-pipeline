@@ -1,0 +1,48 @@
+{
+  "study": "motion-design-v1",
+  "date": "2026-11-28",
+  "scope": "Experimental trajectory design and verified local approach/pickup comparison",
+  "controller_promoted": false,
+  "full_task_success": false,
+  "naturalness_accepted": false,
+  "tests": {
+    "passed": 191,
+    "skipped": 1,
+    "seconds": 30.5,
+    "skip_reason": "Historical omitted human recording; existing release skip"
+  },
+  "assets": {
+    "verified_files": 152
+  },
+  "fork_contract_validation": true,
+  "portable_replay": "examples/motion_design_comparison_v1/portable_replay.json",
+  "portable_replay_maximum_state_error": 0.0,
+  "portable_replay_commands": 1769,
+  "comparison_recomputation": {
+    "passed": true,
+    "measured_metrics_exact_match": true
+  },
+  "local_archive_extraction": {
+    "passed": true,
+    "core_files": 93,
+    "camera_files": 2
+  },
+  "gallery": {
+    "local_links_passed": true,
+    "browser_video_playback_passed": true,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "duration_s": 17.52
+  },
+  "pinned_controller_changed": false,
+  "github_ci": null,
+  "limitations": [
+    "One nominal initial state",
+    "Only pregrasp trajectory redesigned",
+    "Wrist bend, duration and joint acceleration increased",
+    "Receiver/withdrawal endpoint redesign pending",
+    "Locomotion deferred"
+  ]
+}

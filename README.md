@@ -18,6 +18,20 @@ Click a preview to open the complete MP4 recording. The videos preserve the simu
 
 No robot fingertip adhesion, task-object attachment, object teleportation or inflated friction is used in these examples. The diners' incidental forks may be attached for background animation; their role is declared and their collision geometry remains active.
 
+## Experimental motion comparison
+
+[![Previous vs new pregrasp reach](docs/media/motion_comparison.jpg)](docs/media/motion_comparison.mp4)
+
+New paired data starts from the same state and compares **approach + physical pickup**.
+The hand path falls from **60.3 cm to 17.6 cm**, but wrist bend rises from **41° to 80°**
+and the reach takes **3.7 s longer**. Pickup and exact control replay pass; this is
+**not an overall naturalness improvement or a replacement full-task controller**.
+The eight verified baseline examples above remain unchanged.
+
+[Measured comparison and download commands](examples/motion_design_comparison_v1/) ·
+[Designing palm/elbow routes before IK](docs/motion_design.md) ·
+[Package verification](docs/motion_comparison_validation.json)
+
 ## Install and run
 
 Tested on Linux with Python 3.14 and MuJoCo 3.9.0. Editable installation is required because the builders use this repository's assets and task files. The pinned versions reproduce the tested environment; other compatible versions are not covered by the recorded replay evidence.
@@ -84,7 +98,7 @@ flowchart LR
     A[Reference photo or online scene references] --> B[Metric scene and task contract]
     B --> C[Robot, human meshes and collision geometry]
     C --> D[Initial object state to goal and grasp frames]
-    D --> E[IK, joint paths and scripted actor actions]
+    D --> E[Posture selection, hand and elbow routes, coordinated joints]
     E --> F[Geometry and contact screening]
     F --> G[Event-gated physical execution]
     G --> H[Independent audits and fresh command replay]
@@ -95,7 +109,7 @@ flowchart LR
 
 1. **Reference and layout.** Ask for a scene picture first. If none is provided, search for realistic scene photographs and primary dimensional references. Record scale assumptions, furniture dimensions, task regions and asset provenance. Use contrasting task objects, physical support surfaces, and views from the head and both wrists. The included dining room uses procedural furniture, photographed CC0 materials and clothed MakeHuman actors; it is not a scanned reconstruction.
 2. **Task and object states.** Define initial object pose, intended final pose/owner/support, permitted contacts, protected objects, human contribution, ordering and retreat. Separate task objects from incidental background props.
-3. **Grasp and full path.** Plan grasp points and normals in object coordinates, then fit the arm and fingers. Check palm direction and approach against human-action references. Screen pickup, loaded carry, handover, placement and withdrawal together. IK reachability alone does not establish grasp retention or collision-free execution.
+3. **Grasp and full path.** Plan grasp points and normals in object coordinates, choose compatible whole-arm postures, then design hand and elbow routes before fitting joints and fingers. Check palm direction and approach against human-action references. Screen pickup, loaded carry, handover, placement and withdrawal together. IK reachability alone does not establish grasp retention or collision-free execution.
 4. **Scripted control and coordination.** Use interpolated, rate-limited actuator commands and observed-state feedback. A shared simulation clock drives both actors. Clearance and sustained contact/load evidence trigger transitions; elapsed time or an animation finishing cannot establish success.
 5. **Repair efficiently.** Diagnose the first failed segment. Restore a compatible checkpoint with velocities, control filters, actor clock and evidence timers, then test the affected continuation. A local pass is a diagnostic. Final admission still requires one full execution from reset, independent audits and fresh replay.
 6. **Collect only validated data.** Archive all attempts locally, including failures. Export accepted examples with states/actions, object and actor poses, contact forces, event timing and calibrated cameras. Tune pauses only after physical validity, preserving necessary clearance/support dwell.

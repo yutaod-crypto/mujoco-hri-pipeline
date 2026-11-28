@@ -1,0 +1,28 @@
+{
+  "local_segment_passed": true,
+  "component_passed": false,
+  "full_task_success": false,
+  "scope": "checkpoint diagnostic only; endpoint is an observed controller transition, not full workflow evidence",
+  "start_time_s": 17.939999999998943,
+  "end_time_s": 35.380000000008245,
+  "duration_s": 17.440000000009302,
+  "stop_phase": "left_carry",
+  "terminal_phase": "left_carry",
+  "controller_failure": null,
+  "exception": null,
+  "maxima": {
+    "force_n": 13.844179305976493,
+    "arm_speed_rad_s": 0.8542956871269971,
+    "hand_speed_rad_s": 0.4941675376430775,
+    "protected_displacement_m": 0.0010885092569791908
+  },
+  "forbidden_contacts": [],
+  "human_review": "pending",
+  "artifact_sha256": {
+    "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+    "trajectory.h5": "7a25c878252d055c5632681144d6419e1a38c352911847327e0f7ee7f2b289e3",
+    "actions.json": "caa6ffc51f0ce944346ae7f5f6d72cd932496058b9b503ce172128024480620a",
+    "measurements.json": "01f1187afa3a7d4ef093e22a4ccf39b2396dca5dd0d8a2ce785680b2cbdc8bee",
+    "turn_plan.json": "5c3041c0295f585b9db9bf2ac5147050727becb04d84f575856797798387ae4b"
+  }
+}

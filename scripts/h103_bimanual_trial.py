@@ -44,7 +44,12 @@ def prefix_screen(source,scope):
 
 def run(source,out,scope,effort,turn=False):
  source=Path(source).resolve();out=Path(out).resolve()
+ if turn and json.loads((source/'turn_plan.json').read_text()).get('motion_design',{}).get('required'):
+  from hri_benchmark.natural_reach import validate_motion_design
+  validate_motion_design(source,json.loads((source/'turn_plan.json').read_text()))
  screen=json.loads((source/'turn_admission.json').read_text()) if turn else prefix_screen(source,scope)
+ from hri_benchmark.natural_reach import validate_admission_scope
+ validate_admission_scope(screen)
  if not screen['passed']:raise ValueError('Geometry screen rejected component: '+json.dumps(screen))
  ledger_path=source/'attempts.json';ledger=json.loads(ledger_path.read_text()) if ledger_path.exists() else dict(physical_trial_budget=2,replay_budget=2,attempts=[])
  if len(ledger['attempts'])>=ledger['physical_trial_budget']:raise ValueError('Physical trial budget exhausted')
@@ -52,6 +57,8 @@ def run(source,out,scope,effort,turn=False):
  for n in ('scene.xml','scene.json','plan.json','screen.json','geometry_path.json',('turn_admission.json' if turn else 'screen_'+scope+'_with_wrench.json')):shutil.copy2(source/n,out/n)
  ledger['attempts'].append(dict(path=str(out.relative_to(ROOT)),scope=scope,started_at_ns=time.time_ns(),effort_n=effort));ledger_path.write_text(json.dumps(ledger,indent=2))
  
+ if turn and json.loads((source/'turn_plan.json').read_text()).get('motion_design',{}).get('required'):
+  for n in ('design_report.json','motion_intents.json'):shutil.copy2(source/n,out/n)
  if turn:
   for n in ('turn_plan.json','turn_screen.json','turn_admission.json'):shutil.copy2(source/n,out/n)
  env,plan=setup(out,turn=turn);m,d=env.model,env.data;controller=JointPlateSequence(json.loads((out/'turn_plan.json').read_text()),effort) if turn else PlateSequence(plan,scope,effort)

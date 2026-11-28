@@ -7,10 +7,13 @@ verification and human visual acceptance are distinct; the latter remains pendin
 
 The plate example waits for a measured human-path clearance window, uses the left
 hand for pickup, transfers load to the right, and places the plate on the cart.
-Its baseline is still wrist-heavy. The proposed shoulder/elbow/torso posture repair
-passed a local pickup diagnostic but failed the local receiver closure due to finger
-self-contact and insufficient opposing support. It is not shipped as a verified
-replacement and is not shown as a successful example.
+Its baseline is still wrist-heavy. A later whole-transfer development recording
+passed physical/replay checks but retained side swings and stretches. The latest
+[paired local approach/pickup study](../examples/motion_design_comparison_v1/) uses
+explicit hand/elbow routes: the palm path is shorter, but the wrist bends more and
+the motion is slower. Local pickup and replay pass; neither the full route proposal
+nor an overall naturalness improvement is verified. The pinned controller remains
+unchanged and the comparison is labeled separately from the successful-task gallery.
 
 The checkpoint SDK supports exact deterministic plate continuation and rejects
 incompatible model, human configuration or trajectory changes. Its tests verify
