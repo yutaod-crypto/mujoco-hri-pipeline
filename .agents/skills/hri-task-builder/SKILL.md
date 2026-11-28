@@ -82,3 +82,26 @@ held at their targets before enabling more joints. Keep axial roll separate from
 wrist pitch/yaw bending. Validate the actual task frame, joint range and swept hand;
 record a reason before recruiting the upper arm. Joint-limit compliance is not
 human-like motion. See the joint-role correction in `docs/motion_design.md`.
+
+For reaching, establish a shoulder/elbow transport reference from the action and
+human evidence before solving hand alignment. Keep a comfortable elbow bend and
+direction; overlap wrist alignment and finger preshaping instead of imposing a
+wrist-first reach or sequential pauses. `try_wrist_roll` is for isolated orientation
+changes. `h103_design_reach.py` is the small experimental plate adapter; it does not
+retarget human motion or repair later transfer joins. Run admission and physical
+continuation with the study's frozen runtime first on `PYTHONPATH`, then replay and
+review. See the short workflow in `docs/motion_design.md`.
+
+For new tasks, use the shared `scripts/arm_motion.py plan REQUEST --output OUT`
+and `sample PLAN --time SECONDS` interface for free reach, empty-hand retreat and
+isolated palm flip. Map the robot's joint roles, reference posture, task frame,
+finger preshape and collision partners explicitly; do not copy H1-03 joint angles
+or rewrite its interpolation in each adapter. Read `docs/arm_planning.md` for the
+request schema and controller handoff. Proposals never grant physical admission;
+moving humans, self-collision, coupled hand limits, loaded transport and phase joins
+still require task-specific validation. Do not silently migrate pinned controllers.
+
+Current motion-review priority: correct shoulder/elbow posture, side swings and
+excessive extension. Wrist bend and roll are allowed to support a natural grasp;
+do not reject a candidate merely because it uses more wrist motion. Maintain real
+joint limits, clearance and smooth coordination, and report wrist use separately.

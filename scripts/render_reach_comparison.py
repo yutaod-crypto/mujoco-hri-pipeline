@@ -40,18 +40,26 @@ def render(baseline,candidate,output):
     # Export synchronized mounted views for the NEW local run only; baseline
     # mounted data remains in its original full recording.
     row=records['new'];indices=np.arange(0,len(row['time']),5);camera_names=('robot_head','left_wrist','right_wrist')
-    with h5py.File(out/'robot_cameras.h5','w')as f:
+    with h5py.File(out/'robot_cameras.h5','w')as f,h5py.File(out/'food_visual_ground_truth.h5','w')as food_truth:
         f['state_index']=indices;f['time']=row['time'][indices];f.attrs['clock']='Stored pre-action simulation time; mounted views at 10 Hz';f.attrs['scope']='New approach/pickup checkpoint continuation'
+        food_ids=[binding['geom_id']for binding in food.bindings]
+        food_truth['state_index']=indices;food_truth['time']=row['time'][indices];food_truth['geom_ids']=food_ids
+        food_truth.attrs['presentation']=json.dumps(food.metadata())
+        food_truth.attrs['scope']='Rendered decorative food only; collision-disabled, not physical object motion'
+        food_truth.create_dataset('position_world_m',(len(indices),len(food_ids),3),dtype='f8')
+        food_truth.create_dataset('rotation_world',(len(indices),len(food_ids),3,3),dtype='f8')
         for name in camera_names:
             g=f.create_group(name);cid=m.camera(name).id;fy=120/np.tan(np.radians(m.cam_fovy[cid])/2);g['K']=[[fy,0,159.5],[0,fy,119.5],[0,0,1]]
             for field,shape,dtype in [('rgb',(240,320,3),'u1'),('depth_m',(240,320),'f4'),('segmentation',(240,320,2),'i4'),('T_world_from_camera_optical',(4,4),'f8')]:g.create_dataset(field,(len(indices),*shape),dtype=dtype,compression='gzip',compression_opts=1)
         for j,index in enumerate(indices):
             restore('new',index)
+            food_truth['position_world_m'][j]=d.geom_xpos[food_ids]
+            food_truth['rotation_world'][j]=d.geom_xmat[food_ids].reshape(len(food_ids),3,3)
             for name in camera_names:
                 sensor.update_scene(d,camera=name,scene_option=option);g=f[name];g['rgb'][j]=sensor.render();sensor.enable_depth_rendering();g['depth_m'][j]=sensor.render();sensor.disable_depth_rendering();sensor.enable_segmentation_rendering();g['segmentation'][j]=sensor.render();sensor.disable_segmentation_rendering();cid=m.camera(name).id;T=np.eye(4);T[:3,:3]=d.cam_xmat[cid].reshape(3,3)@np.diag([1,-1,-1]);T[:3,3]=d.cam_xpos[cid];g['T_world_from_camera_optical'][j]=T
             if j%25==0:print('CAMERAS',j,'of',len(indices),flush=True)
     (out/'frame_map.json').write_text(json.dumps(frame_map,separators=(',',':')));(out/'presentation.json').write_text(json.dumps(food.metadata(),indent=2))
-    manifest=dict(scope=report['scope'],playback_speed=1.,fps=fps,frames=len(frame_map),camera_frames=len(indices),camera_hz=10,camera_names=camera_names,complete_handover=False,human_review='pending',artifact_sha256={name:hashlib.sha256((out/name).read_bytes()).hexdigest()for name in ('comparison.json','reach_comparison.mp4','frame_map.json','robot_cameras.h5','presentation.json')})
+    manifest=dict(scope=report['scope'],playback_speed=1.,fps=fps,frames=len(frame_map),camera_frames=len(indices),camera_hz=10,camera_names=camera_names,complete_handover=False,human_review='pending',artifact_sha256={name:hashlib.sha256((out/name).read_bytes()).hexdigest()for name in ('comparison.json','reach_comparison.mp4','frame_map.json','robot_cameras.h5','food_visual_ground_truth.h5','presentation.json')})
     (out/'review_manifest.json').write_text(json.dumps(manifest,indent=2));renderer.close();sensor.close();print('EXPORTED',out,flush=True)
 
 if __name__=='__main__':

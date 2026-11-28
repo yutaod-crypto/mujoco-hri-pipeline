@@ -1,0 +1,69 @@
+{
+  "schema": "hri-arm-request-v1",
+  "model": "../../tests/fixtures/arm_planning.xml",
+  "intent": "palm_flip",
+  "arm": {
+    "joints": {
+      "shoulder_pitch": "j0",
+      "shoulder_roll": "j1",
+      "shoulder_yaw": "j2",
+      "elbow": "j3",
+      "wrist_roll": "j4",
+      "wrist_pitch": "j5",
+      "wrist_yaw": "j6"
+    },
+    "frames": {
+      "palm": "palm",
+      "shoulder": "shoulder_yaw",
+      "elbow": "elbow",
+      "wrist": "wrist_roll",
+      "torso": "torso"
+    },
+    "outward_axis_torso": [
+      0,
+      1,
+      0
+    ]
+  },
+  "start_joints_rad": [
+    -0.2,
+    0.1,
+    0,
+    0.9,
+    -0.7,
+    0,
+    0
+  ],
+  "goal": {
+    "quaternion_wxyz": [
+      0.8723606152702417,
+      0.15745719494926516,
+      0.30709594139091817,
+      0.34624596960146753
+    ]
+  },
+  "reference_provenance": {
+    "kind": "engineering_fixture",
+    "description": "Small synthetic regression arm; not a human demonstration or manipulation success"
+  },
+  "posture_limits": {
+    "minimum_elbow_bend_deg": 20,
+    "maximum_elevation_deg": 95,
+    "maximum_elbow_outward_m": 0.15,
+    "maximum_wrist_bend_deg": 45
+  },
+  "collision_screen": {
+    "moving_geoms": [
+      "upper",
+      "lower",
+      "hand"
+    ],
+    "obstacle_geoms": [
+      "floor",
+      "obstacle",
+      "torso_geom"
+    ]
+  },
+  "maximum_joint_speed_rad_s": 0.75,
+  "samples": 61
+}

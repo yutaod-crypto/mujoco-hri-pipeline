@@ -20,6 +20,22 @@ No robot fingertip adhesion, task-object attachment, object teleportation or inf
 
 ## Experimental motion comparison
 
+[![Shoulder/elbow transport comparison](docs/media/reach_planning.jpg)](docs/media/reach_planning.mp4)
+
+The latest **local pickup** uses shared shoulder/elbow transport with overlapping
+wrist alignment. Pregrasp elevation falls from **96° to 62°**, and approach time
+from **6.26 s to 5.40 s**. Pickup and exact command replay pass. The priority is a
+comfortable shoulder/elbow route; wrist motion remains available for alignment.
+Joint acceleration is still higher, and visual acceptance and the later
+transfer/withdrawal repair remain pending.
+
+[Measured comparison](examples/reach_planning_v1/) ·
+[Reusable arm planning commands](docs/arm_planning.md) ·
+[Package verification](docs/arm_planning_validation.json)
+
+<details>
+<summary>Earlier palm/elbow-route experiment: shorter route, excessive wrist bend</summary>
+
 [![Previous vs new pregrasp reach](docs/media/motion_comparison.jpg)](docs/media/motion_comparison.mp4)
 
 New paired data starts from the same state and compares **approach + physical pickup**.
@@ -31,6 +47,8 @@ The eight verified baseline examples above remain unchanged.
 [Measured comparison and download commands](examples/motion_design_comparison_v1/) ·
 [Designing palm/elbow routes before IK](docs/motion_design.md) ·
 [Package verification](docs/motion_comparison_validation.json)
+
+</details>
 
 ## Install and run
 
@@ -90,6 +108,19 @@ Example request:
 > Read AGENTS.md and the HRI task-builder skill. Build a table-clearing scene from my reference photo. Put two clothed diners opposite each other and the G1 at the side. Use a free blue plate, require observed arm-path clearance before pickup, and retain physical contact/load evidence. Start with one manipulation component and a two-trial budget. Use existing scripted controllers where their assumptions match. Save checkpoints near phase boundaries, retain failures, and promote only a complete audited execution.
 
 The agent authors scene configuration and code; this is not an automatic image-to-3D reconstruction service or a universal natural-language policy generator.
+
+For new arm tasks, agents can use the shared [arm request schema and CLI](docs/arm_planning.md):
+
+```bash
+./scripts/run.sh scripts/arm_motion.py plan examples/arm_requests/reach.json --output experiments/arm_proposal
+./scripts/run.sh scripts/arm_motion.py sample experiments/arm_proposal/plan.json --time 1.0
+```
+
+The request names the robot's joints, reference posture, goal frame, finger shape
+and collision partners. The same API handles reaching, empty-hand retreat and an
+isolated palm flip. These commands produce proposals and actuator targets; task
+controllers retain contact/support gates and physical validation. The shipped small
+arm requests are regression examples, not additional successful manipulation tasks.
 
 ## How scenes and actions are constructed
 

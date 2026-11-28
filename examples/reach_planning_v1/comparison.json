@@ -1,0 +1,210 @@
+{
+  "passed": true,
+  "scope": "Paired pregrasp approach and physical pickup only; one nominal start, no new full handover or locomotion result",
+  "checks": {
+    "same_scene": true,
+    "same_start_state": true,
+    "new_local_trial_passed": true,
+    "new_fresh_control_replay": true,
+    "no_forbidden_contacts": true,
+    "plate_lifted": true,
+    "plate_not_table_supported": true,
+    "plate_tilt_below_12_deg": true,
+    "contact_force_below_25_n": true
+  },
+  "initial_state_errors": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl_before_command": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "metrics": {
+    "baseline": {
+      "phase": "left_ready",
+      "phase_start_s": 17.959999999998967,
+      "phase_end_s": 24.220000000006618,
+      "duration_s": 6.2600000000076506,
+      "hand_path": {
+        "length_m": 0.6030749919639036,
+        "chord_m": 0.16977054383642468,
+        "length_to_chord": 3.5522946344860116,
+        "excess_length_m": 0.4333044481274789,
+        "maximum_distance_from_segment_m": 0.23463564726429897
+      },
+      "minimum_elbow_bend_deg": 58.5151389677447,
+      "maximum_upper_arm_elevation_deg": 95.7495341076103,
+      "peak_wrist_pitch_yaw_deg": 41.2455264125461,
+      "peak_arm_speed_rad_s": 0.7964881802963141,
+      "joint_acceleration_rms_rad_s2": 0.15177474639620084,
+      "peak_palm_speed_m_s": 0.16415373599270994,
+      "state_count": 314,
+      "clip_start_s": 17.939999999998943,
+      "clip_end_s": 31.640000000015686,
+      "clip_state_count": 686,
+      "joint_travel_deg": {
+        "shoulder_pitch": 125.08186025875301,
+        "shoulder_roll": 0.08726426713840048,
+        "shoulder_yaw": 148.87263625873678,
+        "elbow": 39.171411271413895,
+        "wrist_roll": 56.00424776494175,
+        "wrist_pitch": 41.2455264125461,
+        "wrist_yaw": 20.216755719222274
+      },
+      "wrist_roll_travel_deg": 56.00424776494175,
+      "wrist_roll_reversal_excess_deg": 0.0,
+      "peak_shoulder_yaw_deg": 148.87263625873678,
+      "palm_rotation_travel_deg": 219.57208895630893
+    },
+    "new": {
+      "phase": "left_ready",
+      "phase_start_s": 17.959999999998967,
+      "phase_end_s": 23.360000000005567,
+      "duration_s": 5.4000000000065995,
+      "hand_path": {
+        "length_m": 0.42345418447915306,
+        "chord_m": 0.1499818201969393,
+        "length_to_chord": 2.823370085275139,
+        "excess_length_m": 0.2734723642822138,
+        "maximum_distance_from_segment_m": 0.16120691957348893
+      },
+      "minimum_elbow_bend_deg": 52.91735969638481,
+      "maximum_upper_arm_elevation_deg": 61.601963887089,
+      "peak_wrist_pitch_yaw_deg": 51.958935769951424,
+      "peak_arm_speed_rad_s": 0.7211026908038429,
+      "joint_acceleration_rms_rad_s2": 0.27668045408465625,
+      "peak_palm_speed_m_s": 0.125230557104851,
+      "state_count": 271,
+      "clip_start_s": 17.939999999998943,
+      "clip_end_s": 28.4600000000118,
+      "clip_state_count": 527,
+      "joint_travel_deg": {
+        "shoulder_pitch": 86.46454019107426,
+        "shoulder_roll": 19.53128577771556,
+        "shoulder_yaw": 103.69773690599123,
+        "elbow": 44.769955295167335,
+        "wrist_roll": 22.434047250185568,
+        "wrist_pitch": 51.02947189067817,
+        "wrist_yaw": 51.95897156126123
+      },
+      "wrist_roll_travel_deg": 22.434047250185568,
+      "wrist_roll_reversal_excess_deg": 0.0001145201393661921,
+      "peak_shoulder_yaw_deg": 103.69773690599123,
+      "palm_rotation_travel_deg": 190.8690473252409
+    }
+  },
+  "delta": {
+    "hand_path_reduction_percent": 29.784157837455403,
+    "duration_change_s": -0.860000000001051,
+    "wrist_bend_change_deg": 10.713409357405325
+  },
+  "physical": {
+    "audit_rows": 10540,
+    "forbidden_contacts": 0,
+    "peak_force_n": 13.372761413272915,
+    "terminal_plate_lift_m": 0.1288088825126401,
+    "terminal_plate_tilt_deg": 4.079345007401392
+  },
+  "limitations": [
+    "Local checkpoint continuation, not a from-reset task execution",
+    "One nominal comparison; not a success-rate or generalization claim",
+    "Metrics quantify motion; naturalness still requires visual review",
+    "Receiver preparation, carrying posture and withdrawal still require redesign"
+  ],
+  "human_review": "pending",
+  "artifact_sha256": {
+    "baseline": {
+      "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+      "trajectory.h5": "f43748a1a75f3bdb9012ca14f3732e245e3ab53576f3a1092684950ee195e419",
+      "actions.json": "b1a9d7cba7ee4b7ff47af6ecfe800457e29f18aef238d884f366f3867ed5a80e",
+      "measurements.json": "e2cb0d2fbb0ad05b15ca517d337659e482899c037f7f27dadf32cc01ed86f735"
+    },
+    "new": {
+      "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+      "trajectory.h5": "7e4a01f0c0493c6b46ec9fd2ac0df386abb5615bbb5a6fd188a9c1b9225087b6",
+      "actions.json": "e31402215c1d5def963eaa74b778da29319d9bdb3d9778d1034f17b5f35d5f32",
+      "measurements.json": "8f3cb322a7efa6c36c98b1334ec8164e12c5b3d833990ac50f68930980898a00"
+    }
+  },
+  "changed_phases": [
+    "left_close",
+    "left_insert",
+    "left_lift",
+    "left_lower",
+    "left_ready"
+  ],
+  "approach_to_close": {
+    "baseline": {
+      "phase": "approach_to_close",
+      "phase_start_s": 17.959999999998967,
+      "phase_end_s": 26.48000000000938,
+      "duration_s": 8.520000000010413,
+      "hand_path": {
+        "length_m": 0.7184654713048619,
+        "chord_m": 0.16774873782576097,
+        "length_to_chord": 4.282985855018029,
+        "excess_length_m": 0.550716733479101,
+        "maximum_distance_from_segment_m": 0.2589044018134965
+      },
+      "minimum_elbow_bend_deg": 26.413171932858,
+      "maximum_upper_arm_elevation_deg": 95.7794875426738,
+      "peak_wrist_pitch_yaw_deg": 41.277912078095994,
+      "peak_arm_speed_rad_s": 0.7964881802963141,
+      "joint_acceleration_rms_rad_s2": 0.3700309392156492,
+      "peak_palm_speed_m_s": 0.16415373599270994,
+      "state_count": 427,
+      "clip_start_s": 17.939999999998943,
+      "clip_end_s": 31.640000000015686,
+      "clip_state_count": 686,
+      "joint_travel_deg": {
+        "shoulder_pitch": 152.84008817029326,
+        "shoulder_roll": 5.918270082658461,
+        "shoulder_yaw": 149.1942683422284,
+        "elbow": 71.28085173615415,
+        "wrist_roll": 74.96405512310457,
+        "wrist_pitch": 54.948712083306155,
+        "wrist_yaw": 27.657005303711717
+      },
+      "wrist_roll_travel_deg": 74.96405512310457,
+      "wrist_roll_reversal_excess_deg": 37.895034373518754,
+      "peak_shoulder_yaw_deg": 148.96853645740924,
+      "palm_rotation_travel_deg": 222.69950034672567
+    },
+    "new": {
+      "phase": "approach_to_close",
+      "phase_start_s": 17.959999999998967,
+      "phase_end_s": 25.22000000000784,
+      "duration_s": 7.260000000008873,
+      "hand_path": {
+        "length_m": 0.4818841144618039,
+        "chord_m": 0.16727743015529867,
+        "length_to_chord": 2.880747952753863,
+        "excess_length_m": 0.31460668430650524,
+        "maximum_distance_from_segment_m": 0.182912820191713
+      },
+      "minimum_elbow_bend_deg": 29.57878326838616,
+      "maximum_upper_arm_elevation_deg": 61.619796603655544,
+      "peak_wrist_pitch_yaw_deg": 51.984839765024525,
+      "peak_arm_speed_rad_s": 0.7211026908038429,
+      "joint_acceleration_rms_rad_s2": 0.40443606048491904,
+      "peak_palm_speed_m_s": 0.125230557104851,
+      "state_count": 364,
+      "clip_start_s": 17.939999999998943,
+      "clip_end_s": 28.4600000000118,
+      "clip_state_count": 527,
+      "joint_travel_deg": {
+        "shoulder_pitch": 92.5725361445889,
+        "shoulder_roll": 21.77675438134865,
+        "shoulder_yaw": 105.60731123492067,
+        "elbow": 68.11389845403967,
+        "wrist_roll": 26.598659384796207,
+        "wrist_pitch": 70.09280475916323,
+        "wrist_yaw": 61.98843248703286
+      },
+      "wrist_roll_travel_deg": 26.598659384796207,
+      "wrist_roll_reversal_excess_deg": 7.936181763960427,
+      "peak_shoulder_yaw_deg": 103.73631966831178,
+      "palm_rotation_travel_deg": 193.78444813585645
+    }
+  }
+}

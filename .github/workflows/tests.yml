@@ -23,3 +23,9 @@ jobs:
       - run: python scripts/bootstrap.py
       - run: ./scripts/run.sh scripts/fork_example.py validate
       - run: ./scripts/run.sh -m pytest tests -q
+      - name: Check shared arm planning commands
+        run: |
+          for intent in reach retreat palm_flip; do
+            ./scripts/run.sh scripts/arm_motion.py plan "examples/arm_requests/$intent.json" --output "/tmp/hri-arm-$intent"
+            ./scripts/run.sh scripts/arm_motion.py sample "/tmp/hri-arm-$intent/plan.json" --time 1.0
+          done

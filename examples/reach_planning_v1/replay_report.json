@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "scope": "Fresh local physics replay from exact archived checkpoint; not a from-reset episode",
+  "commands": 527,
+  "physics_steps": 10540,
+  "start_time_s": 17.939999999998943,
+  "end_time_s": 28.480000000011824,
+  "maximum_errors": {
+    "time": 0.0,
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "checkpoint": "experiments/h103_compact_paths_v1/checkpoints/pre_approach",
+  "checkpoint_manifest": {
+    "physics.npz": "8768f7a9e8d55a55d8a749f94a76687dacb9ec70eab10a4864e2853ad68cb67f",
+    "state.json": "1657826af6a84b5587a49bb757308b51961daafe18fc5911633b5c6d252658b0"
+  },
+  "artifact_sha256": {
+    "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+    "trajectory.h5": "7e4a01f0c0493c6b46ec9fd2ac0df386abb5615bbb5a6fd188a9c1b9225087b6",
+    "actions.json": "e31402215c1d5def963eaa74b778da29319d9bdb3d9778d1034f17b5f35d5f32",
+    "measurements.json": "8f3cb322a7efa6c36c98b1334ec8164e12c5b3d833990ac50f68930980898a00",
+    "turn_plan.json": "d959421d8cfdc8f0fcae3eeca1ee10b3fa5571cf9e2abd091c42bb69382a157e"
+  },
+  "archived_runtime_verified": true,
+  "full_task_success": false
+}

@@ -1,0 +1,120 @@
+{
+  "version": "plate_local_food_v1",
+  "mode": "render_only",
+  "bindings": [
+    {
+      "geom_id": 14,
+      "geom_name": "fixture_food_0_0",
+      "plate_body_id": 198,
+      "plate_body": "dish_active_plate",
+      "position_plate_m": [
+        0.019742580618635017,
+        0.0008025799326227938,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 15,
+      "geom_name": "fixture_food_0_1",
+      "plate_body_id": 198,
+      "plate_body": "dish_active_plate",
+      "position_plate_m": [
+        0.0014818577624403206,
+        0.022482473992368916,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 16,
+      "geom_name": "fixture_food_0_2",
+      "plate_body_id": 198,
+      "plate_body": "dish_active_plate",
+      "position_plate_m": [
+        -0.022986310876075458,
+        0.008172319236052706,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 17,
+      "geom_name": "fixture_food_0_3",
+      "plate_body_id": 198,
+      "plate_body": "dish_active_plate",
+      "position_plate_m": [
+        -0.013043157450860387,
+        -0.018372087060476137,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 18,
+      "geom_name": "fixture_food_0_4",
+      "plate_body_id": 198,
+      "plate_body": "dish_active_plate",
+      "position_plate_m": [
+        0.014805029945860509,
+        -0.013085286100568281,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 19,
+      "geom_name": "fixture_food_1_0",
+      "plate_body_id": 199,
+      "plate_body": "dish_active_plate_guest2",
+      "position_plate_m": [
+        0.019742580618635017,
+        0.0008025799326227938,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 20,
+      "geom_name": "fixture_food_1_1",
+      "plate_body_id": 199,
+      "plate_body": "dish_active_plate_guest2",
+      "position_plate_m": [
+        0.0014818577624403206,
+        0.022482473992368916,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 21,
+      "geom_name": "fixture_food_1_2",
+      "plate_body_id": 199,
+      "plate_body": "dish_active_plate_guest2",
+      "position_plate_m": [
+        -0.022986310876075458,
+        0.008172319236052706,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 22,
+      "geom_name": "fixture_food_1_3",
+      "plate_body_id": 199,
+      "plate_body": "dish_active_plate_guest2",
+      "position_plate_m": [
+        -0.013043157450860387,
+        -0.018372087060476137,
+        0.0082
+      ]
+    },
+    {
+      "geom_id": 23,
+      "geom_name": "fixture_food_1_4",
+      "plate_body_id": 199,
+      "plate_body": "dish_active_plate_guest2",
+      "position_plate_m": [
+        0.014805029945860509,
+        -0.013085286100568281,
+        0.0082
+      ]
+    }
+  ],
+  "food_physics": false,
+  "physics_scene_modified": false,
+  "recorded_states_modified": false,
+  "note": "Decorative food follows the measured plate pose; legacy simulation geometry/oracle remains archived unchanged."
+}

@@ -1,0 +1,123 @@
+{
+  "method": "selected posture + explicit joint roles + continuous grasp-frame IK",
+  "orientation_timing": "transport_then_align",
+  "allowed_stop_phase": "left_carry",
+  "later_joins_repaired": false,
+  "full_task_success": false,
+  "human_review": "pending",
+  "physical_admission": false,
+  "isolated_roll_decision": {
+    "kinematic_passed": false,
+    "active_joint_indices": [
+      4
+    ],
+    "orientation_error_rad": 1.0999752641473297,
+    "maximum_palm_drift_m": 5.551115123125783e-17,
+    "roll_travel_rad": 1.96022,
+    "reason": "roll_alone_cannot_satisfy_frame_and_position",
+    "physical_admission": false,
+    "human_naturalness_acceptance": false
+  },
+  "joint_role_reason": "Grasp position changes and the complete palm frame cannot be obtained by a stationary roll alone",
+  "pregrasp_offset_m": [
+    -0.025,
+    -0.025,
+    0.035
+  ],
+  "phases": [
+    {
+      "phase": "left_ready",
+      "duration_s": 5.222,
+      "both_arm_1_2_rad_s_estimated_duration_s": 3.2639690010658846,
+      "joint_travel_deg": [
+        86.55616477315843,
+        19.56109971692301,
+        103.79486880638497,
+        44.85248774652812,
+        22.433806077712624,
+        51.02884271676744,
+        51.959494681956826
+      ],
+      "minimum_elbow_bend_deg": 52.834839328646275,
+      "maximum_elevation_deg": 61.6619320656152,
+      "palm_path_m": 0.42637476138887237
+    },
+    {
+      "phase": "left_lower",
+      "duration_s": 0.6,
+      "both_arm_1_2_rad_s_estimated_duration_s": 0.6,
+      "joint_travel_deg": [
+        4.656813444337963,
+        2.1320897967939385,
+        1.413772105978619,
+        16.135120320376004,
+        2.865177291796691,
+        11.597179453015817,
+        8.839827745266435
+      ],
+      "minimum_elbow_bend_deg": 36.68242399434763,
+      "maximum_elevation_deg": 61.57614939906385,
+      "palm_path_m": 0.03774521947743297
+    },
+    {
+      "phase": "left_insert",
+      "duration_s": 0.6,
+      "both_arm_1_2_rad_s_estimated_duration_s": 0.6,
+      "joint_travel_deg": [
+        1.5943091796702138,
+        0.35969374625378125,
+        0.35436727095723597,
+        7.558386088879149,
+        1.5378337867745682,
+        7.794119824631147,
+        1.3736163047648733
+      ],
+      "minimum_elbow_bend_deg": 29.125530300851864,
+      "maximum_elevation_deg": 59.710907207577144,
+      "palm_path_m": 0.021212144559838535
+    },
+    {
+      "phase": "left_close",
+      "duration_s": 0.6,
+      "both_arm_1_2_rad_s_estimated_duration_s": 0.6,
+      "joint_travel_deg": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "minimum_elbow_bend_deg": 29.125530300851864,
+      "maximum_elevation_deg": 59.710907207577144,
+      "palm_path_m": 0.0
+    },
+    {
+      "phase": "left_lift",
+      "duration_s": 2.223,
+      "both_arm_1_2_rad_s_estimated_duration_s": 1.50751248224242,
+      "joint_travel_deg": [
+        26.45130539082763,
+        3.8869723801360823,
+        13.102371669028924,
+        32.6616995625418,
+        17.678985418813873,
+        18.922950899062204,
+        17.389029406740416
+      ],
+      "minimum_elbow_bend_deg": 29.12559874735976,
+      "maximum_elevation_deg": 81.87145672597374,
+      "palm_path_m": 0.11999894820360194
+    }
+  ],
+  "maximum_position_error_m": 8.473398744420278e-06,
+  "maximum_orientation_error_rad": 9.924621736480754e-06,
+  "input_sha256": {
+    "scene.xml": "29d5ba818d1bde91b9ce0be499e318c3aaaec34b7d44c9a1c906fb139172d907",
+    "scene.json": "a0cda3ec7bc0a35aeb6e788190b3871e1d168249a48fa44857030b36b3b6176b",
+    "turn_plan.json": "a3b050fdbd0ec253a011654e7ecc6e0121dc3c10a3771c034edffc9b56e81716",
+    "left_grasp_fit.json": "bc4136cef09db1a21c343df25c16cb80f68a86bc79d1c864b53c27da8fba36c0"
+  },
+  "candidate_sha256": "d959421d8cfdc8f0fcae3eeca1ee10b3fa5571cf9e2abd091c42bb69382a157e"
+}

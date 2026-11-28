@@ -18,13 +18,27 @@ fingertips, task-object attachments, object-pose writes during execution, altere
 friction to hide failure, or relaxed success predicates. Incidental attached human
 props must be declared, collision-enabled, and unrelated to task success.
 
-Plan the whole body and complete approach/retreat. Use shoulder/elbow/torso for
+Plan the whole body and complete approach/retreat. Establish shoulder/elbow transport
+from the action and human evidence before solving wrist alignment. Overlap these
+motions without sequential pauses; do not generalize an isolated palm flip into a
+wrist-first reach. Use shoulder/elbow/torso for
 positioning, and try axial wrist roll first for an isolated palm flip while holding
 the upper arm still. Treat wrist pitch/yaw bending as a separate bounded adjustment.
 Check the required frame and swept hand before enabling additional joints. Lower or
 withdraw idle arms when a screened path exists. Screen rejoining and reset paths
 against both humans, held utensils, objects, fixtures and self. The anchored model
 cannot walk: never implement repositioning by teleporting the root or cart.
+
+Prioritize comfortable shoulder/elbow transport, avoiding side swings and excessive
+extension. Wrist bending and axial rotation remain useful orientation controls;
+increased wrist use alone is not a naturalness failure. Keep actual joint limits,
+clearance and motion continuity, without forcing upper-arm contortions to save wrist
+motion. Report wrist measurements separately from this posture priority.
+
+For new arm-task adapters, use the shared request/plan/sample API in
+docs/arm_planning.md. Supply task-specific frames and references; keep shared
+joint-role planning in the library. Its static proposal checks do not replace
+moving-human, coupled-hand, loaded-object or complete phase-join admission.
 
 Use one component and a small explicit attempt budget. Preserve every failure.
 Resume near the faulty segment with a compatible full checkpoint where supported;

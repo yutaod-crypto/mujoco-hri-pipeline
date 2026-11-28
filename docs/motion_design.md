@@ -1,9 +1,81 @@
 # Design arm motion before generating joint trajectories
 
-Choose object-relative grasp/contact frames and compatible whole-arm postures before
-joining endpoints. Design a continuous palm route and a torso-relative elbow route,
-then solve all seven arm joints together. This makes elbow posture part of trajectory
-generation instead of leaving redundant shoulder motion to a wrist-only IK target.
+Understand the reaching action before choosing IK targets. Select an object-relative
+grasp and a comfortable shoulder/elbow configuration, then design how the arm carries
+the hand there. Keep elbow flexion and its direction relative to the torso explicit.
+Coordinate wrist alignment and finger shaping with that transport. Do not let a palm
+target dictate an arbitrary elbow-out or near-straight arm configuration.
+
+Current review prioritizes shoulder/elbow posture and avoidance of swings and
+stretching. Wrist bending and roll can contribute freely within actual limits and
+clearance; higher wrist use alone is not a failure. Keep those measurements separate
+instead of making the upper arm contort to minimize wrist movement.
+
+## Simple planning order
+
+1. **Object and grasp:** define initial/goal support, contact region, approach
+   clearance, finger shape and required palm heading in object coordinates.
+2. **Shoulder and elbow transport:** select compatible resting/pregrasp postures
+   and a forward, bent-elbow route. Include torso adjustment when useful. A bad
+   chosen endpoint must be redesigned; smoothing cannot repair it.
+3. **Overlapping alignment:** orient the forearm/wrist and preshape the fingers
+   as the arm approaches. This is a coordinated reach, not three disconnected
+   shoulder/elbow/wrist motions with pauses. Wrist roll remains available.
+4. **Contact actions:** close, lift, transfer and release only on measured
+   contact/support evidence, using the existing scripted controller.
+5. **Screen and compare:** inspect the complete arm/hand sweep and next join,
+   time the actual interpolation, run physics, replay controls and review the video.
+   Keep shoulder elevation, elbow geometry, axial roll and wrist bending separate.
+
+**An isolated palm flip is a different primitive.** `try_wrist_roll` fixes every
+other joint, attempts the full target rotation inside the actual joint interval,
+and checks palm drift. It returns a reason if roll alone is insufficient; it never
+silently recruits shoulder/elbow motion. Collision admission is still required.
+Do not turn a successful in-place roll into a universal wrist-first reach policy.
+
+Human reaching experiments found consistent shoulder/elbow coordination while
+wrist timing varied with the task ([Lacquaniti and Soechting, 1982](https://pubmed.ncbi.nlm.nih.gov/7069463/)).
+Reach-to-grasp experiments also show that grasp orientation influences elbow swivel
+and forearm rotation ([Li et al., 2017](https://pubmed.ncbi.nlm.nih.gov/28265688/)).
+These support coordinated transport and orientation. They do not establish a fixed
+delay between joints or validate our robot's chosen joint angles as human-like.
+
+## Shared commands and plate adapter
+
+The [task-independent arm commands](arm_planning.md) implement `plan` and `sample`
+for reach, empty-hand retreat and palm rotation. New tasks supply their frames,
+postures and collision partners through one request schema. The plate adapter below
+uses the same IK and joint-role functions and exports a request for this interface.
+
+[`joint_roles.py`](../src/hri_benchmark/joint_roles.py) implements isolated roll,
+monotone transport references, overlapping alignment and sampled timing estimates.
+[`h103_design_reach.py`](../scripts/h103_design_reach.py) applies it to the current
+plate: select a lower pregrasp, preserve the physical grasp, then warm-start IK
+along the short final approach and lift. The 20% alignment onset and posture bounds
+are local engineering choices, not fitted human-motion data. The adapter does not
+yet retarget a recorded human demonstration or optimize torso/locomotion.
+
+```bash
+python scripts/fetch_motion_comparison.py
+./scripts/run.sh scripts/prepare_motion_comparison.py experiments/reach_inputs
+./scripts/run.sh scripts/h103_design_reach.py experiments/reach_inputs experiments/reach_proposal
+```
+
+Use fresh output directories. This creates a **proposal only**. The local screen
+must bind its exact plan and enforce a stop at `left_carry` entry: later transfer
+and withdrawal joins are not repaired. Geometry admission and physical execution
+must import the study's frozen runtime; a workspace clearance monitor is not an
+interchangeable substitute. Physical rates and visual review remain separate from
+the planner's sampled rate estimates. See [local evidence](../examples/reach_planning_v1/).
+
+`h103_design_wrist_lead.py --timing early_roll` reproduces the earlier comparison
+variant. It is retained as experimental evidence, not the default reach design.
+
+The installed MuJoCo/SciPy stack is sufficient for this bounded study. A future
+[Mink adapter](https://kevinzakka.github.io/mink/tutorial/tasks_and_limits.html) could
+use posture regularization, velocity/collision limits and hard DOF freezing to
+implement the same joint roles. Mink is not installed or used here. An IK library
+cannot choose the human-like reference posture or prove manipulation success.
 
 The experimental `ReachIntent` / `design_reach` API in
 `src/hri_benchmark/natural_reach.py` combines palm and elbow route errors, palm
@@ -17,7 +89,8 @@ It is an engineering prior, not a learned human-motion model.
    shoulder/elbow and available torso coordination; keep bounded wrist fallback.
    Reject incompatible endpoint choices instead of forcing a stretched transition.
 3. Specify obstacle-aware palm and elbow routes and gradual orientation change.
-   Solve coordinated arm joints. A straight palm path alone is insufficient.
+   Solve the selected joint group with the chosen elbow posture. A straight palm
+   path alone is insufficient; release other joints only with a recorded reason.
 4. Include unused arms, lowering/withdrawal and the next rejoin. A nearby lowered
    pose is enough if reaching the body's side would introduce a collision.
 5. Bound interpolation derivatives, then check both arms, fingers, humans, utensils,
@@ -104,7 +177,9 @@ create an unnecessary stop between two physically compatible portions.
 Track axial-roll travel and reversals separately from bending. Motor limits,
 collision clearance and a successful grasp do not establish human-like posture.
 Do not label a robot pose anatomically valid without a matched reference or a
-calibrated convention. The current generic free-arm optimizer does not implement
+calibrated convention. The earlier generic free-arm optimizer does not implement
 this hierarchy; its physically passing comparison remains an unaccepted motion
-prototype. The wrist-only 180-degree probe was kinematic, at a straight wrist,
+prototype. The new shared command makes the selected joint roles explicit but still
+requires a suitable reference and visual acceptance.
+The wrist-only 180-degree probe was kinematic, at a straight wrist,
 from -90 to +90 roll; it was not a collision or physical grasp trial.

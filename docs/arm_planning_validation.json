@@ -1,0 +1,79 @@
+{
+  "scope": "Shared free-arm API and one nominal G1 local pickup; not full transfer or human acceptance",
+  "shared_api": {
+    "intents": [
+      "reach",
+      "retreat",
+      "palm_flip"
+    ],
+    "g1_pregrasp_max_joint_difference_rad": 9.992007221626409e-16,
+    "regenerated_physical_plan_sha256": "d959421d8cfdc8f0fcae3eeca1ee10b3fa5571cf9e2abd091c42bb69382a157e",
+    "exact_physical_plan_reproduction": true,
+    "g1_static_report_passed": true,
+    "sampled_arm_and_finger_targets": 29
+  },
+  "local_physics": {
+    "passed": true,
+    "commands": 527,
+    "physics_steps": 10540,
+    "replay_maximum_state_error": 0
+  },
+  "full_task_success": false,
+  "human_review": "pending",
+  "published_contents": [
+    "shared planner and CLI",
+    "three synthetic requests",
+    "G1 adapter and proposal reproduction commands",
+    "measured comparison and local reports",
+    "comparison video"
+  ],
+  "new_raw_episode_published": false,
+  "artifact_sha256": {
+    "examples/reach_planning_v1/review_manifest.json": "f527f767da2c1db78443978ad2b3038f816f17a4c0975b57016a8e2d0cfb9c80",
+    "examples/reach_planning_v1/frame_map.json": "364bf7b0147b5befa7d8f660fe8c84943d94e90d7024195a71e8dc925235c34b",
+    "examples/reach_planning_v1/transport_proposal_report.json": "dd79bbeb6fb4c8fc338c359bece60fcd1406d0e2f882bff02f7d59c9b9ec744a",
+    "examples/reach_planning_v1/isolated_roll_probe.json": "9aa3aa108b118f00a51465ad78c6ce86d32c7aa792d298031e15311404e3d8f4",
+    "examples/reach_planning_v1/presentation.json": "7db1921e1f0dcd7185b7e03307bf9badb04315e319a53fca090abf4e1c1e923d",
+    "examples/reach_planning_v1/comparison.json": "db025af6d6e5fd3d5ce3e632125eb24f787747680bfd894aed51eb668e3aa5ba",
+    "examples/reach_planning_v1/replay_report.json": "7f174f8064ea79606532cb00d2794b30a76f78906fe3cc569fc5d792fde1f090",
+    "examples/reach_planning_v1/report.json": "e93888c79f118e607dd1637ee4b4ce54231b27d8ccd953d20e228a83de1a84e1",
+    "docs/media/reach_planning.mp4": "7ea8765bc5ab6e9eb1aa6e5c913681c09cc47c3e74b5f22c44b24b941c0cf2b2",
+    "docs/media/reach_planning.jpg": "88f8d4fcaf204576152de14955d17c70a483e664fc7dd950ed61de61010bc99e"
+  },
+  "tests": {
+    "passed": 214,
+    "skipped": 1,
+    "duration_s": 30.81
+  },
+  "bootstrap": {
+    "verified_assets": 152
+  },
+  "fork_contract_valid": true,
+  "camera_export": {
+    "passed": true,
+    "checks": {
+      "hashes": true,
+      "times_match_states": true,
+      "food_clock_matches": true,
+      "food_finite": true,
+      "robot_head": true,
+      "left_wrist": true,
+      "right_wrist": true,
+      "106_frames": true
+    },
+    "scope": "New local video manifest and synchronized camera/food export; no full-task or naturalness claim"
+  },
+  "browser": {
+    "main_review_video_loaded": true,
+    "width": 1280,
+    "height": 720,
+    "duration_s": 13.76,
+    "links_passed": true
+  },
+  "review_priorities": [
+    "shoulder/elbow posture",
+    "avoid side swings and excessive extension",
+    "coordinated motion",
+    "wrist use allowed within limits; increase alone is not rejection"
+  ]
+}

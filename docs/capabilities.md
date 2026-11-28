@@ -22,6 +22,16 @@ not automatically create checkpoints: callers must add saves at phase boundaries
 using the SDK. The study-specific checkpoint CLI requires a prepared runtime and
 admission ledger; it is not a one-command repair agent.
 
+The newer [shared arm planning API](arm_planning.md) supports free reach, empty-hand
+retreat and isolated axial roll through explicit seven-joint robot mappings. The
+plate adapter uses its posture-conditioned IK and overlapping shoulder/elbow/wrist
+reference. A [new local pickup](../examples/reach_planning_v1/) lowers upper-arm
+elevation and replays exactly, but wrist bend and acceleration remain above the old
+recording. This does not promote a new full transfer or prove cross-task naturalness.
+Other task adapters can use the API; the pinned fork/cup/plate controllers retain
+their existing verified behavior. Loaded transport and whole-body locomotion are
+outside the shared free-arm module's current scope.
+
 The small improvement harness records bounded candidates, frozen criteria and
 promotion evidence. A coding agent diagnoses and proposes changes; there is no
 autonomous model training or recursive code-generation service.

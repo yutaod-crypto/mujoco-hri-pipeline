@@ -38,6 +38,8 @@ policy or external inference service is needed to execute these controllers.
 
 Useful authoring tools:
 
+- `scripts/arm_motion.py plan REQUEST --output OUT` and `sample PLAN --time SECONDS`:
+  shared free-arm proposal API; [schema and controller handoff](arm_planning.md).
 - `scripts/fork_example.py validate|plan|run|verify|review`: complete fork adapter.
 - `scripts/h103_scene_preview.py`: reference-informed room/actor preview only.
 - `scripts/collect_hri.py prepare|run|status CONFIG`: bounded fork reset collection.
@@ -56,3 +58,10 @@ Experimental motion design and the paired local pickup use separate entrypoints:
 `fetch_motion_comparison.py` and `replay_motion_comparison.py`.
 See [the design guide](motion_design.md) for their bounded scope and commands.
 They do not replace `run_example.py plate` or the pinned verified runtime.
+
+`h103_design_reach.py SOURCE OUTPUT` adds a small experimental shoulder/elbow
+transport adapter with overlapping wrist alignment. The older
+`h103_design_wrist_lead.py --timing early_roll` is retained for comparison.
+`prepare_motion_comparison.py` provides the relocated scene/reset/grasp inputs.
+Both outputs require fresh geometry admission and a physical trial limited to
+`left_carry` entry; later transfer/withdrawal joins remain unverified.
