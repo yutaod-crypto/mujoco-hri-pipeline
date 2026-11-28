@@ -76,3 +76,9 @@ show only admitted successes in the successful gallery.
 Publishing and third-party messaging require the owner's explicit request; this
 skill supplies no standing authorization. Continue authorized engineering work while
 visual feedback is pending.
+
+For palm-only orientation changes, try axial wrist roll with shoulder/elbow/torso
+held at their targets before enabling more joints. Keep axial roll separate from
+wrist pitch/yaw bending. Validate the actual task frame, joint range and swept hand;
+record a reason before recruiting the upper arm. Joint-limit compliance is not
+human-like motion. See the joint-role correction in `docs/motion_design.md`.

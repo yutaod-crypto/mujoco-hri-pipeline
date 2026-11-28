@@ -23,7 +23,8 @@ after pickup, with an explicit label; neither action is sped up to match the oth
 The shorter hand route does **not** establish better overall naturalness: wrist bend,
 duration and joint acceleration increased. Shoulder elevation is almost unchanged.
 The next motion repair must jointly choose the waiting, grasp and receiving postures;
-retiming this route alone cannot remove those tradeoffs. Visual acceptance is pending.
+retiming this route alone cannot remove those tradeoffs. The user objects to the twisting approach; naturalness is not accepted. See
+[the recorded feedback](review_feedback.json).
 
 The new 17.44 s local execution lifted the plate 12.5 cm, with zero forbidden contacts
 and 13.84 N peak summed plate-contact force on one hand. All 872 issued controls

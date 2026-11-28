@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-28",
+  "scope": "Twisting approach in the motion-design development example",
+  "user_feedback": "Requested palm flips through wrist roll and objected to compensating arm contortions.",
+  "assessment": "User objects to the compensating arm rotation; no naturalness acceptance",
+  "diagnosis": [
+    "Fixed old endpoint configurations constrain the free-arm solve",
+    "All seven arm joints may compensate for the orientation task",
+    "Wrist bend preferences exclude axial roll and do not bound unnecessary roll reversals",
+    "The current mechanical and geometric checks are not a calibrated human-posture model"
+  ],
+  "required_repair": "Try wrist-roll-only orientation with upper arm held; expand degrees of freedom only for documented task constraints",
+  "physical_evidence_changed": false,
+  "new_physical_trials": 0,
+  "new_verified_motion": false
+}

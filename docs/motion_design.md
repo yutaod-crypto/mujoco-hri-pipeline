@@ -86,3 +86,25 @@ Add `--render` with `MUJOCO_GL=egl` to regenerate the comparison video and mount
 camera export. Rendering requires `ffmpeg` on PATH, or `FFMPEG_BINARY` pointing to its
 executable. Original source data stays unchanged; derived scene hashes identify the
 relocated asset paths. The released video and camera data already have export checks.
+
+### Assign joint roles before solving orientation changes
+
+For an isolated palm flip, first test an axial wrist-roll trajectory with the
+shoulder, elbow, torso and other wrist joints held at their current targets.
+Check the actual grasp frame, palm position, roll travel limits and the full swept
+hand/finger geometry. Axial roll is a normal orientation control, not the same as
+large wrist pitch/yaw bending; do not suppress it merely because it is named wrist.
+If roll alone cannot reach the required frame, check bounded wrist pitch/yaw while
+keeping the upper arm fixed. Release shoulder/elbow/torso only for a documented
+position, clearance or orientation requirement. Redesign incompatible waiting and
+grasp poses instead of preserving them and accepting a compensating contortion.
+For reaching, coordinate positioning joints with this orientation choice; do not
+create an unnecessary stop between two physically compatible portions.
+
+Track axial-roll travel and reversals separately from bending. Motor limits,
+collision clearance and a successful grasp do not establish human-like posture.
+Do not label a robot pose anatomically valid without a matched reference or a
+calibrated convention. The current generic free-arm optimizer does not implement
+this hierarchy; its physically passing comparison remains an unaccepted motion
+prototype. The wrist-only 180-degree probe was kinematic, at a straight wrist,
+from -90 to +90 roll; it was not a collision or physical grasp trial.

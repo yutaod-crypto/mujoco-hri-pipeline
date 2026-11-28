@@ -18,8 +18,10 @@ fingertips, task-object attachments, object-pose writes during execution, altere
 friction to hide failure, or relaxed success predicates. Incidental attached human
 props must be declared, collision-enabled, and unrelated to task success.
 
-Plan the whole body and complete approach/retreat. Prefer shoulder/elbow/torso
-coordination and retain the wrist as a bounded adjustment/fallback. Lower or
+Plan the whole body and complete approach/retreat. Use shoulder/elbow/torso for
+positioning, and try axial wrist roll first for an isolated palm flip while holding
+the upper arm still. Treat wrist pitch/yaw bending as a separate bounded adjustment.
+Check the required frame and swept hand before enabling additional joints. Lower or
 withdraw idle arms when a screened path exists. Screen rejoining and reset paths
 against both humans, held utensils, objects, fixtures and self. The anchored model
 cannot walk: never implement repositioning by teleporting the root or cart.
