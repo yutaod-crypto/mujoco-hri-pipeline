@@ -57,6 +57,7 @@ Copy [reach.json](../examples/arm_requests/reach.json) and supply:
 | `goal` | Either `joints_rad`, or `position_world_m` plus `quaternion_wxyz` for the palm frame |
 | `reference_provenance` | Where the selected posture came from, including whether it is an engineering reference or retargeted demonstration |
 | `posture_reference_rad`, `active_joint_roles` | Required for a Cartesian goal; IK freezes every unselected arm joint |
+| `posture_weights`, `continuity_weights` | Optional nonnegative seven-element weights in joint-role order; defaults are all ones. A smaller wrist weight permits alignment without pulling the upper arm toward an awkward reference. These are soft costs, not joint-limit overrides. |
 | `posture_limits` | Minimum geometric elbow bend, maximum upper-arm elevation, optional `maximum_wrist_bend_deg` and maximum outward elbow offset in torso coordinates |
 | `collision_screen` | Explicit `moving_geoms`/`obstacle_geoms`, or `moving_bodies`/`obstacle_bodies` for unnamed collision geoms; body lists select direct bodies, not descendants |
 | `finger_preshape` | Optional mapping from finger joint name to `[start, end]` radians |

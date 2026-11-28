@@ -1,0 +1,30 @@
+{
+  "free_base_maneuver_passed": true,
+  "manipulation_success": false,
+  "walking_verified": false,
+  "failure": null,
+  "duration_s": 12.999999999998234,
+  "commands": 1300,
+  "physics_steps": 13000,
+  "maximum_foot_slip_m": 5.214142421142468e-05,
+  "minimum_foot_load_n": [
+    175.75666061603093,
+    151.00736812919638
+  ],
+  "minimum_com_margin_m": 0.060265209805737074,
+  "maximum_pelvis_tilt_deg": 1.1916679290010448,
+  "maximum_palm_tracking_error_m": 0.014632099240628723,
+  "peak_unexpected_contact_force_n": 0.0,
+  "base_displacement_m": [
+    0.0001203252551433831,
+    -0.005047883760029737,
+    -0.003229476427149991
+  ],
+  "gravity_compensation": false,
+  "external_support": false,
+  "root_actuator": false,
+  "state_writes_after_reset": false,
+  "actor_mode": "fixed observed dining snapshot for isolated balance study",
+  "human_review": "pending",
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79"
+}

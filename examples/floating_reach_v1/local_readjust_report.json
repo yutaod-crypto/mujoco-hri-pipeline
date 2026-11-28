@@ -1,0 +1,12 @@
+{
+  "scope": "Local reference correction only",
+  "geometry_passed": false,
+  "physical_admission": false,
+  "starts_at_simulation_time_s": 2.9999999999997806,
+  "blend_s": 1.0,
+  "endpoint_unchanged": true,
+  "checkpoint_sha256": "6c5e3286f6cf86683131081b7775d006e60d4ef204fc3971e296d15f8f71c882",
+  "source_reference_sha256": "f8e8d11234d91061c17ead2e2acc3618ede715a240235fd7870b60ce437ef67f",
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "note": "Reuse full checkpoint when admitted. Do not reset from qpos or replay the old prefix."
+}

@@ -39,7 +39,10 @@ autonomous model training or recursive code-generation service.
 The complete H1-03 ordering evaluator is implemented, but a complete cup plus two
 plate batches with physical human return is not a verified composed policy. Walking,
 moving around the cart, loaded balance and cooperative mobile carrying are absent.
-The G1 is anchored and the human actors are scripted/kinematic.
+The manipulation adapters keep G1 anchored and the human actors scripted/kinematic.
+A separate [floating-base free-reach experiment](floating_reach.md) now verifies
+unassisted double-support balance and a reach/return. Pregrasp orientation remains
+17.64° off; floating-base grasping, loaded balance and walking are unverified.
 
 Use [controllers.md](controllers.md) for supported commands,
 [workflow.md](workflow.md) for authoring, and [data.md](data.md) for exports. Older

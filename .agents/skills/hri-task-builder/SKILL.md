@@ -105,3 +105,22 @@ Current motion-review priority: correct shoulder/elbow posture, side swings and
 excessive extension. Wrist bend and roll are allowed to support a natural grasp;
 do not reject a candidate merely because it uses more wrist motion. Maintain real
 joint limits, clearance and smooth coordination, and report wrist use separately.
+
+
+For isolated palm alignment, a failed axial-roll-only test does not reject all
+three wrist DOFs. Permit wrist roll, pitch and yaw within real limits before
+recruiting large shoulder/elbow changes. Use explicit joint-role weights and a
+comfortable measured reference; report the actual full palm-frame error.
+
+The experimental floating-base G1 adapter is described in docs/floating_reach.md.
+It removes anchoring and robot gravity compensation, uses bounded motor torques,
+and requires measured foot support, slip, COM margin, contacts and command replay.
+Do not infer grasp admission from balance/position checks: the current free reach
+has a 17.6-degree orientation error. It does not validate walking or loaded motion.
+
+Repair from current measured pose AND velocity. Preserve the existing goal and
+unaffected trajectory; revise the local segment and screen its joins against the
+current scene. Reuse a compatible full integration checkpoint for physical suffix
+execution. A qpos-only proposal is not a checkpoint, and an anchored checkpoint is
+incompatible with a floating model. Keep local proposal, geometry admission and
+physical continuation distinct; do not restart all planning for a small correction.

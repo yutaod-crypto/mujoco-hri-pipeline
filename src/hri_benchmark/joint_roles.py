@@ -15,7 +15,8 @@ def smooth_fraction(value):
 
 def fit_pose_frame(position, rotation, seed, reference, lower, upper, forward,
                    *, active_indices, position_tolerance_m=.0005,
-                   orientation_tolerance_rad=.003, max_evaluations=70):
+                   orientation_tolerance_rad=.003, max_evaluations=70,
+                   posture_weights=None, continuity_weights=None):
     """Fit a task frame near an explicit posture, with inactive joints frozen.
 
     ``forward`` uses scratch FK. Failure returns evidence, never permission to
@@ -39,6 +40,12 @@ def fit_pose_frame(position, rotation, seed, reference, lower, upper, forward,
             not np.isclose(np.linalg.det(rotation), 1., atol=1e-7)):
         raise ValueError('Invalid finite pose, posture, bounds or active joint group')
     inactive = np.setdiff1d(np.arange(len(seed)), active)
+    weights = []
+    for values in (posture_weights, continuity_weights):
+        values = np.ones_like(seed) if values is None else np.asarray(values, float)
+        if values.shape != seed.shape or not np.isfinite(values).all() or np.any(values < 0):
+            raise ValueError('Finite nonnegative joint-role weights required')
+        weights.append(values)
     if np.any(seed[inactive] < lo[inactive]) or np.any(seed[inactive] > hi[inactive]):
         raise ValueError('Frozen joint outside bounds')
     def expand(values):
@@ -47,7 +54,7 @@ def fit_pose_frame(position, rotation, seed, reference, lower, upper, forward,
     def residual(values):
         q = expand(values); p, r = forward(q)
         return np.r_[20*(p-position), 4*Rotation.from_matrix(rotation@r.T).as_rotvec(),
-                     .012*(q-reference), .01*(q-seed)]
+                     .012*(q-reference)*weights[0], .01*(q-seed)*weights[1]]
     fit = least_squares(residual, np.clip(seed[active], lo[active]+1e-8, hi[active]-1e-8),
                         bounds=(lo[active], hi[active]), max_nfev=max_evaluations,
                         gtol=1e-9, ftol=1e-9, xtol=1e-9)

@@ -1,0 +1,11 @@
+{
+  "actual_peak_base_translation_from_reset_m": [
+    0.01613237218888297,
+    0.009620076972904568,
+    0.005568196129424496
+  ],
+  "actual_peak_base_yaw_change_deg": 5.291895961716057,
+  "actual_peak_left_shoulder_yaw_deg": 3.8071582815549396,
+  "actual_minimum_left_elbow_bend_deg": 45.9499777720089,
+  "actual_maximum_upper_arm_elevation_deg": 50.481526746622855
+}

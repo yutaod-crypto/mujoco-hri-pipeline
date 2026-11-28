@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "maximum_errors": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "time": 0.0
+  },
+  "physics_steps": 13000,
+  "commands": 1300,
+  "checkpoint": "mjSTATE_INTEGRATION",
+  "state_injection_after_reset": false,
+  "source_scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "trajectory_sha256": "a17b3f8751176585ac3de9736d56332eecb6c84751e60a12521cdec1fede3e2b",
+  "reset_sha256": "33ac0093df70959b7b41d2209ef25357f2dae7fcee89104de926d694a7b9a912",
+  "exported_checkpoint": "checkpoint_00300.npz"
+}

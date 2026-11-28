@@ -65,3 +65,10 @@ transport adapter with overlapping wrist alignment. The older
 `prepare_motion_comparison.py` provides the relocated scene/reset/grasp inputs.
 Both outputs require fresh geometry admission and a physical trial limited to
 `left_carry` entry; later transfer/withdrawal joins remain unverified.
+
+The experimental `prepare_floating_reach.py`, `design_floating_reach.py`,
+`floating_reach_probe.py`, `replay_floating_reach.py` and
+`readjust_floating_reach.py` provide a separate G1 double-support study and local
+reference-repair proposal. Install `.[balance]`. Read [its scope and commands](floating_reach.md):
+balance/reach passes, palm orientation still needs repair, and no floating-base
+pickup or walking is verified. The published manipulation adapters stay anchored.

@@ -1,0 +1,19 @@
+{
+  "endpoint_palm_orientation_error_deg": 17.63980440693261,
+  "endpoint_palm_position_error_m": 0.008672702008889,
+  "max_joint_limit_excess_rad": 0.00018110247021507336,
+  "worst_joint": "right_pinky_CMC",
+  "peak_joint_speed_rad_s": 1.1811446483881707,
+  "max_issued_effort_limit_excess_nm": 0.0,
+  "portable_preparation_state_difference": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "archived_vs_packaged_command_difference_nm": 0.0,
+  "grasp_frame_verified": false,
+  "human_review": "pending",
+  "default_anchored_plan_unchanged": true,
+  "default_anchored_plan_sha256": "d959421d8cfdc8f0fcae3eeca1ee10b3fa5571cf9e2abd091c42bb69382a157e"
+}

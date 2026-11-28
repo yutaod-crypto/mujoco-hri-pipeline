@@ -14,4 +14,5 @@ where = ["src"]
 
 [project.optional-dependencies]
 review = ["opencv-python-headless>=4.10"]
+balance = ["quadprog==0.1.13"]
 dev = ["pytest>=8", "PyYAML>=6"]

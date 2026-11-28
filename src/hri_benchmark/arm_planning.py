@@ -143,7 +143,9 @@ def plan_arm(request, base_directory):
             active = [ARM_JOINTS.index(name) for name in request['active_joint_roles']]
             end, report = fit_pose_frame(goal['position_world_m'],
                                         Rotation.from_quat(goal['quaternion_wxyz'], scalar_first=True).as_matrix(),
-                                        start, reference, arm.lo, arm.hi, arm.forward, active_indices=active)
+                                        start, reference, arm.lo, arm.hi, arm.forward, active_indices=active,
+                                        posture_weights=request.get('posture_weights'),
+                                        continuity_weights=request.get('continuity_weights'))
             decisions.append(report); frame_passed = report['kinematic_passed']
         else:
             raise ValueError('Goal must be selected joints or a full world-frame palm pose')

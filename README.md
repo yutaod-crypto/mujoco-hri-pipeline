@@ -2,7 +2,7 @@
 
 An agent-assisted workflow for building human–robot interaction scenes, scripted actions and auditable demonstration data with **Unitree G1 + Sharpa W01 hands** in MuJoCo.
 
-This release includes the actual scene builders, robot and human controllers, task definitions, collection tools and validators. It also includes **eight selected verified examples across three manipulation families**. It is a research prototype: G1 is anchored, humans are scripted and kinematic, and the complete multi-batch H1-03 dining task is not implemented.
+This release includes the actual scene builders, robot and human controllers, task definitions, collection tools and validators. It also includes **eight selected verified examples across three manipulation families**. It is a research prototype: the manipulation examples use an anchored G1, humans are scripted and kinematic, and the complete multi-batch H1-03 dining task is not implemented. A separate floating-base reach experiment is described below.
 
 ## Watch the available examples
 
@@ -17,6 +17,19 @@ Click a preview to open the complete MP4 recording. The videos preserve the simu
 [The labeled video gallery](review.html) can be opened locally after cloning (GitHub displays its HTML source). It also shows fork resets of **+3 mm X**, **+20 mm X**, **+2° yaw**, and **+15° yaw**. A **+3 mm cup reset** has verified state/action data but no video export. These are selected development cases, not a statistical success-rate claim. Visual acceptance remains pending.
 
 No robot fingertip adhesion, task-object attachment, object teleportation or inflated friction is used in these examples. The diners' incidental forks may be attached for background animation; their role is declared and their collision geometry remains active.
+
+## Floating-base reach experiment
+
+[![Floating-base reach](docs/media/floating_reach.jpg)](docs/media/floating_reach.mp4)
+
+A **13-second in-place reach and return** now runs with an unactuated pelvis,
+real foot support and no robot gravity compensation. Balance, position tracking
+and exact command replay pass; measured shoulder yaw peaks at **3.8°**.
+**The pregrasp orientation remains 17.6° off**, so this is not a floating-base
+pickup or a grasp-ready result. Diners are fixed for this isolated test.
+
+[Measured evidence and retained failures](examples/floating_reach_v1/) ·
+[Controller, reusable commands and current-state repair](docs/floating_reach.md)
 
 ## Experimental motion comparison
 

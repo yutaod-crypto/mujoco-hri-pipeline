@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.14"
           cache: pip
-      - run: pip install -e '.[dev,review]' -r requirements-tested.txt
+      - run: pip install -e '.[dev,review,balance]' -r requirements-tested.txt
       - run: python scripts/bootstrap.py
       - run: ./scripts/run.sh scripts/fork_example.py validate
       - run: ./scripts/run.sh -m pytest tests -q

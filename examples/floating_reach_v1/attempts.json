@@ -1,0 +1,48 @@
+{
+  "scope": "New user-requested floating-base, double-support in-place arm reach; no walking or plate-transfer success claim",
+  "physical_trial_budget": 3,
+  "physical_attempts": [
+    {
+      "name": "stand_01",
+      "status": "passed",
+      "report": "experiments/floating_reach_v1/stand_01/report.json"
+    },
+    {
+      "name": "reach_01",
+      "status": "failed",
+      "report": "experiments/floating_reach_v1/reach_01/report.json"
+    },
+    {
+      "name": "reach_02",
+      "status": "passed",
+      "report": "experiments/floating_reach_v1/reach_02/report.json"
+    }
+  ],
+  "geometry_candidate_budget": 6,
+  "constraints": [
+    "unactuated free pelvis",
+    "no robot gravity-compensation bodies",
+    "no external support or base forces",
+    "unchanged foot friction and actuator force limits",
+    "feet maintain floor support",
+    "no state writes after reset",
+    "preserve every failed trial"
+  ],
+  "evaluation": {
+    "maximum_foot_slip_m": 0.015,
+    "maximum_pelvis_tilt_deg": 10,
+    "minimum_support_margin_m": 0.005,
+    "minimum_each_foot_load_n": 20,
+    "maximum_palm_tracking_error_m": 0.025
+  },
+  "research": [
+    "https://github.com/NVlabs/GR00T-WholeBodyControl",
+    "https://github.com/unitreerobotics/unitree_mujoco",
+    "https://mujoco.readthedocs.io/en/3.3.7/computation/index.html"
+  ],
+  "reset_changes": {
+    "base_y_m": -0.03,
+    "reason": "Crouched floating pelvis intersects dining-table edge at old anchored reset by 0.44 mm; initialize 3 cm farther back before simulation. No runtime repositioning.",
+    "knees_rad": 0.3
+  }
+}
