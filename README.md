@@ -14,7 +14,7 @@ Click a preview to open the complete MP4 recording. The videos preserve the simu
 | **23.78 s** · complete standalone handover | **15.00 s** · one cup component | **50.90 s** · one plate component, including **17.96 s** observed wait |
 | [Physical + human checks](examples/fork_handover/) | [Physical + replay checks](examples/cup_collection/) | [Physical + coordination + human checks](examples/plate_clearing/) |
 
-[Open the labeled video gallery](review.html). The gallery also shows fork resets of **+3 mm X**, **+20 mm X**, **+2° yaw**, and **+15° yaw**. A **+3 mm cup reset** has verified state/action data but no video export. These are selected development cases, not a statistical success-rate claim. Visual acceptance remains pending.
+[The labeled video gallery](review.html) can be opened locally after cloning (GitHub displays its HTML source). It also shows fork resets of **+3 mm X**, **+20 mm X**, **+2° yaw**, and **+15° yaw**. A **+3 mm cup reset** has verified state/action data but no video export. These are selected development cases, not a statistical success-rate claim. Visual acceptance remains pending.
 
 No robot fingertip adhesion, task-object attachment, object teleportation or inflated friction is used in these examples. The diners' incidental forks may be attached for background animation; their role is declared and their collision geometry remains active.
 
@@ -33,7 +33,7 @@ python scripts/bootstrap.py
 ./scripts/run.sh -m pytest tests -q
 ```
 
-Bundled assets retain their upstream licenses and hashes. Bootstrap verifies them and expands portable scene templates; no separate robot asset download is required. For headless rendering use `MUJOCO_GL=egl`; physics-only runs need no display. `HRI_PYTHON` can select a different interpreter.
+Bundled assets retain their upstream licenses and hashes. Bootstrap verifies them and expands portable scene templates; no separate robot asset download is required. For headless rendering use `MUJOCO_GL=egl`; minimal Ubuntu machines also need `libegl1`, `libegl-mesa0` and `libgl1-mesa-dri` installed. For physics-only runs without graphics libraries, use `MUJOCO_GL=disable`. `HRI_PYTHON` can select a different interpreter.
 
 Run the scripted controllers:
 

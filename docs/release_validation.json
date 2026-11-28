@@ -71,5 +71,16 @@
     "Cup/plate are components, not full H1-03",
     "Posture-repair transfer remains unverified",
     "No locomotion or calibrated biomechanics"
-  ]
+  ],
+  "clean_clone_tests": {
+    "passed": 179,
+    "skipped": 1,
+    "seconds": 30.4,
+    "source": "fresh local Git clone, no downloaded episodes"
+  },
+  "gallery_browser_check": {
+    "videos_loaded": 7,
+    "all_reported_expected_duration": true,
+    "motion_visual_acceptance": "pending"
+  }
 }
