@@ -1,0 +1,139 @@
+{
+  "schema_version": 1,
+  "episode": "fork_handover_20261126_131449_295552",
+  "passed": true,
+  "checks": {
+    "complete_physics_audit": true,
+    "joint_limits": true,
+    "allowed_rotation_axes": true,
+    "connected_bones": true,
+    "joint_speed": true,
+    "joint_acceleration": true,
+    "wrist_speed": true,
+    "no_nonadjacent_arm_torso_penetration": true,
+    "no_human_fixture_contact": true,
+    "no_human_fixture_overlap": true
+  },
+  "scope": "Both arms, all saved 50 Hz poses plus terminal; fixture loads at 1 kHz. Local design limits, not population validation.",
+  "arms": {
+    "L": {
+      "joints": {
+        "shoulder_flexion": {
+          "minimum_deg": 1.135524768604221e-14,
+          "maximum_deg": 28.795113851882352,
+          "low_deg": -25.0,
+          "high_deg": 100.0
+        },
+        "shoulder_abduction": {
+          "minimum_deg": 9.99999999999999,
+          "maximum_deg": 30.251134340485688,
+          "low_deg": 5.0,
+          "high_deg": 65.0
+        },
+        "shoulder_axial": {
+          "minimum_deg": -5.987177772672987e-16,
+          "maximum_deg": 28.234161147484304,
+          "low_deg": -75.0,
+          "high_deg": 75.0
+        },
+        "elbow_flexion": {
+          "minimum_deg": 53.03351313755343,
+          "maximum_deg": 79.99999999999999,
+          "low_deg": 15.0,
+          "high_deg": 130.0
+        },
+        "forearm_rotation": {
+          "minimum_deg": 0.0,
+          "maximum_deg": 47.20794150300555,
+          "low_deg": -80.0,
+          "high_deg": 80.0
+        },
+        "wrist_flexion": {
+          "minimum_deg": -26.60321317085949,
+          "maximum_deg": -1.0606624436460957e-15,
+          "low_deg": -35.0,
+          "high_deg": 35.0
+        },
+        "wrist_deviation": {
+          "minimum_deg": -17.88899116453892,
+          "maximum_deg": 1.0057737035009106e-14,
+          "low_deg": -25.0,
+          "high_deg": 25.0
+        }
+      },
+      "peak_joint_speed_rad_s": 0.8634803266575741,
+      "peak_joint_acceleration_rad_s2": 3.3316430649175404,
+      "peak_wrist_speed_m_s": 0.17879679174878618
+    },
+    "R": {
+      "joints": {
+        "shoulder_flexion": {
+          "minimum_deg": -14.99999999999998,
+          "maximum_deg": -14.99999999999998,
+          "low_deg": -25.0,
+          "high_deg": 100.0
+        },
+        "shoulder_abduction": {
+          "minimum_deg": 4.999999999999981,
+          "maximum_deg": 4.999999999999981,
+          "low_deg": 5.0,
+          "high_deg": 65.0
+        },
+        "shoulder_axial": {
+          "minimum_deg": -0.0,
+          "maximum_deg": -0.0,
+          "low_deg": -75.0,
+          "high_deg": 75.0
+        },
+        "elbow_flexion": {
+          "minimum_deg": 20.00000000000001,
+          "maximum_deg": 20.00000000000001,
+          "low_deg": 15.0,
+          "high_deg": 130.0
+        },
+        "forearm_rotation": {
+          "minimum_deg": 0.0,
+          "maximum_deg": 0.0,
+          "low_deg": -80.0,
+          "high_deg": 80.0
+        },
+        "wrist_flexion": {
+          "minimum_deg": -2.5380463544946036e-16,
+          "maximum_deg": -2.5380463544946036e-16,
+          "low_deg": -35.0,
+          "high_deg": 35.0
+        },
+        "wrist_deviation": {
+          "minimum_deg": -8.530602141047965e-15,
+          "maximum_deg": -8.530602141047965e-15,
+          "low_deg": -25.0,
+          "high_deg": 25.0
+        }
+      },
+      "peak_joint_speed_rad_s": 0.0,
+      "peak_joint_acceleration_rad_s2": 0.0,
+      "peak_wrist_speed_m_s": 0.0
+    }
+  },
+  "maximum_axis_errors": {
+    "elbow_off_axis_rad": 4.761112836873094e-16,
+    "forearm_off_axis_rad": 4.611102534756203e-16,
+    "wrist_forbidden_rotation_rad": 4.514514673221578e-16
+  },
+  "maximum_bone_length_error_m": 2.498001805406602e-16,
+  "maximum_fk_position_error_m": 4.972820174300706e-16,
+  "maximum_arm_torso_penetration_m": 0.0,
+  "worst_self_pair": null,
+  "maximum_human_fixture_penetration_m": 0.0,
+  "worst_fixture_pair": null,
+  "human_fixture_contact_samples": 0,
+  "human_fixture_peak_n": 0.0,
+  "human_fixture_pairs": {},
+  "human_review": "pending",
+  "artifact_sha256": {
+    "scene.xml": "67a3fbd1a75e9285559f421a7072102fc3e44351c8847022bd6f443633db4af8",
+    "trajectory.h5": "5a5a9d6a71e9c01d9329ef174b563538508d6223d6ddf1c088d8f0c8566652f5",
+    "execution.json": "407bee18ccc6a1a2b38559cffcfe0cccdb2c60db6ae025724a7ea44ee6c61fca",
+    "physics_audit.jsonl.gz": "627db41926b5a83773d0c396ac2ddcef239fbe076455f8fdbcb4b2da6d1c2e77"
+  }
+}

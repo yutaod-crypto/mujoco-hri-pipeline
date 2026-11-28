@@ -1,0 +1,10 @@
+{
+  "run": "demonstrations/20261125_153453_133284_normal_reactive_200",
+  "seed": 200,
+  "condition": "normal",
+  "policy": "reactive",
+  "duration_s": 40,
+  "data_schema": "hri-v0-pre-action-T-plus-terminal",
+  "fidelity": "anchored_g1_kinematic_human_assisted_grasp",
+  "human_review": "pending"
+}

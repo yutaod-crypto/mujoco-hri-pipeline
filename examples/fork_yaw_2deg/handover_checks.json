@@ -1,0 +1,104 @@
+{
+  "schema_version": 1,
+  "valid_reset": true,
+  "physical_pickup": true,
+  "human_support_before_release": true,
+  "robot_release": true,
+  "human_retention": true,
+  "robot_retreat": true,
+  "required_order": true,
+  "no_forbidden_contacts": true,
+  "no_adhesion_or_attachments": true,
+  "declared_object_goal": true,
+  "passed": true,
+  "fresh_replay": true,
+  "human_review": "pending",
+  "declared_receiving_fingers": [
+    "human_finger1",
+    "human_finger2"
+  ],
+  "measurements": {
+    "physics_audit_complete": true,
+    "physics_audit_samples": 23720,
+    "reset_penetration_m": -1.214306433183765e-17,
+    "human_peak_contact_force_n": 11.098384718895007,
+    "human_normal_impulse_ns": 93.12935539813245,
+    "human_peak_penetration_m": 0.0011226329021987885,
+    "final_hold_samples": 100,
+    "pickup_hold_samples": 100,
+    "pickup_hold_window_s": [
+      6.820000000000612,
+      8.820000000000611
+    ]
+  },
+  "presentation": {
+    "title": "Top-down fork pickup and handle-first transfer",
+    "object": "Free 40 g fork; blue handle marker.",
+    "human_action": "Approaches over the handle tip with a constrained arm, pinches the handle with thumb and index, and holds it while the robot releases.",
+    "robot_action": "Grasps the neck from above, presents the handle, opens after support, then retreats.",
+    "outcome": "Full physical sequence passed."
+  },
+  "artifact_sha256": {
+    "scene.xml": "c973109a6e364bc25883f5d5ed77d4471ac08e7f864738339731b0846ff35a33",
+    "trajectory.h5": "306073f7f7eb949f7ed298d514d08a582653e18dfeb7400df349c0851b1f420b",
+    "actions.json": "1b885cf809163d6a4f5f16b3df286bce9c492919ccd1c384e403c0ce17850c24",
+    "human_inputs.json": "bbb31c2b913b594384d3f1630d7416188ba5e691b2fe98412de3a48c5200e16b",
+    "report.json": "358594173bc61e96598e3e01cf79b9b5b18a817d90de62726b76cf0932344a5a",
+    "replay.json": "fe24e6419f9ecb5be8e55ea49595ac9d38ff42873efb4db67e1c56adea392f38",
+    "oracle_observations.jsonl.gz": "7c1f9e327a4de4b3573640fd3c8fc73974dd12d71f0049c048f015e01dd4bf32",
+    "physics_audit.jsonl.gz": "8b871f13a3bfa3e4178828ad065b7c3a567074e041a62f9ce6c1441a8d6d6a18",
+    "receiving_hand.py": "be1fd9d74f83815b69c15b88786cdca82cffa13312bdc3038aae68b435482deb",
+    "full_fork_policy.py": "d47a76f4e50bab675be7ea2a8e847ebba51ad14d3b67c3608411c91fcfb2e7ec",
+    "release_hand.py": "abe052fa0dc5b0a5c34fb721f48d9c4ebf7745025e7b9346f1fd1b8518d35fc9",
+    "convex_clearance.py": "92ae60a9f3c881dc45c2d712b980a3664f0fffeb9971ab4ef2b53f2b2141a595",
+    "coordinated_fork_search.py": "a9d32aa3dafa3c77c615884e2a6b87313e656e2458b4f6b7c3a9c52e62f62db4",
+    "execution.json": "aad4a7238b3623a375caa7e81a024bc2a4ccf15430f569728190163c2a869afa",
+    "source.py": "2f9aa24ee7df7d9be093d84955be52d1e2870dbf904c6c3da30da01d25f1b612",
+    "events.json": "a95d6702b781f01e49888d4a181e819675567b24859a40859999428daa71a7ee",
+    "human_motion_checks.json": "7708174ad7c9034cccc06421e5ecce8090557f4f7919f3ee64773cbfa3cf450f",
+    "source/__init__.py": "2b422b81669681dc162c315756cd31cc8dbbb556a8748cd032ec23e7aa8c6afd",
+    "source/collection.py": "47a59d57b9c2fc9cf94edc60858d328fa9b59b345f76a40cee8d48b28dd50b38",
+    "source/contact_metrics.py": "48251a45cc2d6cf0eb955beebd11c58036750b368feea5e85253e411cec344f6",
+    "source/coordination.py": "f875f038b258f4674af867236ce0fb243fb255faf48f15d3a38e1e421e4b54b1",
+    "source/environment.py": "6acf10d8af76a0994cffe6d7879e01f2ac1cc906922e003db38c308b0d69cec6",
+    "source/fork.py": "66456297329625f5fa96cbb728c9377583f71b5add291a12b8f8295d5981220e",
+    "source/grasp_gate.py": "88bb831cf3dccc0d1c1646ae13be5abf5fbc1acec2afc42bfcd5bac753a5e3d2",
+    "source/hand_bench.py": "1892ce12bad644cbb0698581a0136a338c9d1922973aea828f96f8710d8bda06",
+    "source/hand_control.py": "2d4031c7050dcc8055db78bd95098c45b3f73e2118b92765666520715c7bcf4c",
+    "source/human.py": "eca490d2cbdbcb04fc448f57f6ee73be28e88eb9fdd27986a202ea06b8a298d6",
+    "source/human_arm.py": "369aa30885316f4d28f185b43c37254f57ec9612480ac5941b2c05aac4c19293",
+    "source/human_profiles.py": "046dbf1b42ccb9cf7202ecdd65c7e162db80ed13a9127cf0e4f51121e44237ca",
+    "source/object_plan.py": "6b41c1319e052df452dce733eb138ab4d90b7895ffa000612ebf890829845ed3",
+    "source/observations.py": "d98eb9e2cd4a215e0c5038af43aaeedf4c72b804adf57b8b572a84381d056bff",
+    "source/preview.py": "9173f6c729dc909b9b1cc6300b2941c69b45b6eb251cbca81e6e6f81a5fbb40b",
+    "source/rendezvous.py": "b79207806586428073f2c49ea22a47e7cf47056f3827d31432a1e97623bca5dd",
+    "source/review.py": "fd7b6904716eba61ee4155829558b750ea0622d1542a6d300a8a384b1a26efdb",
+    "source/run.py": "01fb9128a25f3eb9d11004f3cb5ede5337ecaa61a1e03fabb02b5b1b72ffd673",
+    "source/scene.py": "1d315b6f78e114a23a2913a54d0f4ae6d1ff2bef425de90725622ff9c333bdce",
+    "source/task_pipeline.py": "1148ba889c2f8e4ccdf351b383a537771d6c4c8324e7875fe13a6fff2bc304c0",
+    "source/workcell.py": "27ee6e1ffc899d7ccb1ed74b9151a1f080194e90da2effa5b923f98d7448cf4c",
+    "source/workcell_demo.py": "86c25c7317fcc0a1d41e50227b3997fa91648e2a0279665dfeae83a4d14b5e8a",
+    "source/workcell_env.py": "65786b10c64b2e885550bb00bbd1fe0a13a918f86e1d8afbab6440a2d2024ef5"
+  },
+  "object_goal_evidence": {
+    "initial_pose_error": {
+      "position_m": 0.0,
+      "orientation_rad": 6.909686017797512e-11
+    },
+    "presentation_samples": 13,
+    "maximum_position_error_m": 0.002310539698669154,
+    "maximum_orientation_error_rad": 0.18387939081970806,
+    "final_owner_verified_by": [
+      "human_retention",
+      "robot_release",
+      "robot_retreat"
+    ],
+    "goal": {
+      "robot_region": "neck",
+      "human_region": "handle",
+      "final_owner": "human",
+      "position_tolerance_m": 0.04,
+      "orientation_tolerance_rad": 0.35
+    }
+  }
+}

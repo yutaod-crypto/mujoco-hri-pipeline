@@ -1,0 +1,43 @@
+# Working on this HRI pipeline
+
+Read README.md, docs/capabilities.md, docs/controllers.md and
+.agents/skills/hri-task-builder/SKILL.md before proposing a task change.
+
+Use `./scripts/run.sh` from this repository. Run `python scripts/bootstrap.py`
+after installation. Keep dependencies, assets, task definitions and evaluators
+versioned. Use the supported entrypoints in docs/controllers.md; the repository
+also contains historical development helpers that are not supported task adapters.
+
+Ask once for a scene reference picture when none was supplied; if none is available,
+research realistic settings and dimensions online and record sources/assumptions.
+Define object initial/goal states and the human's contribution before trajectories.
+Keep policy observations separate from private future human schedules.
+
+Prefer measured transitions over independent robot/human timers. No sticky robot
+fingertips, task-object attachments, object-pose writes during execution, altered
+friction to hide failure, or relaxed success predicates. Incidental attached human
+props must be declared, collision-enabled, and unrelated to task success.
+
+Plan the whole body and complete approach/retreat. Prefer shoulder/elbow/torso
+coordination and retain the wrist as a bounded adjustment/fallback. Lower or
+withdraw idle arms when a screened path exists. Screen rejoining and reset paths
+against both humans, held utensils, objects, fixtures and self. The anchored model
+cannot walk: never implement repositioning by teleporting the root or cart.
+
+Use one component and a small explicit attempt budget. Preserve every failure.
+Resume near the faulty segment with a compatible full checkpoint where supported;
+do not reconstruct a physical checkpoint from qpos alone. A local continuation is
+not an end-to-end success. Require full from-reset execution, independent physical
+and human audits, and fresh issued-command replay before promotion. Optimize
+unnecessary pauses only after validity; preserve evidence dwell and observed waits.
+
+The released verified plate controller is in controllers/plate_verified. Keep it
+unchanged when testing posture proposals. Do not relabel the experimental posture
+fix, geometry checks, or full H1-03 task as verified. Separate successful examples,
+scene previews and failed diagnostics in any review UI.
+
+Run relevant tests and `python scripts/bootstrap.py`; test relocated use for path
+changes. Never commit downloaded episode archives, caches, credentials, private
+reference images, or unlicensed assets. Publishing is allowed only when explicitly
+requested by the repository owner; this file grants no standing permission to
+publish future work or message third parties.

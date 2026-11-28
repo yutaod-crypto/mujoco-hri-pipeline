@@ -1,0 +1,50 @@
+{
+  "fork_handover": {
+    "source": "preview.webp",
+    "simulation_duration_s": 23.78000000000608,
+    "video_duration_s": 23.78,
+    "frame_policy": "Hold recorded preview frame until next recorded timestamp; no motion interpolation or speed-up",
+    "final_frame_padding_s": -6.078693104427657e-12
+  },
+  "fork_x_20mm": {
+    "source": "preview.webp",
+    "simulation_duration_s": 23.160000000005322,
+    "video_duration_s": 23.16,
+    "frame_policy": "Hold recorded preview frame until next recorded timestamp; no motion interpolation or speed-up",
+    "final_frame_padding_s": -5.32196509084315e-12
+  },
+  "fork_x_3mm": {
+    "source": "preview.webp",
+    "simulation_duration_s": 23.74000000000603,
+    "video_duration_s": 23.74,
+    "frame_policy": "Hold recorded preview frame until next recorded timestamp; no motion interpolation or speed-up",
+    "final_frame_padding_s": -6.0325078266032506e-12
+  },
+  "fork_yaw_15deg": {
+    "source": "preview.webp",
+    "simulation_duration_s": 23.760000000006055,
+    "video_duration_s": 23.76,
+    "frame_policy": "Hold recorded preview frame until next recorded timestamp; no motion interpolation or speed-up",
+    "final_frame_padding_s": -6.0538241086760536e-12
+  },
+  "fork_yaw_2deg": {
+    "source": "preview.webp",
+    "simulation_duration_s": 23.720000000006007,
+    "video_duration_s": 23.72,
+    "frame_policy": "Hold recorded preview frame until next recorded timestamp; no motion interpolation or speed-up",
+    "final_frame_padding_s": -6.007638830851647e-12
+  },
+  "cup_collection": {
+    "source": "robot_action.webp",
+    "simulation_duration_s": 15.0,
+    "video_duration_s": 15.0,
+    "frame_policy": "Hold recorded preview frame until next recorded timestamp; no motion interpolation or speed-up",
+    "final_frame_padding_s": 0.0
+  },
+  "plate_clearing": {
+    "source": "plate_action.webm",
+    "simulation_duration_s": 50.9,
+    "video_duration_s": 50.96,
+    "final_frame_padding_s": 0.06
+  }
+}

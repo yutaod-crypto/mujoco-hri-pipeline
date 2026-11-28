@@ -1,0 +1,36 @@
+"""Clearly labelled development layout, separate from successful demonstrations."""
+import json,re,shutil,hashlib
+from pathlib import Path
+from hri_benchmark.scene import ROOT
+
+def build(root=ROOT):
+ selection=root/'configs/review/h103_plate_selected.json'
+ if selection.exists():
+  from h103_success_review import build_selected
+  return build_selected(root,json.loads(selection.read_text()))
+ study=root/'experiments/h103_bimanual_20261126';out=root/'evaluations/h103_bimanual_v1';out.mkdir(exist_ok=True)
+ shutil.copy2(study/'layout.jpg',out/'layout.jpg')
+ ledger=json.loads((study/'attempts.json').read_text());rows=[]
+ for attempt in ledger['attempts']:
+  episode=root/attempt['path'];report=episode/'report.json'
+  if report.exists():rows.append((attempt,json.loads(report.read_text())))
+ status='Full left-to-right transfer is not verified.'
+ content='''<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>H1-03 · robot left pickup and right transfer</title><style>body{font:17px/1.55 system-ui;max-width:1100px;margin:28px auto;padding:0 18px;background:#f5f3ee;color:#172f32}img,video{width:100%;border-radius:10px}a{color:#135b73}.notice{background:#fff0c8;padding:16px}li{margin:12px 0}td,th{overflow-wrap:anywhere;padding:12px;text-align:left;border-bottom:1px solid #bbb}table{width:100%;font-size:15px}code{overflow-wrap:anywhere}</style><h1>Robot left pickup → right-hand transfer → cart</h1><p class="notice"><b>Development layout and controller. No successful plate transfer yet.</b> This page separates the requested sequence from measured execution. The photograph below is a scene-layout preview, not an action result.</p><img src="layout.jpg" alt="Facing diners with the robot at the short end of the table, blue returned plate in front of its left hand, and clearing cart on its right"><p>The blue returned plate sits between the diners, closer to the robot’s left arm. The robot works from the table’s short end; the stationary wheeled cart is on its right. The cup is staged on the cart at reset for this component.</p><ol><li><b>Wait outside the occupied space.</b> Use current collision meshes and 0.30 seconds of continuous clearance.</li><li><b>Left hand picks up the blue plate.</b> Require opposing thumb/finger contacts and physical retention during lift.</li><li><b>Right hand receives it.</b> Fit a shared reachable object pose and a separate available rim sector. Require receiver contact and upward load before gradual left release; verify right-only retention afterward.</li><li><b>Right hand places it on the cart.</b> Require stable cart support before opening, then withdraw both hands.</li></ol><p>Task plates remain free bodies. There are no sticky fingertips, task-object welds, added object forces or post-reset object pose writes. Only incidental human forks use the previously authorized animation attachment.</p><h2>What has actually been tested</h2><p>The latest grasp briefly lifted the plate 2.2 cm, then lost it. The direct-lift grasp needs better support against tipping before the receiving hand should approach.</p><table><thead><tr><th>Trial</th><th>Scope</th><th>Result</th></tr></thead><tbody>'''
+ for i,(attempt,r) in enumerate(rows,1):
+  reason=('Stopped before grasp: interpolation error, subsequently fixed' if r.get('exception') else 'Plate slipped during lift; right-hand takeover was not attempted' if r.get('controller_failure')=='transition_evidence_timeout:left_lift' else r.get('controller_failure') or 'See checks')
+  content+=f'<tr><td>{i}</td><td>Left pickup component</td><td>{"Passed component" if r["component_passed"] else "Not passed"}: {reason}. <a href="../../{attempt["path"]}/report.json">Measured report</a> · <a href="../../{attempt["path"]}/events.json">Events</a></td></tr>'
+ content+='''</tbody></table><p>Geometry alone is not manipulation success. Allowing free plate yaw yields a reachable receiving pose, but a complete continuous cart path and physical transfer remain unverified. Existing cup and fork successes belong to their explicitly labelled earlier scenes.</p><p><a href="../../experiments/h103_bimanual_20261126/attempts.json">All physical attempts and budget</a> · <a href="../../experiments/h103_bimanual_20261126/screen_pickup.json">Pickup geometry checks</a> · <a href="../../experiments/h103_bimanual_20261126/free_yaw_screen.json">Transfer/carry geometry diagnostic</a> · <a href="../../experiments/h103_bimanual_20261126/screen_pickup_with_wrench.json">Static grasp-load diagnostic</a> · <a href="../../configs/scenes/h103_bimanual_v1.json">Layout configuration</a> · <a href="../../docs/h103_bimanual.md">Pipeline and remaining work</a></p>'''
+ if rows:
+  ep=root/rows[-1][0]['path'];relative='../../'+rows[-1][0]['path']
+  content+=f'<details><summary>Latest trial data — development evidence, not a successful handover</summary><p><a href="{relative}/trajectory.h5">50 Hz states and terminal state</a> · <a href="{relative}/actions.json">Issued actuator commands</a> · <a href="{relative}/oracle.jsonl.gz">Current-state oracle</a> · <a href="{relative}/physics_audit.jsonl.gz">1 kHz contact/force audit</a> · <a href="{relative}/source_sha256.json">Frozen source hashes</a></p><p>RGB-D camera sequences and fresh success replay are not exported for failed trials.</p></details>'
+ content+='<p><a href="../../review.html#h103-bimanual">Main review</a></p></html>'
+ (out/'index.html').write_text(content)
+ (out/'review_manifest.json').write_text(json.dumps(dict(scope='development_layout_and_failed_trial_evidence',full_task_success=False,human_review='pending',physical_attempts=len(rows),image_sha256=hashlib.sha256((out/'layout.jpg').read_bytes()).hexdigest()),indent=2))
+ block='''<!-- H103 BIMANUAL START --><section id="h103-bimanual"><div class="eyebrow">H1-03 · Current robot-action development</div><h2>Robot left pickup → right-hand transfer → cart</h2><span class="status partial">New layout and event-gated controller · full transfer unverified</span><p>The blue returned plate is between the diners and closer to the robot’s left hand. The robot works at the table’s short end and the clearing cart is on its right.</p><figure><img src="evaluations/h103_bimanual_v1/layout.jpg" alt="New bimanual scene layout; this image does not demonstrate a pickup" loading="lazy"><figcaption>Layout preview only. Left pickup → shared support → right takeover → cart placement is the intended sequence.</figcaption></figure><p><b>No successful plate handover is claimed.</b> The physical pickup trials and remaining grasp/path problems are labelled on the detail page.</p><p><a href="evaluations/h103_bimanual_v1/index.html"><b>Open the bimanual layout, sequence and measured trial results</b></a></p></section><!-- H103 BIMANUAL END -->'''
+ path=root/'review.html';page=path.read_text();page=re.sub(r'<!-- H103 BIMANUAL START -->.*?<!-- H103 BIMANUAL END -->','',page,flags=re.S)
+ page=page.replace('<!-- H103 COMPONENT START -->',block+'<!-- H103 COMPONENT START -->',1)
+ nav='<a href="#h103-bimanual">H1-03: robot left → right</a>'
+ page=page.replace(nav,'');page=re.sub(r'(<nav\b[^>]*>)',lambda match:match.group(1)+nav,page,count=1)
+ path.write_text(page);return True
+
+if __name__=='__main__':build()

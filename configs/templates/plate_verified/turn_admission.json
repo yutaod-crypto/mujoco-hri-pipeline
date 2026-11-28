@@ -1,0 +1,511 @@
+{
+  "passed": true,
+  "scope": "sampled geometry and human-rate admission; not a physical success",
+  "observed_entry_time_s": 17.96,
+  "initial_blockers": [
+    {
+      "geom_id": 393,
+      "body": "human_guest2_lowerarm01.R",
+      "geom": "human_guest2_lowerarm01.R_collision",
+      "threatened_robot_bodies": [
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_insert"
+      ]
+    },
+    {
+      "geom_id": 394,
+      "body": "human_guest2_lowerarm02.R",
+      "geom": "human_guest2_lowerarm02.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_MP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift"
+      ]
+    },
+    {
+      "geom_id": 395,
+      "body": "human_guest2_wrist.R",
+      "geom": "human_guest2_wrist.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_hand_C_MC",
+        "left_index_DP",
+        "left_index_MCP_VL",
+        "left_index_MP",
+        "left_index_PP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 396,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_neck",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 397,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_handle",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 398,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_head",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 399,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_tine_0",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_lift"
+      ]
+    },
+    {
+      "geom_id": 400,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_tine_1",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_lift"
+      ]
+    },
+    {
+      "geom_id": 401,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_tine_2",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_lift"
+      ]
+    },
+    {
+      "geom_id": 402,
+      "body": "utensil_guest2",
+      "geom": "utensil_guest2_tine_3",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_lift"
+      ]
+    },
+    {
+      "geom_id": 408,
+      "body": "human_guest2_finger1-1.R",
+      "geom": "human_guest2_finger1-1.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 410,
+      "body": "human_guest2_finger1-2.R",
+      "geom": "human_guest2_finger1-2.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 412,
+      "body": "human_guest2_finger1-3.R",
+      "geom": "human_guest2_finger1-3.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 414,
+      "body": "human_guest2_finger2-1.R",
+      "geom": "human_guest2_finger2-1.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_middle_DP",
+        "left_thumb_DP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 416,
+      "body": "human_guest2_finger2-2.R",
+      "geom": "human_guest2_finger2-2.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 418,
+      "body": "human_guest2_finger2-3.R",
+      "geom": "human_guest2_finger2-3.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 420,
+      "body": "human_guest2_finger3-1.R",
+      "geom": "human_guest2_finger3-1.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_ring_DP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 422,
+      "body": "human_guest2_finger3-2.R",
+      "geom": "human_guest2_finger3-2.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_ring_DP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 424,
+      "body": "human_guest2_finger3-3.R",
+      "geom": "human_guest2_finger3-3.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 426,
+      "body": "human_guest2_finger4-1.R",
+      "geom": "human_guest2_finger4-1.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_hand_C_MC",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 428,
+      "body": "human_guest2_finger4-2.R",
+      "geom": "human_guest2_finger4-2.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_thumb_DP",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 430,
+      "body": "human_guest2_finger4-3.R",
+      "geom": "human_guest2_finger4-3.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_index_DP",
+        "left_index_MP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 432,
+      "body": "human_guest2_finger5-1.R",
+      "geom": "human_guest2_finger5-1.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_hand_C_MC",
+        "left_index_DP",
+        "left_index_MP",
+        "left_index_PP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_ring_PP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 434,
+      "body": "human_guest2_finger5-2.R",
+      "geom": "human_guest2_finger5-2.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_hand_C_MC",
+        "left_index_DP",
+        "left_index_MP",
+        "left_index_PP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_ring_PP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    },
+    {
+      "geom_id": 436,
+      "body": "human_guest2_finger5-3.R",
+      "geom": "human_guest2_finger5-3.R_collision",
+      "threatened_robot_bodies": [
+        "dish_returned_plate",
+        "left_hand_C_MC",
+        "left_index_DP",
+        "left_index_MP",
+        "left_index_PP",
+        "left_middle_DP",
+        "left_middle_MP",
+        "left_middle_PP",
+        "left_pinky_DP",
+        "left_pinky_MP",
+        "left_ring_DP",
+        "left_ring_MP",
+        "left_thumb_DP",
+        "left_thumb_MC",
+        "left_thumb_PP"
+      ],
+      "path_phases": [
+        "left_carry",
+        "left_close",
+        "left_insert",
+        "left_lift",
+        "left_lower"
+      ]
+    }
+  ],
+  "maximum_changed_human_joint_speed_rad_s": 0.943670122345372,
+  "checked_poses": 2029,
+  "collisions": [],
+  "counterfactual": "counterfactual_v2.json"
+}

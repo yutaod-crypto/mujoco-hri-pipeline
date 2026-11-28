@@ -1,0 +1,9 @@
+{
+  "source_project": "hri-benchmark",
+  "published_scope": "Verified fork handover, cup component and plate component; checkpoint repair utilities; experimental posture replacement excluded",
+  "source_scene_templates": [
+    "fork_base",
+    "dining_base",
+    "plate_verified"
+  ]
+}

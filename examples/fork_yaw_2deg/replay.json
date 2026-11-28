@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "maximum_errors": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0,
+    "time": 0.0
+  },
+  "steps": 1186
+}

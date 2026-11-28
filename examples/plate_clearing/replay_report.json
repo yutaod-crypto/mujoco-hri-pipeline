@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "mode": "fresh physics instance; issued controls; archived runtime; no state playback",
+  "commands": 2545,
+  "physics_steps": 50900,
+  "duration_s": 50.899999999972074,
+  "maximum_errors": {
+    "time": 0.0,
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "artifact_sha256": {
+    "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+    "trajectory.h5": "2e41bbc84e993b8a27bcf865118fd3e7be87c75ea24ca94d3fa115acdfd56aa2",
+    "actions.json": "cbe833a8843e3f8f9d896992a42f30da6f03568fd8ef5ac38d866985ba881faa",
+    "scene.json": "05cbe0a5405bd31dc11cdced0dce89b3bafbb50c26dcd3e54f6299d605cdccfd",
+    "plan.json": "96227b362898e2defe68b201adaaa8b24a2a77ad77c8b9cf710cf42e4bf7bfb9",
+    "turn_plan.json": "68760856796a6a3191ca687683a0eb02faaceb8da40a495187d6ddc53e552def"
+  },
+  "archived_runtime_verified": true,
+  "human_review": "pending"
+}

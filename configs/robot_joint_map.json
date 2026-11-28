@@ -1,0 +1,1401 @@
+{
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "mass": "kg",
+    "quaternion": "wxyz"
+  },
+  "base": "anchored",
+  "hand_mount_calibrated": false,
+  "joint_count": 75,
+  "actuator_count": 73,
+  "actuators": [
+    {
+      "name": "left_hip_pitch_joint",
+      "joint": "left_hip_pitch_joint",
+      "qpos_index": 0,
+      "qvel_index": 0,
+      "joint_range": [
+        -2.5307,
+        2.8798
+      ],
+      "ctrl_range": [
+        -2.5307,
+        2.8798
+      ],
+      "force_limited": true,
+      "force_range": [
+        -88.0,
+        88.0
+      ]
+    },
+    {
+      "name": "left_hip_roll_joint",
+      "joint": "left_hip_roll_joint",
+      "qpos_index": 1,
+      "qvel_index": 1,
+      "joint_range": [
+        -0.5236,
+        2.9671
+      ],
+      "ctrl_range": [
+        -0.5236000000000001,
+        2.9671
+      ],
+      "force_limited": true,
+      "force_range": [
+        -139.0,
+        139.0
+      ]
+    },
+    {
+      "name": "left_hip_yaw_joint",
+      "joint": "left_hip_yaw_joint",
+      "qpos_index": 2,
+      "qvel_index": 2,
+      "joint_range": [
+        -2.7576,
+        2.7576
+      ],
+      "ctrl_range": [
+        -2.7576,
+        2.7576
+      ],
+      "force_limited": true,
+      "force_range": [
+        -88.0,
+        88.0
+      ]
+    },
+    {
+      "name": "left_knee_joint",
+      "joint": "left_knee_joint",
+      "qpos_index": 3,
+      "qvel_index": 3,
+      "joint_range": [
+        -0.087267,
+        2.8798
+      ],
+      "ctrl_range": [
+        -0.0872670000000002,
+        2.8798
+      ],
+      "force_limited": true,
+      "force_range": [
+        -139.0,
+        139.0
+      ]
+    },
+    {
+      "name": "left_ankle_pitch_joint",
+      "joint": "left_ankle_pitch_joint",
+      "qpos_index": 4,
+      "qvel_index": 4,
+      "joint_range": [
+        -0.87267,
+        0.5236
+      ],
+      "ctrl_range": [
+        -0.87267,
+        0.5236
+      ],
+      "force_limited": true,
+      "force_range": [
+        -50.0,
+        50.0
+      ]
+    },
+    {
+      "name": "left_ankle_roll_joint",
+      "joint": "left_ankle_roll_joint",
+      "qpos_index": 5,
+      "qvel_index": 5,
+      "joint_range": [
+        -0.2618,
+        0.2618
+      ],
+      "ctrl_range": [
+        -0.2618,
+        0.2618
+      ],
+      "force_limited": true,
+      "force_range": [
+        -50.0,
+        50.0
+      ]
+    },
+    {
+      "name": "right_hip_pitch_joint",
+      "joint": "right_hip_pitch_joint",
+      "qpos_index": 6,
+      "qvel_index": 6,
+      "joint_range": [
+        -2.5307,
+        2.8798
+      ],
+      "ctrl_range": [
+        -2.5307,
+        2.8798
+      ],
+      "force_limited": true,
+      "force_range": [
+        -88.0,
+        88.0
+      ]
+    },
+    {
+      "name": "right_hip_roll_joint",
+      "joint": "right_hip_roll_joint",
+      "qpos_index": 7,
+      "qvel_index": 7,
+      "joint_range": [
+        -2.9671,
+        0.5236
+      ],
+      "ctrl_range": [
+        -2.9671,
+        0.5236000000000001
+      ],
+      "force_limited": true,
+      "force_range": [
+        -139.0,
+        139.0
+      ]
+    },
+    {
+      "name": "right_hip_yaw_joint",
+      "joint": "right_hip_yaw_joint",
+      "qpos_index": 8,
+      "qvel_index": 8,
+      "joint_range": [
+        -2.7576,
+        2.7576
+      ],
+      "ctrl_range": [
+        -2.7576,
+        2.7576
+      ],
+      "force_limited": true,
+      "force_range": [
+        -88.0,
+        88.0
+      ]
+    },
+    {
+      "name": "right_knee_joint",
+      "joint": "right_knee_joint",
+      "qpos_index": 9,
+      "qvel_index": 9,
+      "joint_range": [
+        -0.087267,
+        2.8798
+      ],
+      "ctrl_range": [
+        -0.0872670000000002,
+        2.8798
+      ],
+      "force_limited": true,
+      "force_range": [
+        -139.0,
+        139.0
+      ]
+    },
+    {
+      "name": "right_ankle_pitch_joint",
+      "joint": "right_ankle_pitch_joint",
+      "qpos_index": 10,
+      "qvel_index": 10,
+      "joint_range": [
+        -0.87267,
+        0.5236
+      ],
+      "ctrl_range": [
+        -0.87267,
+        0.5236
+      ],
+      "force_limited": true,
+      "force_range": [
+        -50.0,
+        50.0
+      ]
+    },
+    {
+      "name": "right_ankle_roll_joint",
+      "joint": "right_ankle_roll_joint",
+      "qpos_index": 11,
+      "qvel_index": 11,
+      "joint_range": [
+        -0.2618,
+        0.2618
+      ],
+      "ctrl_range": [
+        -0.2618,
+        0.2618
+      ],
+      "force_limited": true,
+      "force_range": [
+        -50.0,
+        50.0
+      ]
+    },
+    {
+      "name": "waist_yaw_joint",
+      "joint": "waist_yaw_joint",
+      "qpos_index": 12,
+      "qvel_index": 12,
+      "joint_range": [
+        -2.618,
+        2.618
+      ],
+      "ctrl_range": [
+        -2.618,
+        2.618
+      ],
+      "force_limited": true,
+      "force_range": [
+        -88.0,
+        88.0
+      ]
+    },
+    {
+      "name": "waist_roll_joint",
+      "joint": "waist_roll_joint",
+      "qpos_index": 13,
+      "qvel_index": 13,
+      "joint_range": [
+        -0.52,
+        0.52
+      ],
+      "ctrl_range": [
+        -0.52,
+        0.52
+      ],
+      "force_limited": true,
+      "force_range": [
+        -50.0,
+        50.0
+      ]
+    },
+    {
+      "name": "waist_pitch_joint",
+      "joint": "waist_pitch_joint",
+      "qpos_index": 14,
+      "qvel_index": 14,
+      "joint_range": [
+        -0.52,
+        0.52
+      ],
+      "ctrl_range": [
+        -0.52,
+        0.52
+      ],
+      "force_limited": true,
+      "force_range": [
+        -50.0,
+        50.0
+      ]
+    },
+    {
+      "name": "left_shoulder_pitch_joint",
+      "joint": "left_shoulder_pitch_joint",
+      "qpos_index": 15,
+      "qvel_index": 15,
+      "joint_range": [
+        -3.0892,
+        2.6704
+      ],
+      "ctrl_range": [
+        -3.0892,
+        2.6704
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "left_shoulder_roll_joint",
+      "joint": "left_shoulder_roll_joint",
+      "qpos_index": 16,
+      "qvel_index": 16,
+      "joint_range": [
+        -1.5882,
+        2.2515
+      ],
+      "ctrl_range": [
+        -1.5882,
+        2.2515
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "left_shoulder_yaw_joint",
+      "joint": "left_shoulder_yaw_joint",
+      "qpos_index": 17,
+      "qvel_index": 17,
+      "joint_range": [
+        -2.618,
+        2.618
+      ],
+      "ctrl_range": [
+        -2.618,
+        2.618
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "left_elbow_joint",
+      "joint": "left_elbow_joint",
+      "qpos_index": 18,
+      "qvel_index": 18,
+      "joint_range": [
+        -1.0472,
+        2.0944
+      ],
+      "ctrl_range": [
+        -1.0471999999999997,
+        2.0944
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "left_wrist_roll_joint",
+      "joint": "left_wrist_roll_joint",
+      "qpos_index": 19,
+      "qvel_index": 19,
+      "joint_range": [
+        -1.97222,
+        1.97222
+      ],
+      "ctrl_range": [
+        -1.97222,
+        1.97222
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "left_wrist_pitch_joint",
+      "joint": "left_wrist_pitch_joint",
+      "qpos_index": 20,
+      "qvel_index": 20,
+      "joint_range": [
+        -1.61443,
+        1.61443
+      ],
+      "ctrl_range": [
+        -1.61443,
+        1.61443
+      ],
+      "force_limited": true,
+      "force_range": [
+        -5.0,
+        5.0
+      ]
+    },
+    {
+      "name": "left_wrist_yaw_joint",
+      "joint": "left_wrist_yaw_joint",
+      "qpos_index": 21,
+      "qvel_index": 21,
+      "joint_range": [
+        -1.61443,
+        1.61443
+      ],
+      "ctrl_range": [
+        -1.61443,
+        1.61443
+      ],
+      "force_limited": true,
+      "force_range": [
+        -5.0,
+        5.0
+      ]
+    },
+    {
+      "name": "right_shoulder_pitch_joint",
+      "joint": "right_shoulder_pitch_joint",
+      "qpos_index": 44,
+      "qvel_index": 44,
+      "joint_range": [
+        -3.0892,
+        2.6704
+      ],
+      "ctrl_range": [
+        -3.0892,
+        2.6704
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "right_shoulder_roll_joint",
+      "joint": "right_shoulder_roll_joint",
+      "qpos_index": 45,
+      "qvel_index": 45,
+      "joint_range": [
+        -2.2515,
+        1.5882
+      ],
+      "ctrl_range": [
+        -2.2515,
+        1.5882
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "right_shoulder_yaw_joint",
+      "joint": "right_shoulder_yaw_joint",
+      "qpos_index": 46,
+      "qvel_index": 46,
+      "joint_range": [
+        -2.618,
+        2.618
+      ],
+      "ctrl_range": [
+        -2.618,
+        2.618
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "right_elbow_joint",
+      "joint": "right_elbow_joint",
+      "qpos_index": 47,
+      "qvel_index": 47,
+      "joint_range": [
+        -1.0472,
+        2.0944
+      ],
+      "ctrl_range": [
+        -1.0471999999999997,
+        2.0944
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "right_wrist_roll_joint",
+      "joint": "right_wrist_roll_joint",
+      "qpos_index": 48,
+      "qvel_index": 48,
+      "joint_range": [
+        -1.97222,
+        1.97222
+      ],
+      "ctrl_range": [
+        -1.97222,
+        1.97222
+      ],
+      "force_limited": true,
+      "force_range": [
+        -25.0,
+        25.0
+      ]
+    },
+    {
+      "name": "right_wrist_pitch_joint",
+      "joint": "right_wrist_pitch_joint",
+      "qpos_index": 49,
+      "qvel_index": 49,
+      "joint_range": [
+        -1.61443,
+        1.61443
+      ],
+      "ctrl_range": [
+        -1.61443,
+        1.61443
+      ],
+      "force_limited": true,
+      "force_range": [
+        -5.0,
+        5.0
+      ]
+    },
+    {
+      "name": "right_wrist_yaw_joint",
+      "joint": "right_wrist_yaw_joint",
+      "qpos_index": 50,
+      "qvel_index": 50,
+      "joint_range": [
+        -1.61443,
+        1.61443
+      ],
+      "ctrl_range": [
+        -1.61443,
+        1.61443
+      ],
+      "force_limited": true,
+      "force_range": [
+        -5.0,
+        5.0
+      ]
+    },
+    {
+      "name": "left_thumb_CMC_FE_ctrl",
+      "joint": "left_thumb_CMC_FE",
+      "qpos_index": 22,
+      "qvel_index": 22,
+      "joint_range": [
+        -0.1745,
+        1.9199
+      ],
+      "ctrl_range": [
+        -0.17449999999999988,
+        1.9199
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_thumb_CMC_AA_ctrl",
+      "joint": "left_thumb_CMC_AA",
+      "qpos_index": 23,
+      "qvel_index": 23,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_thumb_MCP_FE_ctrl",
+      "joint": "left_thumb_MCP_FE",
+      "qpos_index": 24,
+      "qvel_index": 24,
+      "joint_range": [
+        -0.5236,
+        1.3963
+      ],
+      "ctrl_range": [
+        -0.5236000000000001,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_thumb_MCP_AA_ctrl",
+      "joint": "left_thumb_MCP_AA",
+      "qpos_index": 25,
+      "qvel_index": 25,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_thumb_IP_ctrl",
+      "joint": "left_thumb_IP",
+      "qpos_index": 26,
+      "qvel_index": 26,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_index_MCP_FE_ctrl",
+      "joint": "left_index_MCP_FE",
+      "qpos_index": 27,
+      "qvel_index": 27,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_index_MCP_AA_ctrl",
+      "joint": "left_index_MCP_AA",
+      "qpos_index": 28,
+      "qvel_index": 28,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_index_PIP_ctrl",
+      "joint": "left_index_PIP",
+      "qpos_index": 29,
+      "qvel_index": 29,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_index_DIP_ctrl",
+      "joint": "left_index_DIP",
+      "qpos_index": 30,
+      "qvel_index": 30,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_middle_MCP_FE_ctrl",
+      "joint": "left_middle_MCP_FE",
+      "qpos_index": 31,
+      "qvel_index": 31,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_middle_MCP_AA_ctrl",
+      "joint": "left_middle_MCP_AA",
+      "qpos_index": 32,
+      "qvel_index": 32,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_middle_PIP_ctrl",
+      "joint": "left_middle_PIP",
+      "qpos_index": 33,
+      "qvel_index": 33,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_middle_DIP_ctrl",
+      "joint": "left_middle_DIP",
+      "qpos_index": 34,
+      "qvel_index": 34,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_ring_MCP_FE_ctrl",
+      "joint": "left_ring_MCP_FE",
+      "qpos_index": 35,
+      "qvel_index": 35,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_ring_MCP_AA_ctrl",
+      "joint": "left_ring_MCP_AA",
+      "qpos_index": 36,
+      "qvel_index": 36,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_ring_PIP_ctrl",
+      "joint": "left_ring_PIP",
+      "qpos_index": 37,
+      "qvel_index": 37,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_ring_DIP_ctrl",
+      "joint": "left_ring_DIP",
+      "qpos_index": 38,
+      "qvel_index": 38,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_pinky_CMC_ctrl",
+      "joint": "left_pinky_CMC",
+      "qpos_index": 39,
+      "qvel_index": 39,
+      "joint_range": [
+        0.0,
+        0.2618
+      ],
+      "ctrl_range": [
+        0.0,
+        0.2618
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_pinky_MCP_FE_ctrl",
+      "joint": "left_pinky_MCP_FE",
+      "qpos_index": 40,
+      "qvel_index": 40,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_pinky_MCP_AA_ctrl",
+      "joint": "left_pinky_MCP_AA",
+      "qpos_index": 41,
+      "qvel_index": 41,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_pinky_PIP_ctrl",
+      "joint": "left_pinky_PIP",
+      "qpos_index": 42,
+      "qvel_index": 42,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "left_pinky_DIP_ctrl",
+      "joint": "left_pinky_DIP",
+      "qpos_index": 43,
+      "qvel_index": 43,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_thumb_CMC_FE_ctrl",
+      "joint": "right_thumb_CMC_FE",
+      "qpos_index": 51,
+      "qvel_index": 51,
+      "joint_range": [
+        -0.1745,
+        1.9199
+      ],
+      "ctrl_range": [
+        -0.17449999999999988,
+        1.9199
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_thumb_CMC_AA_ctrl",
+      "joint": "right_thumb_CMC_AA",
+      "qpos_index": 52,
+      "qvel_index": 52,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_thumb_MCP_FE_ctrl",
+      "joint": "right_thumb_MCP_FE",
+      "qpos_index": 53,
+      "qvel_index": 53,
+      "joint_range": [
+        -0.5236,
+        1.3963
+      ],
+      "ctrl_range": [
+        -0.5236000000000001,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_thumb_MCP_AA_ctrl",
+      "joint": "right_thumb_MCP_AA",
+      "qpos_index": 54,
+      "qvel_index": 54,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_thumb_IP_ctrl",
+      "joint": "right_thumb_IP",
+      "qpos_index": 55,
+      "qvel_index": 55,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_index_MCP_FE_ctrl",
+      "joint": "right_index_MCP_FE",
+      "qpos_index": 56,
+      "qvel_index": 56,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_index_MCP_AA_ctrl",
+      "joint": "right_index_MCP_AA",
+      "qpos_index": 57,
+      "qvel_index": 57,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_index_PIP_ctrl",
+      "joint": "right_index_PIP",
+      "qpos_index": 58,
+      "qvel_index": 58,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_index_DIP_ctrl",
+      "joint": "right_index_DIP",
+      "qpos_index": 59,
+      "qvel_index": 59,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_middle_MCP_FE_ctrl",
+      "joint": "right_middle_MCP_FE",
+      "qpos_index": 60,
+      "qvel_index": 60,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_middle_MCP_AA_ctrl",
+      "joint": "right_middle_MCP_AA",
+      "qpos_index": 61,
+      "qvel_index": 61,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_middle_PIP_ctrl",
+      "joint": "right_middle_PIP",
+      "qpos_index": 62,
+      "qvel_index": 62,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_middle_DIP_ctrl",
+      "joint": "right_middle_DIP",
+      "qpos_index": 63,
+      "qvel_index": 63,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_ring_MCP_FE_ctrl",
+      "joint": "right_ring_MCP_FE",
+      "qpos_index": 64,
+      "qvel_index": 64,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_ring_MCP_AA_ctrl",
+      "joint": "right_ring_MCP_AA",
+      "qpos_index": 65,
+      "qvel_index": 65,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_ring_PIP_ctrl",
+      "joint": "right_ring_PIP",
+      "qpos_index": 66,
+      "qvel_index": 66,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_ring_DIP_ctrl",
+      "joint": "right_ring_DIP",
+      "qpos_index": 67,
+      "qvel_index": 67,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_pinky_CMC_ctrl",
+      "joint": "right_pinky_CMC",
+      "qpos_index": 68,
+      "qvel_index": 68,
+      "joint_range": [
+        0.0,
+        0.2618
+      ],
+      "ctrl_range": [
+        0.0,
+        0.2618
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_pinky_MCP_FE_ctrl",
+      "joint": "right_pinky_MCP_FE",
+      "qpos_index": 69,
+      "qvel_index": 69,
+      "joint_range": [
+        -0.17453293,
+        1.5708
+      ],
+      "ctrl_range": [
+        -0.17453293000000003,
+        1.5708
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_pinky_MCP_AA_ctrl",
+      "joint": "right_pinky_MCP_AA",
+      "qpos_index": 70,
+      "qvel_index": 70,
+      "joint_range": [
+        -0.3491,
+        0.3491
+      ],
+      "ctrl_range": [
+        -0.3491,
+        0.3491
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_pinky_PIP_ctrl",
+      "joint": "right_pinky_PIP",
+      "qpos_index": 71,
+      "qvel_index": 71,
+      "joint_range": [
+        0.0,
+        1.7453
+      ],
+      "ctrl_range": [
+        0.0,
+        1.7453
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "right_pinky_DIP_ctrl",
+      "joint": "right_pinky_DIP",
+      "qpos_index": 72,
+      "qvel_index": 72,
+      "joint_range": [
+        0.0,
+        1.3963
+      ],
+      "ctrl_range": [
+        0.0,
+        1.3963
+      ],
+      "force_limited": false,
+      "force_range": [
+        0.0,
+        0.0
+      ]
+    }
+  ]
+}

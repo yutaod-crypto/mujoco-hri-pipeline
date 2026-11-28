@@ -1,0 +1,7 @@
+{
+  "episode": "evaluations/h103_shared_workspace_v1",
+  "scope": "human_motion_and_access_diagnostic",
+  "plate_pickup_verified": false,
+  "full_task_success": false,
+  "human_review": "pending"
+}

@@ -1,0 +1,111 @@
+{
+  "schema_version": 1,
+  "purpose": "Planning inventory; only implemented adapters may collect episodes. This file is not an executable task engine.",
+  "implemented": {
+    "fork_handover_v1": {
+      "task_id": "DEV-FORK-R2H-001",
+      "robot_mode": "anchored_g1_w01",
+      "human_mode": "scripted_kinematic_anatomical_receiver",
+      "reset_support": "horizontal fork on retargeted utensil rests, XY and yaw",
+      "contact_contract": "robot neck grasp and human handle support; robot-human contact forbidden",
+      "data_modes": [
+        "state_action_contact",
+        "optional_rgb_depth_segmentation"
+      ],
+      "generalization_status": "development pilot, not broad workspace or body/action coverage"
+    }
+  },
+  "planned": [
+    {
+      "manual_task": "H1-01",
+      "mechanism": "moving-human shared-workspace replenishment",
+      "missing": [
+        "occupancy-conditioned task graph",
+        "wait/yield/resume",
+        "event-conditioned reach variants"
+      ]
+    },
+    {
+      "manual_task": "H3-07",
+      "mechanism": "jointly pack a complete order",
+      "missing": [
+        "shared inventory and contribution evidence",
+        "task dependencies",
+        "physical container closure"
+      ]
+    },
+    {
+      "manual_task": "H1-02",
+      "mechanism": "loaded corridor yielding",
+      "missing": [
+        "floating-base locomotion",
+        "loaded balance",
+        "human-aware navigation"
+      ]
+    },
+    {
+      "manual_task": "H2-05",
+      "mechanism": "approach person, receive parcel and store",
+      "missing": [
+        "locomotion and stable stopping",
+        "parcel grasp and handover",
+        "cabinet articulation"
+      ]
+    },
+    {
+      "manual_task": "H3-01",
+      "mechanism": "co-carry and install a panel",
+      "missing": [
+        "bimanual load sharing",
+        "compliant dynamic partner",
+        "object wrench coordination",
+        "loaded turning and placement"
+      ]
+    }
+  ],
+  "h4_constraint": "Mannequin body fixed within each episode; posture may vary between episodes. Each task needs its own intentional-contact and completion rules.",
+  "in_development": {
+    "H1-03": {
+      "mechanism": "selective table clearing beside a dining guest",
+      "definition": "tasks/h1_03_table_clearing.json",
+      "available": [
+        "photo-guided scene",
+        "seated anatomical actor",
+        "task-specific current-state oracle",
+        "physical grasp component recorder",
+        "verified physical cup pickup, transport, cart release and retreat",
+        "nominal and +3 mm cup reset with exact fresh control replay",
+        "nominal episode with three mounted 10 Hz RGB-D/segmentation streams",
+        "small frozen-criteria action-improvement harness",
+        "verified obstructed plate wait, left pickup, right takeover and cart placement",
+        "ordered long-horizon evaluator (complete composed policy absent)",
+        "exact deterministic checkpoint SDK"
+      ],
+      "missing": [
+        "state-conditioned full multi-batch clearing controller",
+        "physical guest return in the complete task",
+        "verified natural arm-posture replacement",
+        "full-task forecast/execution validation"
+      ],
+      "collection_enabled": false,
+      "verified_components": {
+        "cup": {
+          "study": "evaluations/h103_cup_small_v1",
+          "revision": "rotated_carry",
+          "cases": [
+            "nominal",
+            "x_plus_3mm"
+          ],
+          "full_task_success": false
+        },
+        "plate": {
+          "verified": true,
+          "example": "plate_clearing",
+          "full_task_success": false,
+          "controller": "controllers/plate_verified",
+          "posture_replacement_verified": false
+        }
+      }
+    }
+  }
+}

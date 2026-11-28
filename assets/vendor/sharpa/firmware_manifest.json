@@ -1,0 +1,20 @@
+{
+  "commit": "d2db0b8ba4aeb737e6274d4c4386e210eedfa1da",
+  "files": [
+    {
+      "path": "assets/vendor/sharpa/wave_01/W01_firmware_joint_limits/README.md",
+      "url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/d2db0b8ba4aeb737e6274d4c4386e210eedfa1da/wave_01/W01_firmware_joint_limits/README.md",
+      "sha256": "5cf1e1a4889d3ae47830dea96e09d651827f3f1399b9bed2496308f017669812"
+    },
+    {
+      "path": "assets/vendor/sharpa/wave_01/W01_firmware_joint_limits/firmware_lookup_tables.py",
+      "url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/d2db0b8ba4aeb737e6274d4c4386e210eedfa1da/wave_01/W01_firmware_joint_limits/firmware_lookup_tables.py",
+      "sha256": "6960370a1bfe970d31f69472aebe6cb94c748a691e49bafaa191c3b6f6958254"
+    },
+    {
+      "path": "assets/vendor/sharpa/wave_01/W01_firmware_joint_limits/joint_soft_limits.py",
+      "url": "https://raw.githubusercontent.com/sharpa-robotics/sharpa-urdf-usd-xml/d2db0b8ba4aeb737e6274d4c4386e210eedfa1da/wave_01/W01_firmware_joint_limits/joint_soft_limits.py",
+      "sha256": "d9f9ecb4040526b6317cc119910d609afed806819483c9c92cff8eee620fbc6b"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "maximum_error_by_field": {
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "duration_s": 14.999999999997126,
+  "method": "Fresh declared reset and issued command replay; no state playback",
+  "artifact_sha256": {
+    "scene.xml": "be7e66dfa2faee2ef171a398d809a97429441b8a4475af6f9381fc5513917478",
+    "trajectory.h5": "ea31e00378b72d5fd91639e4f86e7a0fa6fad235ae5de56806c3be678a748817",
+    "actions.json": "1601335e0bb29423c88e4329732ed81f8b1ae9c1183498df3b9c21d3f5ac2938"
+  }
+}

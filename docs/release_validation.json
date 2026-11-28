@@ -1,0 +1,75 @@
+{
+  "release": "v0.1.0",
+  "validation_date": "2026-11-28",
+  "environment": {
+    "os": "Linux",
+    "python": "3.14",
+    "mujoco": "3.9.0",
+    "numpy": "2.5.3",
+    "h5py": "3.16.0",
+    "scipy": "1.18.1",
+    "Pillow": "12.3.0"
+  },
+  "tests": {
+    "passed": 179,
+    "skipped": 1,
+    "skip_reason": "Historical rejected human recording omitted from public release; synthetic anatomical tests retained."
+  },
+  "skill_validation": true,
+  "fork_contract_validation": true,
+  "bundled_asset_hash_validation": true,
+  "portable_replays": {
+    "fork_handover": {
+      "passed": true,
+      "complete_replay": true,
+      "commands": 1189,
+      "mode": "fresh declared reset; archived runtime and issued controls; no state playback",
+      "maximum_errors": {
+        "time": 0.0,
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "mocap_pos": 0.0,
+        "mocap_quat": 0.0,
+        "ctrl": 0.0
+      },
+      "original_evidence_unchanged": true
+    },
+    "cup_collection": {
+      "passed": true,
+      "complete_replay": true,
+      "commands": 750,
+      "mode": "fresh declared reset; archived runtime and issued controls; no state playback",
+      "maximum_errors": {
+        "time": 0.0,
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "mocap_pos": 0.0,
+        "mocap_quat": 0.0,
+        "ctrl": 0.0
+      },
+      "original_evidence_unchanged": true
+    },
+    "plate_clearing": {
+      "passed": true,
+      "complete_replay": true,
+      "commands": 2545,
+      "mode": "fresh declared reset; archived runtime and issued controls; no state playback",
+      "maximum_errors": {
+        "time": 0.0,
+        "qpos": 0.0,
+        "qvel": 0.0,
+        "mocap_pos": 0.0,
+        "mocap_quat": 0.0,
+        "ctrl": 0.0
+      },
+      "original_evidence_unchanged": true
+    }
+  },
+  "limits": [
+    "Selected development examples, not a statistical success-rate evaluation",
+    "Visual acceptance pending",
+    "Cup/plate are components, not full H1-03",
+    "Posture-repair transfer remains unverified",
+    "No locomotion or calibrated biomechanics"
+  ]
+}

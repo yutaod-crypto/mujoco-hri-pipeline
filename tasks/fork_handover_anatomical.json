@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "task_id": "DEV-FORK-R2H-001",
+  "title": "Palm-down fork pickup and anatomically constrained receiving arm",
+  "controller": "scripts/fork_handover.py",
+  "candidate_file": "configs/fork_anatomical_candidates.json",
+  "candidate_index": 0,
+  "receiver_file": "configs/fork_receiver_anatomical.json",
+  "seconds": 44.0,
+  "constraints": {
+    "adhesion": false,
+    "object_attachments": false,
+    "object_pose_overrides": false,
+    "friction_inflation": false,
+    "robot_pickup_palm_down": true,
+    "human_arm_limits": true
+  },
+  "phases": [
+    {
+      "id": "pickup",
+      "evidence": "Vertical approach, overlapping opposing-finger closure after measured palm arrival, grip-gated 12 cm lift and two-second unsupported neck retention during initial carry"
+    },
+    {
+      "id": "present_handle",
+      "evidence": "Retained neck grip and handle axis within 30 degrees of the receiver"
+    },
+    {
+      "id": "human_grip",
+      "evidence": "Object-conditioned closure; thumb and index oppose across the handle, with separate measured force targets"
+    },
+    {
+      "id": "human_take_load",
+      "evidence": "Human holds the handle while the robot settles downward by at most 6 mm through its arm actuators; measured human support at least 70% of fork weight for 0.30 s"
+    },
+    {
+      "id": "robot_release",
+      "evidence": "Geometry-screened W01 opening with thumb clearance reserve; zero robot contact and continued human support for 0.20 s"
+    },
+    {
+      "id": "human_retention",
+      "evidence": "Continued measured handle support on every declared receiving finger without robot contact"
+    },
+    {
+      "id": "retreat",
+      "evidence": "Collision-screened Cartesian path retimed from joint motion; continued human retention"
+    },
+    {
+      "id": "complete",
+      "evidence": "Independent final-two-second retention audit, correct ordering, no forbidden contact or attachments, exact fresh replay"
+    }
+  ],
+  "phase_semantics": "Descriptions explain the versioned controller; candidate/receiver files, index and seconds configure execution. Phase text is not executable code.",
+  "data": {
+    "physics_hz": 1000,
+    "control_hz": 50,
+    "camera_hz": 5,
+    "robot_cameras": [
+      "robot_head",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "ground_truth": "Current full state, geometry, velocities, contact forces/impulses and calibrated RGB/depth/segmentation; private actor inputs archived separately"
+  },
+  "limitations": [
+    "Anchored G1",
+    "Kinematic MakeHuman receiver",
+    "Uncalibrated simulation contact parameters",
+    "One example reset; no statistical or multi-body/action success claim",
+    "Manual H2-02 tool return/reset is excluded",
+    "Scripted constrained MakeHuman receiver; no motion-capture or population-level naturalness validation. Both arms require recorded-state anatomical and collision checks, followed by visual review."
+  ],
+  "research": "docs/grasp_selection.md",
+  "human_review": "pending",
+  "planning": {
+    "initial_object_pose": {
+      "position": [
+        0.32,
+        -0.3,
+        0.88
+      ],
+      "quaternion_wxyz": [
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    "grasp_indices": [
+      0
+    ],
+    "handover_offsets_m": [
+      [
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0.008
+      ],
+      [
+        0,
+        0.008,
+        0
+      ]
+    ],
+    "max_physics_attempts": 3,
+    "goal": {
+      "robot_region": "neck",
+      "human_region": "handle",
+      "final_owner": "human",
+      "position_tolerance_m": 0.04,
+      "orientation_tolerance_rad": 0.35
+    }
+  }
+}

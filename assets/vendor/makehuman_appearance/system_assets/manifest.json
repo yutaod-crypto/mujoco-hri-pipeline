@@ -1,0 +1,208 @@
+{
+  "archive_url": "https://files.makehumancommunity.org/asset_packs/makehuman_system_assets/makehuman_system_assets_cc0.zip",
+  "archive_etag": "10bbb7ea-6160e7c0d7996",
+  "license": "CC0-1.0",
+  "license_source": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+  "files": [
+    {
+      "path": "clothes/shoes04/shoes04.obj",
+      "sha256": "eac355a842a8eb8ae2f09fac8dd18a877a24ef2521ed2d6bf38559b42ce4b49a",
+      "bytes": 136910
+    },
+    {
+      "path": "clothes/shoes04/shoes04.mhmat",
+      "sha256": "dafb73d722453798f4d501f2bf2d668ba41c34fc252cd76d0716ea23baef8753",
+      "bytes": 1161
+    },
+    {
+      "path": "clothes/shoes04/shoes04_diffuse.png",
+      "sha256": "dc3d3c294ba5bf4a47a7840172154ce7ab587ff0737ace0712c4cc310089c232",
+      "bytes": 714208
+    },
+    {
+      "path": "clothes/shoes04/shoes04.thumb",
+      "sha256": "f6f6f0d30733ac1491072a453a82d105619c2af99228ec51d251cbf4776b8b7c",
+      "bytes": 37350
+    },
+    {
+      "path": "clothes/shoes04/shoes04.mhclo",
+      "sha256": "88223bf0c6168e85fd118015e4ca61612c6b35f42a79d7ce5df1864f1a6f715e",
+      "bytes": 119049
+    },
+    {
+      "path": "clothes/shoes04/shoes04.mhw",
+      "sha256": "02ef7fcd42d6063f3a8b4d22a79bceb02ab9a67e23ee9f2252a63ec3e53e0f27",
+      "bytes": 324727
+    },
+    {
+      "path": "clothes/male_casualsuit02/male_casualsuit02.mhclo",
+      "sha256": "f9e6821704a1508a02d5e416b2360785b705cfe5a130c359021a4b4570dcc43a",
+      "bytes": 145975
+    },
+    {
+      "path": "clothes/male_casualsuit02/male_casualsuit02_diffuse.png",
+      "sha256": "8e1e63c471a8eb6ea8be48f2d540c15c81d2e7744ff80c8fdac86a6e6fde3179",
+      "bytes": 3094130
+    },
+    {
+      "path": "clothes/male_casualsuit02/male_casualsuit02.mhmat",
+      "sha256": "20ab695fd8f6986e243427e03f8f9ec5a1c394ce8736eb6359f135a129ffb36a",
+      "bytes": 1396
+    },
+    {
+      "path": "clothes/male_casualsuit02/male_casualsuit02.thumb",
+      "sha256": "e994394780be666443e70349b7f9e55704895e699054a45b4113037fdbab8e68",
+      "bytes": 37906
+    },
+    {
+      "path": "clothes/male_casualsuit02/male_casualsuit02.obj",
+      "sha256": "e07cbd1a43d21bd700e6598f01f74341a9dd66eac4e035c8be8de2650eac380f",
+      "bytes": 170324
+    },
+    {
+      "path": "clothes/female_casualsuit02/female_casualsuit02_diffuse.png",
+      "sha256": "23bd3c8e4df3993fe3bdb849daba7a4dd0476f3a28fd8402cd28abbb26666f49",
+      "bytes": 4340869
+    },
+    {
+      "path": "clothes/female_casualsuit02/female_casualsuit02.mhmat",
+      "sha256": "d44cdca8e96ce4f78b79b5a92e15d6c607820ea5c5e8c30fe0104188635cfc9a",
+      "bytes": 1404
+    },
+    {
+      "path": "clothes/female_casualsuit02/female_casualsuit02.mhclo",
+      "sha256": "dbbce782dcb95f2dc9d9b70fe66629c9a177fe0a8d14fd546961ed01eeb556c8",
+      "bytes": 196616
+    },
+    {
+      "path": "clothes/female_casualsuit02/female_casualsuit02.thumb",
+      "sha256": "2a1e6d7c47961d3e8a3471ae7322d920f0265d91a54c2d43d518392414f1ad4c",
+      "bytes": 52518
+    },
+    {
+      "path": "clothes/female_casualsuit02/female_casualsuit02.obj",
+      "sha256": "569ce1a79f61c1a213fd813d14da656863e6832badaa41225543fcba93bbe1ce",
+      "bytes": 231599
+    },
+    {
+      "path": "clothes/female_casualsuit01/female_casualsuit01.mhmat",
+      "sha256": "7bef35aade88daf9f4597f3b3c9a45be51cc51caf44012d12ac4e005c8087689",
+      "bytes": 1404
+    },
+    {
+      "path": "clothes/female_casualsuit01/female_casualsuit01_diffuse.png",
+      "sha256": "414d46afa55fba09ad0913484d57df2ba6b597dc8193595a13a12436137dc21b",
+      "bytes": 3019656
+    },
+    {
+      "path": "clothes/female_casualsuit01/female_casualsuit01.thumb",
+      "sha256": "138a4bfb756f0cdfc8116d3f0ebcc14e1e20472bb225ead986b0cc3a8b291212",
+      "bytes": 31184
+    },
+    {
+      "path": "clothes/female_casualsuit01/female_casualsuit01.mhclo",
+      "sha256": "8a17e4edceeb22ef30ce102ed05fb3463ca0eeb61addc7811f4867fde5963fa4",
+      "bytes": 150568
+    },
+    {
+      "path": "clothes/female_casualsuit01/female_casualsuit01.obj",
+      "sha256": "b6cfaf08b291fe10ea312d37e98d5e328eced5828bdb6f96ecac6bf4ababe652",
+      "bytes": 175427
+    },
+    {
+      "path": "clothes/male_casualsuit01/male_casualsuit01_diffuse.png",
+      "sha256": "3fd0bba5dcbdea0ac427f644a6c7c298938f7369b8f96626621ce1e88989394e",
+      "bytes": 5531728
+    },
+    {
+      "path": "clothes/male_casualsuit01/male_casualsuit01.thumb",
+      "sha256": "cd8a8c9461b164542d8660b9beaae17636040c9199020b65755a03559809cfc1",
+      "bytes": 39401
+    },
+    {
+      "path": "clothes/male_casualsuit01/male_casualsuit01.mhmat",
+      "sha256": "043b25cefd398261b893d3dae58c81fc3e9633a25a01eafe66963591f5ad6eb6",
+      "bytes": 1345
+    },
+    {
+      "path": "clothes/male_casualsuit01/male_casualsuit01.mhclo",
+      "sha256": "78503ed7f56c149843d85e06e1164bc6871ce7319b2ef689237046352cc90de4",
+      "bytes": 570419
+    },
+    {
+      "path": "clothes/male_casualsuit01/male_casualsuit01.obj",
+      "sha256": "001921d237e408c35103720d046aa37f9c5512db1a179a5ede6a065cd504ba89",
+      "bytes": 699545
+    },
+    {
+      "path": "hair/short01/short01.thumb",
+      "sha256": "7e942d29322841a07a8a3feaf438fb9efb6b54f5b733909cecc51e79dcaca995",
+      "bytes": 35055
+    },
+    {
+      "path": "hair/short01/short01.mhclo",
+      "sha256": "ae1ffaa98da5753b803b3a173bede4895d2215e6bb94763f3765a71f0e984f35",
+      "bytes": 201588
+    },
+    {
+      "path": "hair/short01/short01.mhmat",
+      "sha256": "01e2e12ce3f3d3c859225456660acadcdd27d4f4b4d888bcbd6f11998cadd975",
+      "bytes": 1314
+    },
+    {
+      "path": "hair/short01/short01.obj",
+      "sha256": "d998d8416f9b5d5591f1d756f4d292288d000a6951bc0f4d2e8e72727bbc44fa",
+      "bytes": 194450
+    },
+    {
+      "path": "hair/short01/short01_diffuse.png",
+      "sha256": "f34a0957184e3d1e911ed59245f874f8d4843f61ee44ff49f43edb4be0196949",
+      "bytes": 2354146
+    },
+    {
+      "path": "hair/bob01/bob01.thumb",
+      "sha256": "f354364f4fbd0d83982ba77d1e8e63e15a3f73a04bd43538d076237602965336",
+      "bytes": 53628
+    },
+    {
+      "path": "hair/bob01/bob01.mhclo",
+      "sha256": "a295b11ab6c7808afa1e01d0c79fb595bbbd7885f65252766486c9fcf6d158c5",
+      "bytes": 352019
+    },
+    {
+      "path": "hair/bob01/bob01.mhmat",
+      "sha256": "9c3015044a832fb9a72a5d2f28218914ebfbdf6725cfd237cc53a3d95f054e3b",
+      "bytes": 1312
+    },
+    {
+      "path": "hair/bob01/bob01_diffuse.png",
+      "sha256": "2b38bc7a028e06e8e633accb7fe2dd1b2bacbb9d32463df73f39f82e63ef9009",
+      "bytes": 4243598
+    },
+    {
+      "path": "hair/bob01/bob01.obj",
+      "sha256": "d7fb73806f47ee37ba3c37bcfadff40a91ba99635d08c3e02d94b4acbf97c231",
+      "bytes": 396190
+    },
+    {
+      "path": "eyes/materials/brown_eye.png",
+      "sha256": "4659691c7295ad6206c78b003e5fd0e5f91dcd53032fa914a229bb48cabe424b",
+      "bytes": 610817
+    },
+    {
+      "path": "eyes/low-poly/low-poly.thumb",
+      "sha256": "27b09c5a2bd792671c99a00016ec836855278f199bc4753c3018f1ac73068c72",
+      "bytes": 15938
+    },
+    {
+      "path": "eyes/low-poly/low-poly.mhclo",
+      "sha256": "68582e28e9176cba7cfcf35208f671b6201b8d1bc95c32decff61a3160ec34d8",
+      "bytes": 1344
+    },
+    {
+      "path": "eyes/low-poly/low-poly.obj",
+      "sha256": "783fe1e6331162c876520b4c2bed7a8ca06354ca15497e8ebd68bb1b59f4d3de",
+      "bytes": 6604
+    }
+  ]
+}

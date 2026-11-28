@@ -1,0 +1,73 @@
+{
+  "schema_version": 1,
+  "task_id": "DEV-FORK-R2H-001",
+  "title": "Top-down fork pickup and handle-first human transfer",
+  "controller": "scripts/fork_handover.py",
+  "candidate_file": "configs/fork_palmdown_candidates.json",
+  "candidate_index": 0,
+  "receiver_file": "configs/fork_receiver_oblique.json",
+  "seconds": 44.0,
+  "constraints": {
+    "adhesion": false,
+    "object_attachments": false,
+    "object_pose_overrides": false,
+    "friction_inflation": false,
+    "robot_pickup_palm_down": true
+  },
+  "phases": [
+    {
+      "id": "pickup",
+      "evidence": "Vertical approach, staged opposing neck grip, 12 cm lift and unsupported hold"
+    },
+    {
+      "id": "present_handle",
+      "evidence": "Retained neck grip and handle axis within 30 degrees of the receiver"
+    },
+    {
+      "id": "human_grip",
+      "evidence": "Object-conditioned articulated closure; both receiving fingers contact the allowed handle"
+    },
+    {
+      "id": "human_take_load",
+      "evidence": "Articulated receiving lift and bounded robot index load yielding; measured human upward support at least 70% of fork weight for 0.30 s"
+    },
+    {
+      "id": "robot_release",
+      "evidence": "Opening planned around the observed fork and executed through W01 actuators; zero contact and human support for 0.20 s"
+    },
+    {
+      "id": "human_retention",
+      "evidence": "Continued measured handle support without robot contact"
+    },
+    {
+      "id": "retreat",
+      "evidence": "Collision-screened Cartesian path retimed from joint motion; continued human retention"
+    },
+    {
+      "id": "complete",
+      "evidence": "Independent final-two-second retention audit, correct ordering, no forbidden contact or attachments, exact fresh replay"
+    }
+  ],
+  "phase_semantics": "Descriptions explain the versioned controller; candidate/receiver files, index and seconds configure execution. Phase text is not executable code.",
+  "data": {
+    "physics_hz": 1000,
+    "control_hz": 50,
+    "camera_hz": 5,
+    "robot_cameras": [
+      "robot_head",
+      "left_wrist",
+      "right_wrist"
+    ],
+    "ground_truth": "Current full state, geometry, velocities, contact forces/impulses and calibrated RGB/depth/segmentation; private actor inputs archived separately"
+  },
+  "limitations": [
+    "Anchored G1",
+    "Kinematic MakeHuman receiver",
+    "Uncalibrated simulation contact parameters",
+    "One example reset; no statistical or multi-body/action success claim",
+    "Manual H2-02 tool return/reset is excluded",
+    "Robot pickup palm faces down; the receiving human uses an oblique underhand pinch. Naturalness requires user review."
+  ],
+  "research": "docs/grasp_selection.md",
+  "human_review": "pending"
+}

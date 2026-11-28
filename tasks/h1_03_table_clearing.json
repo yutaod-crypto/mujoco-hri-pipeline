@@ -1,0 +1,216 @@
+{
+  "schema_version": 2,
+  "task_id": "H1-03",
+  "title_zh": "\u5ba2\u4eba\u4ecd\u5728\u7528\u9910\u65f6\u5206\u6279\u6536\u9910\u5177",
+  "title": "Clear tableware in batches while a guest is still dining",
+  "status": "verified_separate_cup_and_plate_components; longer_task_evaluator_implemented; full_workflow_unverified",
+  "full_workflow_implemented": false,
+  "manual_source": "docs/benchmark_manual_extracted.txt",
+  "scene_reference": "configs/scenes/h1_03_reference.json",
+  "local_instantiation": {
+    "robot": "Anchored Unitree G1 with actuator-driven Sharpa W01 hands. One-plate left pickup, physical right takeover and cart placement are verified separately from cup collection.",
+    "human": "Two facing seated MakeHuman CC0 male/female bodies with real garment meshes and bounded kinematic arms",
+    "tableware": "Lightweight reusable cup and shallow plates; locally authored hollow collision geometry",
+    "note": "The photo supplies visual direction. Dimensions, tableware and thresholds are local engineering choices, not official task-library criteria."
+  },
+  "objects": {
+    "returned_cup": {
+      "initial_status": "returned",
+      "destination": "cart_cup_zone",
+      "mass_kg": 0.08,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    },
+    "returned_plate": {
+      "initial_status": "returned_but_blocked",
+      "destination": "cart_plate_zone",
+      "mass_kg": 0.1,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    },
+    "later_plate": {
+      "initial_status": "with_guest",
+      "destination_after_human_return": "cart_plate_zone",
+      "mass_kg": 0.085,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    },
+    "active_plate": {
+      "initial_status": "in_use",
+      "protected": true,
+      "mass_kg": 0.12,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    },
+    "active_cup": {
+      "initial_status": "in_use",
+      "protected": true,
+      "mass_kg": 0.09,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    },
+    "active_plate_guest2": {
+      "initial_status": "in_use",
+      "protected": true,
+      "mass_kg": 0.1,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    },
+    "active_cup_guest2": {
+      "initial_status": "in_use",
+      "protected": true,
+      "mass_kg": 0.09,
+      "role": "task_object",
+      "task_success_relevant": true,
+      "attachments": false
+    }
+  },
+  "required_order": [
+    "observe returned items and guest occupancy",
+    "physically grasp and move the blocking returned cup to the cart",
+    "Use the left hand to pick up the returned plate between the diners after current observed human-arm clearance; lift and retain it",
+    "Transfer the free plate to the right hand: establish opposing receiver contacts and measured load sharing before gradual left-hand release; verify right-only retention",
+    "reobserve; wait outside occupied space while the guest physically returns the later plate",
+    "collect the later plate only after measured return and guest-hand clearance",
+    "place tableware stably in the cart zones, release and retreat"
+  ],
+  "human_contribution": "A bounded arm motion physically pushes the later plate into the return region; no object pose updates.",
+  "planning": {
+    "initial_state": "Measured poses, velocities, contacts, geometry and joint limits",
+    "goal_state": "Returned tableware stably supported on cart; active tableware unchanged; robot hand released and clear",
+    "grasp_modes": [
+      "cup body opposition or enveloping grasp",
+      "plate rim pinch with sufficient multi-finger support"
+    ],
+    "trajectory_requirements": [
+      "IK feasibility and full swept clearance",
+      "finite actuator effort and normal friction",
+      "measured retention during transport",
+      "overlap safe phases after the full trajectory is verified"
+    ],
+    "human_coordination": "State-conditioned occupancy and physical return evidence; no fixed shared timeline masquerading as coordination",
+    "arm_assignment": {
+      "pickup": "left",
+      "receiver": "right",
+      "placement": "right",
+      "reason": "Plate between facing diners is closer to the left arm; cart is on the robot right. Require full-path reachability and self/human/fixture clearance, not nearest-distance alone."
+    },
+    "transfer_requirements": [
+      "Distinct available rim sectors",
+      "Both hands reachable in one shared object pose",
+      "Measured receiver contact and upward load before donor release",
+      "Right-only retention after left-hand clearance",
+      "No task-object attachment or post-reset state write"
+    ]
+  },
+  "prohibited": [
+    "sticky fingertips",
+    "attachments or welds on robot-manipulated or task-success-relevant objects",
+    "object pose writes after reset",
+    "friction inflation to conceal grasp failures",
+    "collecting active tableware",
+    "robot-human contact",
+    "promotion of component tests as full-task success"
+  ],
+  "completion_evidence_required": [
+    "valid nonpenetrating reset",
+    "cup moved before first-plate pickup",
+    "two physically retained and released plate batches",
+    "measured human contact that returns the later plate",
+    "reobservation and hand-clearance gate before later pickup",
+    "active objects remain undisturbed",
+    "stable cart support and clear robot retreat",
+    "full human anatomy, rate and collision audit",
+    "1 kHz contact audit and synchronized state/action streams",
+    "fresh control replay and forecast/execution binding"
+  ],
+  "review": {
+    "human_review": "pending",
+    "scene_preview": "evaluations/h103_scene/index.html",
+    "successful_episode": null
+  },
+  "dining_utensils": {
+    "bodies": [
+      "utensil_guest1",
+      "utensil_guest2"
+    ],
+    "kind": "fork",
+    "mass_kg": 0.04,
+    "held_at_reset": true,
+    "free_joints": false,
+    "attachments": true,
+    "contact_friction": [
+      0.8,
+      0.005,
+      0.0001
+    ],
+    "note": "Incidental dining tools may be rigid wrist children with fingers posed around the handle. This is animation assistance, not verified physical holding. The optional free_contact mode uses free joints and separately audits frictional retention. No utensil acquisition or food transfer is shown.",
+    "role": "incidental_human_prop",
+    "task_success_relevant": false,
+    "default_mode": "attached_context",
+    "available_modes": [
+      "attached_context",
+      "free_contact"
+    ],
+    "collision_enabled": true,
+    "grasp_retention_evaluated": false
+  },
+  "prop_attachment_policy": {
+    "allowed_role": "incidental_human_prop",
+    "requires_task_success_relevant": false,
+    "required": [
+      "fingers posed around the handle",
+      "collision geometry active",
+      "attachment and role exported in oracle and recordings",
+      "excluded from physical grasp and transfer scores"
+    ],
+    "forbidden_for": [
+      "robot-held objects",
+      "returned and active task tableware",
+      "human objects that must physically transfer or trigger task completion"
+    ]
+  },
+  "cart": {
+    "kind": "stationary wheeled clearing cart",
+    "mobility_implemented": false,
+    "collection_execution_implemented": true,
+    "destination": "cart top cup and plate zones",
+    "preview_contains_collected_plates": true,
+    "collection_scope": "one plate or cup component; combined full workflow not verified"
+  },
+  "shared_workspace_variant": {
+    "config": "configs/scenes/h103_shared_workspace_v1.json",
+    "status": "context_and_spatial_access_diagnostic",
+    "full_workflow_implemented": false,
+    "both_diners_left_arms_active": true,
+    "plate_pickup_verified": false,
+    "robot_left_arm": "Lower reset posture; attempted approach rejected by geometry screening.",
+    "note": "Near-diner blue-plate return zone; purple plate remains with guest. Current mesh access is separate from return permission and actual swept path."
+  },
+  "bimanual_variant": {
+    "config": "configs/scenes/h103_bimanual_v1.json",
+    "study": "experiments/h103_bimanual_20261126",
+    "status": "verified_one_plate_component",
+    "full_workflow_implemented": false,
+    "physical_trial_budget": 2,
+    "selected_episode": "demonstrations/h103_bimanual_pose_v3_transfer",
+    "full_task_success": false
+  },
+  "long_horizon_variant": {
+    "task": "tasks/h103_long_horizon_v1.json",
+    "scene": "configs/scenes/h103_long_horizon_v1.json",
+    "pipeline": "docs/h103_long_horizon.md",
+    "evaluator_implemented": true,
+    "full_robot_policy_composed": false,
+    "physical_human_return_implemented": false,
+    "harder_physical_successes": 1,
+    "harder_physical_attempts": 3,
+    "selected_plate_component": "demonstrations/h103_obstructed_plate_v3"
+  }
+}

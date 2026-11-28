@@ -1,0 +1,35 @@
+{
+  "status": "template_not_calibrated",
+  "units": "metres",
+  "world_axes": {
+    "x": "robot_forward",
+    "y": "robot_left",
+    "z": "up"
+  },
+  "real_scene_id": null,
+  "reference_photos": [],
+  "measured_dimensions": {
+    "counter_height": null,
+    "counter_width": null,
+    "counter_depth": null,
+    "robot_mount_pose_xyz_wxyz": null,
+    "human_standing_region_xy": null
+  },
+  "camera_calibration": {
+    "intrinsics_K": null,
+    "distortion": null,
+    "world_T_camera": null
+  },
+  "physical_calibration": {
+    "object_mass_kg": null,
+    "surface_friction": null,
+    "joint_damping": null,
+    "w01_mount_transform": null
+  },
+  "validation": {
+    "landmark_error_m": null,
+    "camera_reprojection_error_px": null,
+    "grasp_retention_pass": null,
+    "human_motion_source": null
+  }
+}

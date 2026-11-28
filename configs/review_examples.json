@@ -1,0 +1,25 @@
+{
+  "pickup": "fork_handover_20261126_124556_563045",
+  "coordination": null,
+  "grasp_probe": null,
+  "pickup_note": "0\u20138.82 s excerpt of the verified full recording: palm-down approach, overlapping thumb/index neck grasp, 12 cm lift and two-second unsupported retention during initial carry. The human waits in a constrained receiving pose.",
+  "handover": "fork_handover_20261126_124556_563045",
+  "reset_variations": [
+    {
+      "collection": "fork_reset_boundary_v1",
+      "case": "x_plus_20mm"
+    },
+    {
+      "collection": "fork_reset_pilot_v1",
+      "case": "x_plus_3mm"
+    },
+    {
+      "collection": "fork_reset_boundary_v1",
+      "case": "yaw_plus_15deg"
+    },
+    {
+      "collection": "fork_reset_pilot_v1",
+      "case": "yaw_plus_2deg"
+    }
+  ]
+}

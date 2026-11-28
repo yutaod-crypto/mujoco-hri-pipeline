@@ -1,0 +1,21 @@
+name: portable-pipeline
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      MUJOCO_GL: egl
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+          cache: pip
+      - run: pip install -e '.[dev,review]' -r requirements-tested.txt
+      - run: python scripts/bootstrap.py
+      - run: ./scripts/run.sh scripts/fork_example.py validate
+      - run: ./scripts/run.sh -m pytest tests -q

@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "collection_id": "fork_reset_boundary_v1",
+  "adapter": "fork_handover_v1",
+  "definition": "tasks/fork_handover_anatomical.json",
+  "seed": 20261126,
+  "split": "development",
+  "physics_attempts_per_case": 1,
+  "sampling": {
+    "method": "explicit",
+    "cases": [
+      {
+        "id": "x_plus_20mm",
+        "translation_m": [
+          0.02,
+          0,
+          0
+        ],
+        "yaw_degrees": 0
+      },
+      {
+        "id": "yaw_plus_15deg",
+        "translation_m": [
+          0,
+          0,
+          0
+        ],
+        "yaw_degrees": 15
+      }
+    ]
+  }
+}

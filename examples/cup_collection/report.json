@@ -1,0 +1,64 @@
+{
+  "evaluator_version": "h103_component_v2",
+  "evaluator_sha256": "5e4bc7f88d323ad9801e9103548f6d10e89ab591114c15be33ad37c443b64c07",
+  "limits": {
+    "min_lift_m": 0.08,
+    "max_tilt_deg": 20.0,
+    "min_finger_force_n": 0.05,
+    "max_finger_force_n": 30.0,
+    "max_active_displacement_m": 0.005,
+    "max_arm_speed_rad_s": 1.5,
+    "max_hand_speed_rad_s": 3.0,
+    "cart_speed_m_s": 0.02,
+    "cart_angular_speed_rad_s": 0.1,
+    "cart_xy_error_m": 0.035
+  },
+  "task_id": "H1-03",
+  "scope": "robot_manipulation_component",
+  "full_task_success": false,
+  "component_passed": true,
+  "checks": {
+    "valid_reset": true,
+    "physics_completed": true,
+    "unsupported_retention": true,
+    "upright_carry": true,
+    "robot_human_fixture_clearance": true,
+    "active_items_undisturbed": true,
+    "grasp_force_bounded": true,
+    "arm_speed_bounded": true,
+    "hand_speed_bounded": true,
+    "transport_retention": true,
+    "stable_cart_release": true
+  },
+  "exception": null,
+  "case": {
+    "id": "nominal",
+    "split": "development",
+    "kind": "cup",
+    "place": true,
+    "object_offset": [
+      0,
+      0,
+      0
+    ]
+  },
+  "candidate_id": "cup_body_tripod_v1",
+  "effort_n": 3.0,
+  "duration_s": 14.999999999997126,
+  "reset_penetrations": [],
+  "forbidden_contacts": [],
+  "forbidden_contact_count": 0,
+  "max_lift_m": 0.10617240620797863,
+  "hold_min_lift_m": 0.10113002732707133,
+  "hold_max_tilt_deg": 0.4440996935820431,
+  "peak_finger_force_n": 3.588786852077777,
+  "contact_audit_hz": 1000,
+  "human_review": "pending",
+  "fresh_replay": "pending",
+  "artifact_sha256": {
+    "scene.xml": "be7e66dfa2faee2ef171a398d809a97429441b8a4475af6f9381fc5513917478",
+    "trajectory.h5": "fbf3a04d0cb97f4f1e0c10318d720b6d1a7666d9f2742da172e30c06df019c51",
+    "actions.json": "7226d8cdd8f21bc0a6b7419ced7bf6a6314947fa035ddf00beaf21f7127c9dbe",
+    "physics_audit.jsonl.gz": "7910e6b723dec6572917cd368fed4e05db8b62c26d943b3559db38e59e4e60a2"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "version": 9,
+  "transfer_object": "fork",
+  "interpolate_ik": false,
+  "human_spec": {
+    "height": 1.7,
+    "width_scale": 1.0,
+    "appearance": "teal",
+    "collision": "mesh",
+    "fingers": true,
+    "action": "reach_hold"
+  },
+  "rendezvous_motion": "minimum_jerk",
+  "rendezvous_standoff": 0.4,
+  "human_mode": "held_receive",
+  "park_left": true,
+  "ready_reset": true,
+  "profile": "smooth",
+  "receive_object": null,
+  "human_config": {
+    "start_delay": 0.0,
+    "dwell_extension": 0.0
+  },
+  "control_dt": 0.02
+}

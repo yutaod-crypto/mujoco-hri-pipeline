@@ -1,0 +1,52 @@
+# Scripted controllers and supported entrypoints
+
+Run commands from the repository root after installation and bootstrap. The examples
+use actuator commands, physical task objects and a shared simulation clock.
+
+| Adapter | Robot controller | Human controller | Admission |
+|---|---|---|---|
+| `scripts/run_example.py fork` | Object-state grasp planning, arm IK and rate-limited hand commands; contact-gated release | Anatomical reach/hold and object-conditioned finger closure | Fresh execution, physics/human checks and command replay |
+| `scripts/run_example.py cup` | Pinned `controllers/cup_verified.py`: pickup, rotated carry, placement, release and retreat | Scripted diners in `dining_env.py` | One physical trial and fresh replay; one component |
+| `scripts/run_example.py plate` | Pinned `controllers/plate_verified/`: left pickup, shared support, right carry, torso turn and cart placement | Two diners plus observed path-clearance gate | Physical component report; independent audits and replay still required |
+
+The pinned plate package contains its own runtime. The launcher selects it before
+importing `hri_benchmark`; changes to the development controller do not silently alter
+this baseline. It retains the wrist-heavy motion in the release video. The handover
+posture repair is not promoted. Newly generated runs are attempts, not automatically
+accepted dataset entries.
+
+For a newly generated plate episode, replace `demonstrations/plate_NEW` below with
+the printed episode directory. Its scene already contains paths for your clone.
+
+```bash
+./scripts/run.sh scripts/verify_bimanual_replay.py demonstrations/plate_NEW
+./scripts/run.sh scripts/verify_plate_coordination.py demonstrations/plate_NEW
+./scripts/run.sh scripts/audit_dining_episode.py demonstrations/plate_NEW
+```
+
+Check each report's `passed` field, the physical component report, and the recorded
+motion before adding the episode to a gallery. A replay verifies reproducibility;
+it does not independently establish collision safety or naturalness. For downloaded
+release episodes, use `scripts/replay_example.py ALIAS`, which additionally relocates
+immutable asset paths without rewriting the archived evidence.
+
+The head and wrists are camera mounts. Arm IK targets the end-effector while
+finger presets/optimized joint targets shape the grasp; those presets alone do not
+prove retention. Hand controllers bound commands, speed and effort. The plate
+trajectory uses fitted joint paths with separate grasp and support gates. No learned
+policy or external inference service is needed to execute these controllers.
+
+Useful authoring tools:
+
+- `scripts/fork_example.py validate|plan|run|verify|review`: complete fork adapter.
+- `scripts/h103_scene_preview.py`: reference-informed room/actor preview only.
+- `scripts/collect_hri.py prepare|run|status CONFIG`: bounded fork reset collection.
+- `scripts/hri_improve.py new|evaluate|report|replay`: small component experiments
+  with frozen criteria and explicit budgets. Inspect `--help` for each subcommand.
+- `src/hri_benchmark/checkpoints.py`: deterministic plate checkpoint SDK; see
+  [checkpoint repairs](checkpoint_repairs.md).
+
+Other scripts retain development utilities and rejected search approaches. They are
+not a universal task API. In particular, the checkpoint CLI expects a separately
+prepared study/runtime/admission ledger, and the old review builders are not the
+public release gallery generator. Do not invoke them blindly against release data.

@@ -1,0 +1,50 @@
+{
+  "passed": true,
+  "checks": {
+    "state_clock_50hz": true,
+    "command_count": true,
+    "terminal_clock": true,
+    "complete_1khz_contact_clock": true,
+    "no_forbidden_contacts": true,
+    "camera_clock_10hz": true,
+    "robot_head_complete_rgbd_seg_calibration": true,
+    "left_wrist_complete_rgbd_seg_calibration": true,
+    "right_wrist_complete_rgbd_seg_calibration": true,
+    "manifest_hashes": true,
+    "food_visual_bindings": true
+  },
+  "commands": 2545,
+  "physics_contact_rows": 50900,
+  "maximum_clock_error_s": 2.7924329515371937e-11,
+  "cameras": {
+    "robot_head": {
+      "frames": 509,
+      "resolution": [
+        320,
+        240
+      ],
+      "first_time_s": 0.0,
+      "last_time_s": 50.79999999997231
+    },
+    "left_wrist": {
+      "frames": 509,
+      "resolution": [
+        320,
+        240
+      ],
+      "first_time_s": 0.0,
+      "last_time_s": 50.79999999997231
+    },
+    "right_wrist": {
+      "frames": 509,
+      "resolution": [
+        320,
+        240
+      ],
+      "first_time_s": 0.0,
+      "last_time_s": 50.79999999997231
+    }
+  },
+  "contact_timestamp_note": "contact_state_time identifies force-evaluation geometry; time identifies interval-end integrated velocity. The parent timestamps apply to nested plate measurements too.",
+  "full_task_success": false
+}

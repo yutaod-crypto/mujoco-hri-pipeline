@@ -1,0 +1,179 @@
+{
+  "schema_version": 1,
+  "task_id": "DEV-FORK-R2H-001",
+  "title": "Pick up a fork by its neck and offer its handle to the human",
+  "source": {
+    "manual": "HRI\u5177\u4f53\u4efb\u52a1\u4e0e\u73af\u5883\u642d\u5efa\u624b\u518c_32\u9879.pdf",
+    "related_task": "H2-02",
+    "relationship": "User-requested fork handover, related to handle-first tool delivery in H2-02. Does not implement tool return/reset.",
+    "threshold_provenance": "Local engineering choices, not thresholds from the manual"
+  },
+  "implementation": "fork_receive_v1",
+  "scene": {
+    "builder": "hri_benchmark.workcell.build_workcell",
+    "robot": "anchored G1 with two Sharpa W01 hands",
+    "human": "MakeHuman CC0 body, 54 bones with mesh-derived convex collision pieces including fingers; kinematic actor",
+    "object_body": "fork",
+    "layout": "One dark steel fork with a blue handle band on two physical utensil rests above the white cutting surface",
+    "reference_document": "docs/scene_references.md",
+    "reset": "Open elevated robot arms; free fork on two gravity supports; human at rest. Rests expose the thin neck underside and are not attachments.",
+    "units": {
+      "position": "m",
+      "angle": "rad",
+      "time": "s",
+      "force": "N",
+      "quaternion": "wxyz",
+      "pose_frame": "world"
+    }
+  },
+  "execution": {
+    "seconds": 10.0,
+    "profile": "smooth",
+    "human_mode": "held_receive",
+    "human_delay": 0.0,
+    "human_pause": 0.0,
+    "receive_object": null,
+    "human_profile": "adult_170_medium",
+    "human_action": "reach_hold",
+    "rendezvous_motion": "minimum_jerk",
+    "camera_hz": 5,
+    "object_kind": "fork",
+    "interpolate_ik": false
+  },
+  "constraints": {
+    "adhesion": false,
+    "object_attachments": false,
+    "object_pose_overrides": false,
+    "friction_inflation": false,
+    "human_robot_contact_allowed_in_diagnostic": false,
+    "note": "This definition configures the legacy positioning diagnostic. The full unassisted fork example is tasks/fork_handover_example.json with scripts/fork_example.py; human contact is restricted to the handle."
+  },
+  "roles": {
+    "human": "Reach and hold at a separated receiving pose; close fingers on the handle only after the robot delivers and retains the fork. Never grasp the tines.",
+    "robot": "Pinch the fork neck with thumb and index, lift and retain it, present the unoccupied handle toward the human, release only after measured handle grip, then retreat.",
+    "ownership": "rests -> robot neck grasp -> shared neck/handle support -> human handle grip"
+  },
+  "phases": [
+    {
+      "id": "receiver_ready",
+      "entry": "valid reset",
+      "human_action": "reach and hold",
+      "robot_action": "hold elevated ready pose",
+      "exit_evidence": "observed wrist in receiving region and speed below 0.015 m/s for 0.30 s",
+      "on_failure": "wait until episode timeout",
+      "implementation": "executed"
+    },
+    {
+      "id": "pickup",
+      "entry": "valid free object and reachable grasp",
+      "human_action": "keep receiving pose",
+      "robot_action": "Collision-checked approach; thumb/index neck pinch; unsupported lift and hold, leaving handle free",
+      "exit_evidence": "Valid nonpenetrating reset, opposing neck contacts, no rest/table support and stable unsupported lift; preshaped initial contact is not pickup",
+      "on_failure": "stop or bounded regrasp; never attach object",
+      "implementation": "Executed and independently verified in fork_handover_20261125_221102_358302 through the standalone full-fork pipeline; see docs/fork_handover.md."
+    },
+    {
+      "id": "standoff",
+      "entry": "receiver ready; full delivery additionally requires verified pickup",
+      "human_action": "hold receiving pose",
+      "robot_action": "minimum-jerk approach to observed wrist offset [-0.40, 0, 0.03] m; nominal Cartesian command speed <=0.10 m/s",
+      "exit_evidence": "palm error <0.012 m and speed <0.025 m/s for 0.30 s",
+      "on_failure": "stop progression if receiver moves; timeout if unreachable",
+      "implementation": "executed without an object in diagnostic"
+    },
+    {
+      "id": "delivery",
+      "entry": "arrived with retained object",
+      "human_action": "Close thumb and fingers around handle only after measured delivery",
+      "robot_action": "Carry retained fork handle first toward the observed receiving hand; keep tines behind the neck relative to the receiver",
+      "exit_evidence": "Handle orientation within 30 degrees of receiver direction, human contacts inside the handle zone, no tines/body contact, retained robot neck grip",
+      "on_failure": "hold or recover while preserving support",
+      "implementation": "Executed and independently verified in fork_handover_20261125_221102_358302 through the standalone full-fork pipeline; see docs/fork_handover.md."
+    },
+    {
+      "id": "shared_support",
+      "entry": "delivered object, robot grasp retained",
+      "human_action": "support object",
+      "robot_action": "hold",
+      "exit_evidence": "Opposing human finger contacts on handle only, upward support >=70% weight and low relative motion sustained 0.30 s; robot still holds neck",
+      "on_failure": "no release",
+      "implementation": "Executed and independently verified in fork_handover_20261125_221102_358302 through the standalone full-fork pipeline; see docs/fork_handover.md."
+    },
+    {
+      "id": "release",
+      "entry": "sustained shared support",
+      "human_action": "maintain support",
+      "robot_action": "open hand",
+      "exit_evidence": "robot contact released and human support sustained 0.20 s",
+      "on_failure": "abort on support loss",
+      "implementation": "Executed and independently verified in fork_handover_20261125_221102_358302 through the standalone full-fork pipeline; see docs/fork_handover.md."
+    },
+    {
+      "id": "retention",
+      "entry": "robot released",
+      "human_action": "retain object",
+      "robot_action": "hold before retreat",
+      "exit_evidence": "human retains object without robot contact for 0.50 s",
+      "on_failure": "abort on support loss; dropped object is failure",
+      "implementation": "Executed and independently verified in fork_handover_20261125_221102_358302 through the standalone full-fork pipeline; see docs/fork_handover.md."
+    },
+    {
+      "id": "retreat",
+      "entry": "verified human retention",
+      "human_action": "retain object",
+      "robot_action": "withdraw to ready pose",
+      "exit_evidence": "settled retreat pose, correct object owner, no constraint violation",
+      "on_failure": "failed completion",
+      "implementation": "Executed and independently verified in fork_handover_20261125_221102_358302 through the standalone full-fork pipeline; see docs/fork_handover.md."
+    }
+  ],
+  "observations": {
+    "policy": [
+      "current robot and object poses and velocities",
+      "current human wrist pose and velocity",
+      "current contact forces",
+      "joint state, model geometry and limits",
+      "calibrated RGB-D and segmentation snapshots",
+      "fork local grasp regions and current world poses of neck, handle and tines; observed handle direction toward receiving wrist"
+    ],
+    "private": [
+      "future human motion schedule",
+      "phase ground-truth history",
+      "evaluator state",
+      "definition phases and future action descriptions"
+    ],
+    "rates": {
+      "physics_hz": 1000,
+      "policy_hz": 50,
+      "contact_audit_hz": 1000,
+      "clearance_check_hz": 50
+    },
+    "camera_sampling": "Three synchronized mounted cameras at 5 Hz; 640x480 RGB, optical depth, segmentation and per-frame calibration"
+  },
+  "evaluation": {
+    "diagnostic_success": "spatial arrival, held receiver pose, current-state policy reproducibility, no prohibited contacts and exact fresh replay",
+    "handover_success": "Valid reset -> physical neck pickup and unsupported retention -> handle-first delivery -> human handle grip/shared support -> robot release -> sustained human retention -> robot retreat, without forbidden contact or attachments",
+    "full_manual_success": "not supported; tool return and reset are also required for H2-02",
+    "failure_labels": [
+      "invalid_reset",
+      "unreachable",
+      "receiver_moved",
+      "grasp_failed",
+      "support_lost",
+      "object_dropped",
+      "forbidden_contact",
+      "timeout",
+      "numerical_failure",
+      "replay_failed"
+    ],
+    "promotion_cases": [
+      "normal positive baseline",
+      "fixed-timing weak baseline",
+      "receiver delayed",
+      "receiver withdraws",
+      "object slips",
+      "human never establishes support"
+    ],
+    "human_review": "pending"
+  }
+}

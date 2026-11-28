@@ -1,0 +1,178 @@
+{
+  "schema_version": 1,
+  "task_id": "DEV-R2H-001",
+  "title": "Stationary receiver and robot delivery standoff",
+  "source": {
+    "manual": "HRI\u5177\u4f53\u4efb\u52a1\u4e0e\u73af\u5883\u642d\u5efa\u624b\u518c_32\u9879.pdf",
+    "related_task": "H2-02",
+    "relationship": "Local robot-to-human preparation diagnostic; not the manual's full tool-delivery, return and reset workflow.",
+    "threshold_provenance": "Local engineering choices, not thresholds from the manual"
+  },
+  "implementation": "held_receive_v2",
+  "scene": {
+    "builder": "hri_benchmark.workcell.build_workcell",
+    "robot": "anchored G1 with two Sharpa W01 hands",
+    "human": "MakeHuman CC0 body, 54 bones with mesh-derived convex collision pieces including fingers; kinematic actor",
+    "object_body": "package_0",
+    "layout": "food-prep counter; blue single-stripe package_0 and red double-stripe package_1",
+    "reference_document": "docs/scene_references.md",
+    "reset": "elevated open robot arms, human at rest, packages on counter",
+    "units": {
+      "position": "m",
+      "angle": "rad",
+      "time": "s",
+      "force": "N",
+      "quaternion": "wxyz",
+      "pose_frame": "world"
+    }
+  },
+  "execution": {
+    "seconds": 10.0,
+    "profile": "smooth",
+    "human_mode": "held_receive",
+    "human_delay": 0.0,
+    "human_pause": 0.0,
+    "receive_object": null,
+    "human_profile": "adult_170_medium",
+    "human_action": "reach_hold",
+    "rendezvous_motion": "minimum_jerk",
+    "camera_hz": 5,
+    "object_kind": "packages",
+    "interpolate_ik": false
+  },
+  "constraints": {
+    "adhesion": false,
+    "object_attachments": false,
+    "object_pose_overrides": false,
+    "friction_inflation": false,
+    "human_robot_contact_allowed_in_diagnostic": false,
+    "note": "Future transfer permits object\u2013human receiving-hand support; incidental robot\u2013human and object\u2013body contacts remain forbidden. Geometry and force limits must be defined before enabling it."
+  },
+  "roles": {
+    "human": "Reach receiving pose and keep it; future finger closure must be conditioned on delivered object pose and contact.",
+    "robot": "Observe settled receiving wrist, approach separated standoff, hold; future pickup must precede object delivery.",
+    "ownership": "counter -> robot -> shared support -> human; measured support, never an animation timestamp"
+  },
+  "phases": [
+    {
+      "id": "receiver_ready",
+      "entry": "valid reset",
+      "human_action": "reach and hold",
+      "robot_action": "hold elevated ready pose",
+      "exit_evidence": "observed wrist in receiving region and speed below 0.015 m/s for 0.30 s",
+      "on_failure": "wait until episode timeout",
+      "implementation": "executed"
+    },
+    {
+      "id": "pickup",
+      "entry": "valid free object and reachable grasp",
+      "human_action": "keep receiving pose",
+      "robot_action": "pre-shape, approach, close, lift and hold",
+      "exit_evidence": "opposing contacts, unsupported lift and stable retained object",
+      "on_failure": "stop or bounded regrasp; never attach object",
+      "implementation": "missing; bypassed only in positioning diagnostic"
+    },
+    {
+      "id": "standoff",
+      "entry": "receiver ready; full delivery additionally requires verified pickup",
+      "human_action": "hold receiving pose",
+      "robot_action": "minimum-jerk approach to observed wrist offset [-0.40, 0, 0.03] m; nominal Cartesian command speed <=0.10 m/s",
+      "exit_evidence": "palm error <0.012 m and speed <0.025 m/s for 0.30 s",
+      "on_failure": "stop progression if receiver moves; timeout if unreachable",
+      "implementation": "executed without an object in diagnostic"
+    },
+    {
+      "id": "delivery",
+      "entry": "arrived with retained object",
+      "human_action": "close fingers around available object region",
+      "robot_action": "object-conditioned final approach; preserve grasp",
+      "exit_evidence": "human hand establishes support without forbidden contact",
+      "on_failure": "hold or recover while preserving support",
+      "implementation": "Finger mesh articulation available; object-conditioned human grasp controller and final delivery path missing"
+    },
+    {
+      "id": "shared_support",
+      "entry": "delivered object, robot grasp retained",
+      "human_action": "support object",
+      "robot_action": "hold",
+      "exit_evidence": "human upward support >=70% object weight with low relative motion; sustained 0.30 s",
+      "on_failure": "no release",
+      "implementation": "heuristic detector and protocol tested; physical positive case unverified"
+    },
+    {
+      "id": "release",
+      "entry": "sustained shared support",
+      "human_action": "maintain support",
+      "robot_action": "open hand",
+      "exit_evidence": "robot contact released and human support sustained 0.20 s",
+      "on_failure": "abort on support loss",
+      "implementation": "protocol tested; physical positive case unverified"
+    },
+    {
+      "id": "retention",
+      "entry": "robot released",
+      "human_action": "retain object",
+      "robot_action": "hold before retreat",
+      "exit_evidence": "human retains object without robot contact for 0.50 s",
+      "on_failure": "abort on support loss; dropped object is failure",
+      "implementation": "protocol tested; physical positive case unverified"
+    },
+    {
+      "id": "retreat",
+      "entry": "verified human retention",
+      "human_action": "retain object",
+      "robot_action": "withdraw to ready pose",
+      "exit_evidence": "settled retreat pose, correct object owner, no constraint violation",
+      "on_failure": "failed completion",
+      "implementation": "retreat command exists; full terminal evaluator missing"
+    }
+  ],
+  "observations": {
+    "policy": [
+      "current robot and object poses and velocities",
+      "current human wrist pose and velocity",
+      "current contact forces",
+      "joint state, model geometry and limits",
+      "calibrated RGB-D and segmentation snapshots"
+    ],
+    "private": [
+      "future human motion schedule",
+      "phase ground-truth history",
+      "evaluator state",
+      "definition phases and future action descriptions"
+    ],
+    "rates": {
+      "physics_hz": 1000,
+      "policy_hz": 50,
+      "contact_audit_hz": 1000,
+      "clearance_check_hz": 50
+    },
+    "camera_sampling": "Three synchronized robot cameras at configurable 5 Hz by default; head, left wrist and right wrist; 320x240 RGB, optical depth and segmentation with per-frame calibration"
+  },
+  "evaluation": {
+    "diagnostic_success": "spatial arrival, held receiver pose, current-state policy reproducibility, no prohibited contacts and exact fresh replay",
+    "handover_success": "verified pickup -> delivered object -> sustained shared support -> release -> human retention -> completed retreat; no forbidden contact or assistance",
+    "full_manual_success": "not supported; tool return and reset are also required for H2-02",
+    "failure_labels": [
+      "invalid_reset",
+      "unreachable",
+      "receiver_moved",
+      "grasp_failed",
+      "support_lost",
+      "object_dropped",
+      "forbidden_contact",
+      "timeout",
+      "numerical_failure",
+      "replay_failed"
+    ],
+    "promotion_cases": [
+      "normal positive baseline",
+      "fixed-timing weak baseline",
+      "receiver delayed",
+      "receiver withdraws",
+      "object slips",
+      "human never establishes support"
+    ],
+    "human_review": "pending"
+  }
+}

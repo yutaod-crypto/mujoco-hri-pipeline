@@ -1,0 +1,8 @@
+{
+  "study": "evaluations/h103_cup_small_v1",
+  "revision": "rotated_carry",
+  "case": "nominal",
+  "scope": "cup_manipulation_component",
+  "full_task_success": false,
+  "human_review": "pending"
+}

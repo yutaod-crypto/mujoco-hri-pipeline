@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": {
+    "matching_render_bindings": true,
+    "decoration_only": true,
+    "correct_body_ids": true,
+    "exactly_two_complete_clusters": true,
+    "centered_inside_plate_well_and_on_surface": true,
+    "all_recorded_frames_centered": true,
+    "camera_times_align": true
+  },
+  "scope": "Independent visual-binding geometry and clock audit; no food dynamics or visual acceptance claim",
+  "state_samples": 2545,
+  "maximum_centroid_error_m": 2.7194799110210365e-16,
+  "artifact_sha256": {
+    "scene.xml": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+    "trajectory.h5": "2e41bbc84e993b8a27bcf865118fd3e7be87c75ea24ca94d3fa115acdfd56aa2",
+    "presentation.json": "b4b7ccc0932f7c364556059190c747817009662d797afd593769fa64588b2bfc",
+    "render_metadata.json": "73b9a66b626762d41d79c8f57a107edccd1921ffcf8f6f25a7d571a43959b00e",
+    "food_visual_ground_truth.h5": "9085593738537df0a5424a4816059d9f80f1d2094e5a1d02aa2f83c025841569"
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "collection_id": "fork_reset_pilot_v1",
+  "adapter": "fork_handover_v1",
+  "definition": "tasks/fork_handover_anatomical.json",
+  "seed": 20261126,
+  "split": "development",
+  "physics_attempts_per_case": 1,
+  "sampling": {
+    "method": "explicit",
+    "cases": [
+      {"id": "nominal", "translation_m": [0, 0, 0], "yaw_degrees": 0},
+      {"id": "x_plus_3mm", "translation_m": [0.003, 0, 0], "yaw_degrees": 0},
+      {"id": "yaw_plus_2deg", "translation_m": [0, 0, 0], "yaw_degrees": 2}
+    ]
+  }
+}

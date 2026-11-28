@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "task_id": "H1-03",
+  "source": {
+    "kind": "user_image",
+    "provided_in_conversation": true,
+    "local_path": null,
+    "pixel_dimensions": [
+      799,
+      596
+    ],
+    "description": "Wood dining table with broad curved pedestal ends, four slatted wood chairs with pale seats, teal walls, large white divided-light window, blue/cream patterned rug, navy blue vases with flower branches on a tray, and a framed bridge picture."
+  },
+  "priority": "Use the supplied photo as the visual reference; online sources are supplementary dimensional/context references.",
+  "estimated_dimensions_m": {
+    "table_height": 0.76,
+    "table_width": 0.92,
+    "table_length": 1.4,
+    "chair_seat_height": 0.455
+  },
+  "task_adaptations": [
+    "G1 at the near service side; one chair pulled away to make space.",
+    "Two facing seated guests: MakeHuman male and female morphs with imported CC0 clothing, hair, shoes and eyes.",
+    "Adjacent wheeled clearing cart inside the anchored robot reach envelope.",
+    "Distinct returned and active tableware; initially blocking returned cup.",
+    "Decorative centerpiece placed away from the manipulation area.",
+    "Occupied chair centers moved 0.15 m outward to provide forearm clearance at the table edge; both diners remain facing across the table."
+  ],
+  "supplementary_sources": [
+    {
+      "url": "https://www.ikea.com/us/en/p/lisabo-table-ash-veneer-70294339/",
+      "use": "Dining furniture proportions; not the exact pictured product."
+    },
+    {
+      "url": "https://bdml.stanford.edu/Main/TRIHouseholdRobot",
+      "use": "Separate rim pinch and enveloping mug grasp strategies; no suction used."
+    },
+    {
+      "url": "https://arxiv.org/abs/2602.15767",
+      "use": "Context-sensitive, unobtrusive dining assistance; does not validate this simulation."
+    },
+    {
+      "url": "https://robocasa.ai/assets/robocasa_rss24.pdf",
+      "use": "Real layout references, modular furniture, detailed materials and explicit rendering fidelity. No RoboCasa asset pack imported."
+    },
+    {
+      "url": "https://static.makehumancommunity.org/assets/assetpacks/makehuman_system_assets.html",
+      "use": "CC0 clothes, hair, eyes and shoes; archive entries and hashes retained."
+    },
+    {
+      "url": "https://polyhaven.com/a/wood_table_001",
+      "use": "CC0 photographed wood material"
+    },
+    {
+      "url": "https://polyhaven.com/a/fabric_pattern_07",
+      "use": "CC0 fabric material; red woven cushions are a style adaptation from the pale reference cushions."
+    }
+  ],
+  "fidelity": {
+    "metric_reconstruction": false,
+    "reference_pixels_archived": false,
+    "materials": "Photographed Poly Haven CC0 wood and fabric; procedural rug and original authored furniture.",
+    "human_review": "pending"
+  }
+}

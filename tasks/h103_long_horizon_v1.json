@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "task_id": "H1-03",
+  "variant": "long_horizon_v1",
+  "scene": "configs/scenes/h103_long_horizon_v1.json",
+  "status": "executable_evaluator_and_admission; full_robot_policy_not_yet_composed",
+  "full_task_success": false,
+  "timeout_s": 180,
+  "goals": {
+    "returned_cup": [
+      1.27,
+      -0.53,
+      0.76
+    ],
+    "returned_plate": [
+      0.98,
+      -0.53,
+      0.76
+    ],
+    "later_plate": [
+      1.2,
+      -0.7,
+      0.76
+    ]
+  },
+  "return_region": {
+    "x": [
+      0.35,
+      0.57
+    ],
+    "y": [
+      -0.09,
+      0.13
+    ]
+  },
+  "table_support_geoms": [
+    "fixture_dining_top"
+  ],
+  "retreat_workspace": {
+    "lower_m": [
+      0.25,
+      -0.1,
+      0.765
+    ],
+    "upper_m": [
+      1.1,
+      0.76,
+      1.42
+    ]
+  },
+  "requirements": [
+    "one continuous scene and simulation clock; all collection targets initially on table",
+    "cup collection before left-first plate pickup",
+    "left retained lift, shared load, right-only retention, stable cart release for each plate",
+    "fresh observation after first batch",
+    "actual human contact and displacement return the later plate; incidental attached utensils cannot do this work",
+    "observe current human and held-prop meshes against screened full robot/object path before each entry",
+    "immediate permission revocation on re-entry or stale observations",
+    "all targets stably supported in cart goals, both hands released, robot clear of collection workspace",
+    "no task-object attachments, object-pose writes, friction changes or added object forces"
+  ],
+  "subtasks": [
+    {
+      "id": "survey",
+      "target": null
+    },
+    {
+      "id": "collect_cup",
+      "target": "returned_cup"
+    },
+    {
+      "id": "collect_first_plate",
+      "target": "returned_plate"
+    },
+    {
+      "id": "reobserve",
+      "target": null
+    },
+    {
+      "id": "wait_for_human_return",
+      "target": "later_plate"
+    },
+    {
+      "id": "collect_second_plate",
+      "target": "later_plate"
+    },
+    {
+      "id": "verify_cart",
+      "target": null
+    },
+    {
+      "id": "retreat",
+      "target": null
+    }
+  ],
+  "thresholds": {
+    "observed_clear_duration_s": 0.3,
+    "lift_retention_s": 0.15,
+    "shared_support_s": 0.15,
+    "receiver_only_s": 0.15,
+    "placement_stable_s": 0.3,
+    "all_cart_stable_s": 0.5,
+    "retreat_stable_s": 0.3,
+    "maximum_observation_gap_s": 0.021
+  },
+  "policy_observations": "current geometry, kinematics, contacts, object roles and task progress; no future actor schedule",
+  "local_engineering_thresholds": true,
+  "physical_human_return_implemented": false,
+  "full_robot_policy_composed": false,
+  "harder_execution_status": "verified one-plate waiting-and-collection component; 1 passing proposal out of 3; full workflow pending",
+  "verified_plate_component": "demonstrations/h103_obstructed_plate_v3"
+}

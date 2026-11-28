@@ -1,0 +1,5 @@
+{
+  "episode": "demonstrations/h103_obstructed_plate_v3",
+  "scope": "complete_one_plate_observed_wait_and_bimanual_clearing",
+  "posture_refinement_pending": true
+}

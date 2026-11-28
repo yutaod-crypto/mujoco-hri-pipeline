@@ -1,0 +1,5 @@
+mujoco==3.9.0
+numpy==2.5.3
+h5py==3.16.0
+scipy==1.18.1
+Pillow==12.3.0
