@@ -1,0 +1,56 @@
+{
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "right_clear_cart",
+      "completed_at": 60.74999999994912,
+      "palm_errors": {
+        "left": {
+          "position": 0.0007222063908360898,
+          "angle": 0.0057997782777770195
+        },
+        "right": {
+          "position": 0.0022282901924624045,
+          "angle": 0.008796107016899023
+        }
+      }
+    },
+    {
+      "phase": "both_withdraw",
+      "completed_at": 66.05999999995137,
+      "palm_errors": {
+        "left": {
+          "position": 0.0005440507060436615,
+          "angle": 0.0015510488648084512
+        },
+        "right": {
+          "position": 0.0003929400682119686,
+          "angle": 0.0032638178750924963
+        }
+      }
+    }
+  ],
+  "steps": 6690,
+  "cart_descent_m": 0.0,
+  "receiver_support_raise_m": 0.0,
+  "duration_s": 6.6899999999990385,
+  "terminal_time_s": 66.05999999995137,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "checkpoint suffix",
+  "strategy": "right-hand placement",
+  "full_one_plate_execution": false,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "a091138233962dffd9cc2a3ba2c9f8c30c3cc32c7a3a0d1f7904986ac9e1492d",
+  "moving_humans": true,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

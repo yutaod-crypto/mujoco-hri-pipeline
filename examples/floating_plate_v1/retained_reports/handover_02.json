@@ -1,0 +1,52 @@
+{
+  "scope": "floating takeover suffix through donor parking",
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "left_carry",
+      "completed_at": 19.090000000000348,
+      "position_error_m": 0.0005871413013922453,
+      "orientation_error_rad": 0.0021747748105465686
+    },
+    {
+      "phase": "right_ready",
+      "completed_at": 23.680000000005958,
+      "position_error_m": 0.0007455178139530998,
+      "orientation_error_rad": 0.0017425511532100828
+    },
+    {
+      "phase": "right_insert",
+      "completed_at": 25.330000000007974,
+      "position_error_m": 0.0009467981090235279,
+      "orientation_error_rad": 0.002843021105107248
+    },
+    {
+      "phase": "right_close",
+      "completed_at": 26.280000000009135,
+      "position_error_m": 0.0008783032487822483,
+      "orientation_error_rad": 0.003654692949094763
+    },
+    {
+      "phase": "left_release",
+      "completed_at": 27.230000000010296,
+      "position_error_m": 0.0011590216428866043,
+      "orientation_error_rad": 0.004307360735140507
+    },
+    {
+      "phase": "left_clear",
+      "completed_at": 28.880000000012313,
+      "position_error_m": 0.0007465857285710805,
+      "orientation_error_rad": 0.006292356715440753
+    },
+    {
+      "phase": "left_park",
+      "completed_at": 33.03000000001372,
+      "position_error_m": 0.000767843793006706,
+      "orientation_error_rad": 0.004173717846056092
+    }
+  ],
+  "terminal_time_s": 33.03000000001372,
+  "steps": 17090,
+  "full_task_success": false
+}

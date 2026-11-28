@@ -1,0 +1,18 @@
+{
+  "scope": "cart segment with measured receiver grip reserve",
+  "cart_descent_m": 0.0,
+  "goal_cart": [
+    0.89,
+    -0.69,
+    0.761
+  ],
+  "passed": false,
+  "failure": {
+    "reason": "contact_wrench_allocation",
+    "detail": "Measured grasp cannot balance the payload wrench"
+  },
+  "events": [],
+  "terminal_time_s": 37.0300000000044,
+  "steps": 380,
+  "full_task_success": false
+}

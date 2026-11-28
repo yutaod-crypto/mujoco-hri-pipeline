@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "dual_release",
+      "completed_at": 57.31999999995711,
+      "palm_errors": {
+        "left": {
+          "position": 0.0013844912923058614,
+          "angle": 0.005296779594718843
+        },
+        "right": {
+          "position": 0.0025334243223295518,
+          "angle": 0.007332527317905347
+        }
+      }
+    },
+    {
+      "phase": "left_clear_cart",
+      "completed_at": 59.31999999995245,
+      "palm_errors": {
+        "left": {
+          "position": 0.001148172162312454,
+          "angle": 0.006907400776974614
+        },
+        "right": {
+          "position": 0.0023104987385748643,
+          "angle": 0.008414035678524619
+        }
+      }
+    },
+    {
+      "phase": "both_withdraw",
+      "completed_at": 64.63999999994459,
+      "palm_errors": {
+        "left": {
+          "position": 0.0009651138277021518,
+          "angle": 0.004524007927113114
+        },
+        "right": {
+          "position": 0.000776814116802771,
+          "angle": 0.006445868616580337
+        }
+      }
+    }
+  ],
+  "steps": 8510,
+  "cart_descent_m": 0.0,
+  "receiver_support_raise_m": 0.0,
+  "duration_s": 8.509999999984707,
+  "terminal_time_s": 64.63999999994459,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "checkpoint suffix",
+  "strategy": "right-hand placement",
+  "full_one_plate_execution": false,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "96c552f3182aec27a6a60d3ee4f2f928b89f3677a3ddeb171679234ba4166970",
+  "moving_humans": true,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

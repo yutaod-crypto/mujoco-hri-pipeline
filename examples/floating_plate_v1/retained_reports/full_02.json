@@ -1,0 +1,133 @@
+{
+  "passed": false,
+  "failure": {
+    "reason": "ValueError",
+    "detail": "Rejoin collision ['right_wrist_roll_link', 'right_wrist_yaw_link']"
+  },
+  "events": [
+    {
+      "phase": "wait_clear",
+      "completed_at": 17.959999999998967,
+      "observed_clear_s": 0.3
+    },
+    {
+      "phase": "left_ready",
+      "completed_at": 24.120000000006495,
+      "palm_errors": {
+        "left": {
+          "position": 0.0011282367749269905,
+          "angle": 0.0034784316634467014
+        },
+        "right": {
+          "position": 0.0005236727911907242,
+          "angle": 0.0021232285493628807
+        }
+      }
+    },
+    {
+      "phase": "left_lower",
+      "completed_at": 26.280000000009135,
+      "palm_errors": {
+        "left": {
+          "position": 0.0005326748831036397,
+          "angle": 0.0042573468584996416
+        },
+        "right": {
+          "position": 0.00015373683458978033,
+          "angle": 0.0013864039610570038
+        }
+      }
+    },
+    {
+      "phase": "left_insert",
+      "completed_at": 27.940000000011164,
+      "palm_errors": {
+        "left": {
+          "position": 0.0007199283957589627,
+          "angle": 0.004215453677229872
+        },
+        "right": {
+          "position": 0.00034846231821357074,
+          "angle": 0.0013325209065942747
+        }
+      }
+    },
+    {
+      "phase": "left_close",
+      "completed_at": 28.900000000012337,
+      "palm_errors": {
+        "left": {
+          "position": 0.0010342701880300667,
+          "angle": 0.005283023747880385
+        },
+        "right": {
+          "position": 0.0004281361539574925,
+          "angle": 0.002347556028202479
+        }
+      }
+    },
+    {
+      "phase": "left_lift",
+      "completed_at": 32.07000000001596,
+      "palm_errors": {
+        "left": {
+          "position": 0.0009213042511223961,
+          "angle": 0.005849593272841988
+        },
+        "right": {
+          "position": 0.0003997975554441425,
+          "angle": 0.0023113023026205934
+        }
+      }
+    },
+    {
+      "phase": "left_carry",
+      "completed_at": 35.25000000000855,
+      "palm_errors": {
+        "left": {
+          "position": 0.0004404574082024196,
+          "angle": 0.002457192810425493
+        },
+        "right": {
+          "position": 0.0004631931234566365,
+          "angle": 0.000784137771281593
+        }
+      }
+    },
+    {
+      "phase": "right_ready",
+      "completed_at": 39.429999999998806,
+      "palm_errors": {
+        "left": {
+          "position": 0.0003045088723537399,
+          "angle": 0.0008190911375943012
+        },
+        "right": {
+          "position": 0.00047990399779640225,
+          "angle": 0.006484467975109256
+        }
+      }
+    }
+  ],
+  "steps": 39430,
+  "cart_descent_m": 0.0,
+  "duration_s": 39.429999999998806,
+  "terminal_time_s": 39.429999999998806,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "complete one-plate cycle",
+  "strategy": "bimanual placement",
+  "full_one_plate_execution": false,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "c0fedf511be411258b2de211626ee6e1c2e27b7673606fd753e7ee706a1eb12a",
+  "moving_humans": true,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

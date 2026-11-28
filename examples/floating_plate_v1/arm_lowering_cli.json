@@ -1,0 +1,73 @@
+{
+  "geometry_candidate_passed": true,
+  "checks": {
+    "task_frame": true,
+    "joint_bounds": true,
+    "no_sampled_static_contacts": true,
+    "elbow_bend": true,
+    "upper_arm_elevation": true,
+    "wrist_bend": true,
+    "elbow_outward": true,
+    "lowered_pose": true
+  },
+  "decisions": [
+    {
+      "method": "explicit_selected_posture",
+      "reference": {
+        "kind": "engineering_fixture",
+        "description": "Small synthetic regression arm; not a human demonstration or manipulation success"
+      }
+    }
+  ],
+  "minimum_elbow_bend_deg": 51.5662015617741,
+  "maximum_elevation_deg": 34.79365811095029,
+  "maximum_wrist_bend_deg": 11.459155902616466,
+  "joint_travel_deg": [
+    22.918311805232925,
+    0.0,
+    17.1887338539247,
+    11.459155902616468,
+    28.64788975654116,
+    11.459155902616462,
+    5.729577951308231
+  ],
+  "contacts": [],
+  "collision_scope": "explicit geom distances for declared pairs at sampled poses in one static snapshot",
+  "minimum_clearance_m": 0.0,
+  "self_collision_checked": false,
+  "screened_geom_ids": {
+    "moving": [
+      3,
+      4,
+      5
+    ],
+    "obstacles": [
+      0,
+      1,
+      2
+    ]
+  },
+  "moving_humans_checked": false,
+  "loaded_object_checked": false,
+  "physical_admission": false,
+  "human_review": "pending",
+  "request_sha256": "c8065c49712283d44f86f428c330dbc0172f9642abfa19140e8d9ca062df4542",
+  "model_xml_sha256": "5e1ec26c64a5e523946076f4a9f219cb838e5ed0a616a725c9fca95f14548805",
+  "compiled_model_sha256": "31059b9f0275ef0f7dc4e17410d0d6410cfa826fb49498b579c6562ae9125724",
+  "lowered_pose": {
+    "passed": true,
+    "points": {
+      "palm": {
+        "height_m": 0.7429038020571823,
+        "drop_m": 0.0131978503751905,
+        "position": [
+          -0.13113449825471724,
+          0.22233443930887936,
+          0.7429038020571823
+        ]
+      }
+    },
+    "violations": []
+  },
+  "plan_sha256": "57eb0d1afbf420a37d8ed87f7a08060211a06d4a3c6ba5a729bddd7adec2a57d"
+}

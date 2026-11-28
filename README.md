@@ -2,9 +2,28 @@
 
 An agent-assisted workflow for building human–robot interaction scenes, scripted actions and auditable demonstration data with **Unitree G1 + Sharpa W01 hands** in MuJoCo.
 
-This release includes the actual scene builders, robot and human controllers, task definitions, collection tools and validators. It also includes **eight selected verified examples across three manipulation families**. It is a research prototype: the manipulation examples use an anchored G1, humans are scripted and kinematic, and the complete multi-batch H1-03 dining task is not implemented. A separate floating-base reach experiment is described below.
+This release includes the actual scene builders, robot and human controllers, task definitions, collection tools and validators. It includes **eight selected anchored examples and one complete floating-base plate cycle** across three manipulation families. Humans are scripted and kinematic. The complete multi-batch H1-03 dining task and walking are not implemented. These are selected development successes, not benchmark success-rate estimates.
 
-## Watch the available examples
+## Complete floating-base one-plate cycle
+
+[![Floating-base plate collection](docs/media/floating_plate.jpg)](docs/media/floating_plate.mp4)
+
+**66.06 s, continuous from reset**, including **17.96 s** waiting for observed
+human clearance. Left pickup → right support → bimanual cart placement → release →
+both arms lowered to nearby clear rest poses. Moving diners share the simulation clock. The pelvis is free,
+feet supply support, and original motor limits remain active. No task-object attachments,
+sticky fingertips, object pose writes or robot gravity compensation.
+
+Independent physical checks, recorded human checks and fresh issued-command replay
+pass. This adds **bimanual placement**, not right-only takeover, walking or the
+complete multi-batch H1-03 task. Naturalness remains for visual review.
+
+[Controller and reproduction](docs/floating_plate.md) ·
+[Evidence and data](examples/floating_plate_v1/) ·
+[Three mounted cameras](docs/media/floating_plate_cameras.mp4) ·
+[Task-independent planning/repair tools](docs/manipulation_pipeline.md)
+
+## Watch the anchored examples
 
 Click a preview to open the complete MP4 recording. The videos preserve the simulation clock; the plate example includes the observed wait.
 
@@ -18,7 +37,7 @@ Click a preview to open the complete MP4 recording. The videos preserve the simu
 
 No robot fingertip adhesion, task-object attachment, object teleportation or inflated friction is used in these examples. The diners' incidental forks may be attached for background animation; their role is declared and their collision geometry remains active.
 
-## Floating-base reach experiment
+## Earlier isolated floating-base reach experiment
 
 [![Floating-base reach](docs/media/floating_reach.jpg)](docs/media/floating_reach.mp4)
 
@@ -31,16 +50,16 @@ pickup or a grasp-ready result. Diners are fixed for this isolated test.
 [Measured evidence and retained failures](examples/floating_reach_v1/) ·
 [Controller, reusable commands and current-state repair](docs/floating_reach.md)
 
-## Experimental motion comparison
+## Earlier arm-motion comparisons
 
 [![Shoulder/elbow transport comparison](docs/media/reach_planning.jpg)](docs/media/reach_planning.mp4)
 
-The latest **local pickup** uses shared shoulder/elbow transport with overlapping
+The earlier **local pickup study** uses shared shoulder/elbow transport with overlapping
 wrist alignment. Pregrasp elevation falls from **96° to 62°**, and approach time
 from **6.26 s to 5.40 s**. Pickup and exact command replay pass. The priority is a
 comfortable shoulder/elbow route; wrist motion remains available for alignment.
-Joint acceleration is still higher, and visual acceptance and the later
-transfer/withdrawal repair remain pending.
+Joint acceleration was still higher. That anchored study did not complete the
+later transfer/withdrawal; the floating example above is a separate added strategy.
 
 [Measured comparison](examples/reach_planning_v1/) ·
 [Reusable arm planning commands](docs/arm_planning.md) ·
@@ -93,7 +112,7 @@ MUJOCO_GL=egl ./scripts/run.sh scripts/run_example.py fork --no-render
 ./scripts/run.sh scripts/run_example.py plate
 ```
 
-Each invocation records a new attempt. A plate run must also pass replay, coordination and recorded human-motion checks before entering a successful review; see [controller commands](docs/controllers.md). The plate controller retains the wrist-heavy motion shown in the verified video. The proposed whole-body posture replacement is **not** the released controller.
+Each invocation records a new attempt. A plate run must also pass replay, coordination and recorded human-motion checks before entering a successful review; see [controller commands](docs/controllers.md). The plate controller retains the wrist-heavy motion shown in the verified video. The new floating-base bimanual example has its own commands and reference; it does not replace this anchored controller.
 
 ## Download and replay the recorded examples
 
@@ -158,7 +177,7 @@ flowchart LR
 5. **Repair efficiently.** Diagnose the first failed segment. Restore a compatible checkpoint with velocities, control filters, actor clock and evidence timers, then test the affected continuation. A local pass is a diagnostic. Final admission still requires one full execution from reset, independent audits and fresh replay.
 6. **Collect only validated data.** Archive all attempts locally, including failures. Export accepted examples with states/actions, object and actor poses, contact forces, event timing and calibrated cameras. Tune pauses only after physical validity, preserving necessary clearance/support dwell.
 
-[Detailed authoring workflow](docs/workflow.md) · [Scripted controllers](docs/controllers.md) · [Human and asset provenance](docs/assets.md) · [Current capabilities](docs/capabilities.md)
+[Shared manipulation tools](docs/manipulation_pipeline.md) · [Detailed authoring workflow](docs/workflow.md) · [Scripted controllers](docs/controllers.md) · [Human and asset provenance](docs/assets.md) · [Current capabilities](docs/capabilities.md)
 
 ## What is implemented
 
@@ -171,11 +190,12 @@ flowchart LR
 | Scripted receiving/dining and anatomical arm checks | Implemented; no motion-capture or population naturalness claim |
 | Three mounted cameras and current-state planning oracle | Implemented; export availability varies by example |
 | Human contact force, impulse, duration and body-region logging | Implemented on approximate kinematic collision hulls |
-| Checkpoint save/restore and compatible suffix repair | Implemented adapter, with exact-state regression tests; not a complete repaired posture demonstration |
+| Checkpoint save/restore and compatible suffix repair | Shared state/velocity tools; repaired floating one-plate cycle passes continuous execution and replay |
 | Small agent-assisted improvement loop | Implemented frozen-criteria/budget harness; no model training or autonomous recursive code generation |
-| More natural shoulder/elbow/torso motion, lowered idle arms | Authoring requirements and experimental tools; replacement plate transfer still unverified |
+| Shoulder/elbow transport, wrist alignment and lowered idle arms | Shared tools and complete floating bimanual example; visual naturalness remains under review |
 | Full cup + two plate batches + physical human return | Not implemented as one verified episode |
-| Walking, moving around the cart, loaded balance or co-carry | Not implemented; base remains anchored |
+| Floating in-place loaded balance | One complete plate cycle verified; no walking or mobile co-carry |
+| Walking and moving around the cart | Not implemented |
 
 The runtime scripts and research controllers are experimental, not hardware-ready control. Solver contact forces are not calibrated tissue pressure or injury estimates. See [release verification](docs/release_validation.json) for the checks run for this package.
 

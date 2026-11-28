@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "steps": 10,
+  "stop_reason": "Intentional 10 ms wrapper smoke limit; not a physical success trial",
+  "maximum_errors": {
+    "time": 0.0,
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "archived_source_matches_pinned_package": true,
+  "controller_manifest_sha256": "21beaf67c977d6fa414ae823e260ca97c2ee2a1c6d8cd074ce8e1dfed7b47b14",
+  "portable_model": true
+}

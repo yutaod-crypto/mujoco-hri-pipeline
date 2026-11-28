@@ -1,0 +1,490 @@
+{
+  "authorization": "User explicitly requests full task completion after reviewing and preferring the floating grasp pose",
+  "scope": "Added complete observed-wait, left pickup, right support, bimanual cart placement and safe withdrawal; one-plate cycle. Original right-only takeover remains unverified.",
+  "parent": "floating_reach_v1",
+  "physical_local_trial_budget": 28,
+  "from_reset_trial_budget": 5,
+  "local_attempts": [
+    {
+      "name": "align_01",
+      "status": "passed",
+      "scope": "same preferred reach suffix with measured joint friction compensation"
+    },
+    {
+      "name": "pickup_01",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "pickup_02",
+      "status": "passed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "handover_01",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "handover_02",
+      "status": "passed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_01",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_02",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_03",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_04",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_05",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_06",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_07",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "cart_08",
+      "status": "preflight_error",
+      "scope": "checkpoint pickup with real finger contact and floating support",
+      "steps": 0
+    },
+    {
+      "name": "cart_09",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "supported_turn_01",
+      "status": "failed",
+      "scope": "checkpoint pickup with real finger contact and floating support"
+    },
+    {
+      "name": "placement_01",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "load_transfer_01",
+      "status": "passed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "placement_02",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "bimanual_placement_01",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "withdraw_01",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "withdraw_02",
+      "status": "passed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_01",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_02",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_03",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_04",
+      "status": "failed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_05",
+      "status": "passed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_06",
+      "status": "passed",
+      "scope": "checkpoint suffix"
+    },
+    {
+      "name": "completion_07",
+      "status": "passed",
+      "scope": "checkpoint suffix"
+    }
+  ],
+  "full_attempts": [
+    {
+      "name": "full_01",
+      "status": "failed",
+      "scope": "complete one-plate cycle"
+    },
+    {
+      "name": "full_02",
+      "status": "failed",
+      "scope": "complete one-plate cycle"
+    },
+    {
+      "name": "full_03",
+      "status": "passed",
+      "scope": "complete one-plate cycle",
+      "independent_audit": "failed: task plate/cart-post contact",
+      "promoted": false
+    },
+    {
+      "name": "full_04",
+      "status": "passed",
+      "scope": "complete one-plate cycle",
+      "independent_audit": "passed",
+      "promoted": false,
+      "visual_review_finding": "Hands retract but rise; do not label this recording lowered-arm completion"
+    },
+    {
+      "name": "full_05",
+      "status": "passed",
+      "scope": "complete one-plate cycle",
+      "independent_physical_audit": "passed",
+      "issued_command_replay": "exact",
+      "human_motion_audit": "passed",
+      "idle_pose_audit": "passed",
+      "promoted": true,
+      "human_visual_review": "pending"
+    }
+  ],
+  "geometry_budget": 42,
+  "geometry_attempts": [
+    {
+      "name": "geometry_01",
+      "status": "rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_02",
+      "status": "rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_03",
+      "status": "candidate_scan_only",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_04",
+      "status": "candidate_scan_only",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_05",
+      "status": "candidate_scan_only",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_06",
+      "status": "rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_07",
+      "status": "pickup_sweep_pass",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_08",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_09",
+      "status": "cart_endpoint_candidates",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_10",
+      "status": "handover_sweep_pass_cart_rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_11",
+      "status": "handover_sweep_pass_with_preserved_servo_targets",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_12",
+      "status": "cart_sweep_rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_13",
+      "status": "cart_sweep_pass",
+      "reference_minimum_com_margin_m": 0.03950087346140313,
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_14",
+      "status": "checkpoint_rejoin_pass",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_15",
+      "status": "same_spatial_path_slower_loaded_turn",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_16",
+      "status": "unchanged_cart_path_with_force_admission",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_17",
+      "status": "same_cart_path_local_grip_rejoin",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_18",
+      "status": "finger_geometry_only_no_improvement_in_reserve",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_19",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_20",
+      "status": "endpoint_scan_only",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_21",
+      "status": "endpoint_scan_only",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_22",
+      "status": "rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_23",
+      "status": "rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_24",
+      "status": "rejected",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_25",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_33",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_34",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_35",
+      "status": "failed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_36",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_37",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_38",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_39",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_40",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_41",
+      "status": "passed",
+      "physical_admission": false
+    },
+    {
+      "name": "geometry_42",
+      "status": "passed",
+      "physical_admission": false
+    }
+  ],
+  "status": "complete_one_plate_verified",
+  "preserve_pose": "preferred shoulder/elbow branch from floating reach_02",
+  "no_attachments": true,
+  "no_model_friction_or_effort_changes": true,
+  "evaluation": {
+    "maximum_palm_position_error_m": 0.006,
+    "maximum_palm_orientation_error_rad": 0.06,
+    "max_hand_force_n": 25,
+    "maximum_plate_tilt_deg": 12,
+    "maximum_foot_slip_m": 0.015,
+    "minimum_each_foot_load_n": 20,
+    "minimum_com_margin_m": 0.005,
+    "maximum_pelvis_tilt_deg": 10
+  },
+  "note": "Fresh authorization for complete manipulation; exhausted reach study retained unchanged. Local continuations are diagnostic until full execution and replay pass.",
+  "geometry_budget_amendments": [
+    {
+      "previous": 12,
+      "current": 16,
+      "reason": "Pickup and takeover physically passed; four bounded offline refinements for the remaining cart segment. No new physical budget."
+    }
+  ],
+  "physical_budget_amendments": [
+    {
+      "previous": 6,
+      "current": 8,
+      "reason": "Both grasp and takeover pass. Two bounded local cart repairs address measured tilt without changing the 12-degree gate; full-task user authorization remains active."
+    },
+    {
+      "previous": 8,
+      "current": 9,
+      "reason": "Measured contact-wrench analysis identifies insufficient receiver normal load and observed creep. One cart-only trial increases commanded pinch within unchanged motor caps and 25 N contact gate."
+    },
+    {
+      "previous": 9,
+      "current": 10,
+      "reason": "Grip-reserve gate rejected 8/6/6 N before motion. One checkpoint continuation tests 8/8/8 N bounded commands and retains original hand-joint stiction, with all force/tilt/support gates unchanged."
+    },
+    {
+      "previous": 10,
+      "current": 12,
+      "reason": "Normal preload trials rejected grip reserve. Two bounded trials for measured-contact wrench allocation, using original physical friction and motor caps; no new pose search."
+    },
+    {
+      "previous": 12,
+      "current": 14,
+      "reason": "Force allocation lost contact geometry before movement. Two bounded tests retain the verified position/preload servo and add observed plate-level integral feedback within actual joint/collision limits. No benchmark force/tilt/balance gate changes."
+    },
+    {
+      "previous": 14,
+      "current": 16,
+      "reason": "Deeper receiver poses rejected before physics due mesh collision. Two local attempts test screened bimanual support through torso turn, transferring near cart. This preserves original contacts and effort/friction/success limits."
+    },
+    {
+      "previous": 16,
+      "current": 18,
+      "reason": "Supported turn and dual carry physically safe. Two local continuations test donor preload relaxation to transfer load, then placement. Same support/tilt/force gates and motor caps; no new grasp pose search."
+    },
+    {
+      "previous": 18,
+      "current": 19,
+      "reason": "Right-only withdrawal failed tilt guard; preserve failure. One local check adds bimanual placement variant keeping donor support until measured cart contact. Original handover is not relabeled successful."
+    },
+    {
+      "previous": 19,
+      "current": 20,
+      "reason": "Bimanual lowering and release passed; withdrawal brushed the cart after release hover. One exact-checkpoint continuation tests earlier observed release transition, unloaded-finger state rejoin, and screened upward/outward retreat. Goal and all physical limits unchanged."
+    },
+    {
+      "previous": 20,
+      "current": 21,
+      "reason": "81-step withdrawal diagnostic identified endpoint differentiation resetting measured qvel to zero and insufficient braking margin. One continuation verifies corrected reference acceleration and a shorter screened unloaded rejoin; no task or contact gate changes."
+    }
+  ],
+  "grip_admission_correction": "The per-contact 1.25x minimum-force gate incorrectly requires an internal compression wrench at fixed payload. Use feasible 1.25x payload capacity at conservative friction 0.4 and unchanged 8 N motor allocation, measured contact and speed, and unchanged dynamic tilt/force/safety gates. Command the original weight allocation, not a fictitious squeeze.",
+  "budget_amendments": [
+    {
+      "previous": 21,
+      "current": 22,
+      "full_previous": 2,
+      "full_current": 3,
+      "reason": "Full_02 rejects a right-insertion timing spike (13.55 rad/s) before physics. One local continuation and one complete validation for reparameterized insertion, retaining all physical gates."
+    },
+    {
+      "previous": 22,
+      "current": 23,
+      "reason": "Smooth insertion passes but receiver has negative upward force. One loaded-grasp checkpoint continuation verifies a bounded 7 mm maximum upward support adjustment at 3 mm/s with all original gates unchanged."
+    },
+    {
+      "previous": 23,
+      "current": 24,
+      "reason": "Loaded-grip vertical correction does not change unfavorable side contacts. One local pre-contact continuation lowers open receiving fingers outside the rim before insertion, retaining the original closed grasp goal and all physical criteria."
+    },
+    {
+      "previous": 24,
+      "current": 25,
+      "reason": "Receiver support and loaded turn pass. Placement retains 6.5-degree tilt because reference grasp frames came from the old contact geometry. One placement-only continuation uses actual measured plate and both palm frames, with unchanged tilt/contact/support limits."
+    },
+    {
+      "previous": 25,
+      "current": 26,
+      "reason": "Reconstructed placement levels the plate below 1 degree. Empty opening index brushes the cart; one release/withdrawal-only continuation uses a curled release preset with measured fixture/object clearance, unchanged contact gates."
+    },
+    {
+      "previous": 26,
+      "current": 27,
+      "full_previous": 3,
+      "full_current": 4,
+      "reason": "Independent full_03 audit found a 0.698 N plate/cart-post brush after right middle finger recontact during withdrawal. One local clearance repair and one continuous verification, with explicit runtime task-object contact guard and unchanged physical thresholds."
+    },
+    {
+      "previous": 27,
+      "current": 28,
+      "full_previous": 4,
+      "full_current": 5,
+      "reason": "Measured final palm heights revealed that the former rest-angle preset raised both hands. One local lower-arm correction and one complete verification add explicit measured idle-pose goals, retaining contact/support criteria."
+    }
+  ],
+  "original_scope": "Complete observed-wait, left pickup, right takeover, cart placement and withdrawal; one-plate clearing sequence",
+  "accepted_episode": "full_04",
+  "human_visual_review": "pending",
+  "full_h103_multibatch_success": false,
+  "admitted_example": "full_05"
+}

@@ -1,0 +1,300 @@
+{
+  "passed": false,
+  "failure": {
+    "reason": "physical_guard",
+    "row": {
+      "time": 28.335000000011647,
+      "contact_state_time": 28.334000000011645,
+      "phase": "left_close",
+      "plate": {
+        "time_s": 28.335000000011647,
+        "position": [
+          0.4607472682090046,
+          0.020247148289579287,
+          0.7603307716122394
+        ],
+        "quaternion_wxyz": [
+          0.9999894272930531,
+          -0.0025683320661964494,
+          0.0017768761845796425,
+          0.0033751568163692745
+        ],
+        "lift_m": -0.0006692283877606231,
+        "tilt_deg": 0.35787900247043314,
+        "linear_speed_m_s": 0.01155738278709059,
+        "hands": {
+          "left": {
+            "finger_force_n": {
+              "thumb": 1.4284670578169354,
+              "index": 0.8542326426788036,
+              "middle": 0.8954769205240389,
+              "ring": 0.0,
+              "pinky": 0.0
+            },
+            "upward_force_n": 0.677828199592437
+          },
+          "right": {
+            "finger_force_n": {
+              "thumb": 0.0,
+              "index": 0.0,
+              "middle": 0.0,
+              "ring": 0.0,
+              "pinky": 0.0
+            },
+            "upward_force_n": 0.0
+          }
+        },
+        "support_geoms": [
+          "fixture_dining_top"
+        ],
+        "contacts": [
+          {
+            "other_body": "world",
+            "other_geom": "fixture_dining_top",
+            "force_on_plate_world_n": [
+              0.03237807815534218,
+              0.03312948475921558,
+              0.046328117115356886
+            ],
+            "normal_force_n": 0.04632810779992506,
+            "position_world": [
+              0.4924682271629086,
+              0.06638850014704906,
+              0.7599905071985376
+            ]
+          },
+          {
+            "other_body": "world",
+            "other_geom": "fixture_dining_top",
+            "force_on_plate_world_n": [
+              0.06601726311208014,
+              0.06514348242784138,
+              0.0926236934820447
+            ],
+            "normal_force_n": 0.09268971484688568,
+            "position_world": [
+              0.47605153360379837,
+              0.07407884865107836,
+              0.7599997379288886
+            ]
+          },
+          {
+            "other_body": "world",
+            "other_geom": "fixture_dining_top",
+            "force_on_plate_world_n": [
+              0.050657560584973886,
+              0.05219056715301099,
+              0.07284050953190065
+            ],
+            "normal_force_n": 0.0727898109859879,
+            "position_world": [
+              0.5014904738426621,
+              0.05865887717345925,
+              0.7599944525751707
+            ]
+          },
+          {
+            "other_body": "world",
+            "other_geom": "fixture_dining_top",
+            "force_on_plate_world_n": [
+              0.03693659841825004,
+              0.03730064590389855,
+              0.05257385526236001
+            ],
+            "normal_force_n": 0.052536529009768934,
+            "position_world": [
+              0.4856774025415987,
+              0.07039009083200343,
+              0.7599922133268673
+            ]
+          },
+          {
+            "other_body": "world",
+            "other_geom": "fixture_dining_top",
+            "force_on_plate_world_n": [
+              0.054773508462459694,
+              0.0564090995471004,
+              0.07852057023483638
+            ],
+            "normal_force_n": 0.07857693862548479,
+            "position_world": [
+              0.5022321908638709,
+              0.05785646894576241,
+              0.7599952068190106
+            ]
+          },
+          {
+            "other_body": "left_thumb_DP",
+            "other_geom": "left_thumb_DP",
+            "force_on_plate_world_n": [
+              -0.02424306011521902,
+              -0.0469460493276468,
+              -0.21213322572132007
+            ],
+            "normal_force_n": 0.2090743226087749,
+            "position_world": [
+              0.39651550469340735,
+              -0.040978794402810534,
+              0.7866605766721655
+            ]
+          },
+          {
+            "other_body": "left_thumb_DP",
+            "other_geom": "left_thumb_elastomer",
+            "force_on_plate_world_n": [
+              -0.38156759424935416,
+              0.21948596944666618,
+              -0.7413356974405656
+            ],
+            "normal_force_n": 0.7292345845721436,
+            "position_world": [
+              0.3926874958611011,
+              -0.04502427332182124,
+              0.7892342876941826
+            ]
+          },
+          {
+            "other_body": "left_thumb_DP",
+            "other_geom": "left_thumb_elastomer",
+            "force_on_plate_world_n": [
+              0.25096714829286687,
+              -0.5297494558996256,
+              -0.35516985981932364
+            ],
+            "normal_force_n": 0.4901581506360169,
+            "position_world": [
+              0.39452564894455966,
+              -0.046917419762199805,
+              0.7892041163867347
+            ]
+          },
+          {
+            "other_body": "left_index_DP",
+            "other_geom": "left_index_elastomer",
+            "force_on_plate_world_n": [
+              0.08236026607668284,
+              0.034841977369562765,
+              0.9315673494226772
+            ],
+            "normal_force_n": 0.8542326426788036,
+            "position_world": [
+              0.3984734746468833,
+              -0.024130082705939707,
+              0.7771074733450307
+            ]
+          },
+          {
+            "other_body": "left_middle_DP",
+            "other_geom": "left_middle_elastomer",
+            "force_on_plate_world_n": [
+              -0.18302759756600023,
+              0.07758356695077423,
+              1.0548996331509692
+            ],
+            "normal_force_n": 0.8954769205240389,
+            "position_world": [
+              0.4183287370055674,
+              -0.04405970082040646,
+              0.7774011822458022
+            ]
+          }
+        ],
+        "forbidden_contacts": [
+          {
+            "geoms": [
+              "fixture_dining_top",
+              "left_ring_MP"
+            ],
+            "bodies": [
+              "world",
+              "left_ring_MP"
+            ],
+            "normal_force_n": 1.3331578526319385,
+            "penetration_m": 1.59173746383523e-06
+          }
+        ],
+        "protected_displacement_m": 3.3714559544089426e-08
+      },
+      "foot_load_n": [
+        201.33467399082105,
+        150.60395922296613
+      ],
+      "com_margin_m": 0.041548715699839533,
+      "foot_slip_m": 0.00011732886224058042,
+      "pelvis_tilt_deg": 0.06475272250928774,
+      "peak_hand_contact_n": 0.8954769205240389,
+      "robot_human_force_n": 0.0,
+      "robot_self_contacts": []
+    }
+  },
+  "events": [
+    {
+      "phase": "wait_clear",
+      "completed_at": 17.959999999998967,
+      "observed_clear_s": 0.3
+    },
+    {
+      "phase": "left_ready",
+      "completed_at": 24.120000000006495,
+      "palm_errors": {
+        "left": {
+          "position": 0.0010577990032381043,
+          "angle": 0.0031882245978593704
+        },
+        "right": {
+          "position": 0.0004985671389250703,
+          "angle": 0.0021266137110919113
+        }
+      }
+    },
+    {
+      "phase": "left_lower",
+      "completed_at": 26.280000000009135,
+      "palm_errors": {
+        "left": {
+          "position": 0.0005304362787597645,
+          "angle": 0.004358723952566258
+        },
+        "right": {
+          "position": 0.00015440786160477132,
+          "angle": 0.001356518558549277
+        }
+      }
+    },
+    {
+      "phase": "left_insert",
+      "completed_at": 27.940000000011164,
+      "palm_errors": {
+        "left": {
+          "position": 0.0007114621830649314,
+          "angle": 0.004025743437956819
+        },
+        "right": {
+          "position": 0.0003372154460220261,
+          "angle": 0.0011907128442117277
+        }
+      }
+    }
+  ],
+  "steps": 28335,
+  "cart_descent_m": 0.0,
+  "duration_s": 28.335000000011647,
+  "terminal_time_s": 28.335000000011647,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "complete one-plate cycle",
+  "strategy": "bimanual placement",
+  "full_one_plate_execution": false,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "22ffb76218242f7c74dfc2dfa9be9b1edef5907067b4ea6a71c84ccd21ed8d7d",
+  "moving_humans": true,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

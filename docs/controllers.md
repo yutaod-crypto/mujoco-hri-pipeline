@@ -7,12 +7,13 @@ use actuator commands, physical task objects and a shared simulation clock.
 |---|---|---|---|
 | `scripts/run_example.py fork` | Object-state grasp planning, arm IK and rate-limited hand commands; contact-gated release | Anatomical reach/hold and object-conditioned finger closure | Fresh execution, physics/human checks and command replay |
 | `scripts/run_example.py cup` | Pinned `controllers/cup_verified.py`: pickup, rotated carry, placement, release and retreat | Scripted diners in `dining_env.py` | One physical trial and fresh replay; one component |
+| `scripts/prepare_floating_plate.py` then `run_floating_plate.py` | Free-pelvis G1 whole-body inverse dynamics and bounded W01 servos; two-hand placement | Moving diners and observed clearance | One nominal full cycle, independent physical/human checks and command replay |
 | `scripts/run_example.py plate` | Pinned `controllers/plate_verified/`: left pickup, shared support, right carry, torso turn and cart placement | Two diners plus observed path-clearance gate | Physical component report; independent audits and replay still required |
 
 The pinned plate package contains its own runtime. The launcher selects it before
 importing `hri_benchmark`; changes to the development controller do not silently alter
-this baseline. It retains the wrist-heavy motion in the release video. The handover
-posture repair is not promoted. Newly generated runs are attempts, not automatically
+this baseline. It retains the wrist-heavy motion in the release video. The separate floating bimanual placement has its own admitted package; it does not
+claim a right-only takeover or alter this pinned baseline. Newly generated runs are attempts, not automatically
 accepted dataset entries.
 
 For a newly generated plate episode, replace `demonstrations/plate_NEW` below with
@@ -70,5 +71,11 @@ The experimental `prepare_floating_reach.py`, `design_floating_reach.py`,
 `floating_reach_probe.py`, `replay_floating_reach.py` and
 `readjust_floating_reach.py` provide a separate G1 double-support study and local
 reference-repair proposal. Install `.[balance]`. Read [its scope and commands](floating_reach.md):
-balance/reach passes, palm orientation still needs repair, and no floating-base
-pickup or walking is verified. The published manipulation adapters stay anchored.
+this historical balance/reach study retains an orientation error. The new
+[floating plate controller](floating_plate.md) adds a verified complete one-plate
+cycle. Walking remains unimplemented; the original adapters stay anchored.
+
+Shared [manipulation tools](manipulation_pipeline.md) add named-joint timing checks,
+object-relative measured grasp frames and full-hand subtree selection. The G1
+`replan_floating_placement.py` adapter uses these libraries for local placement
+repair; other tasks supply their own frames, IK, contacts and goal conditions.

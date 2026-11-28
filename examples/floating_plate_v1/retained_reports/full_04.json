@@ -1,0 +1,258 @@
+{
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "wait_clear",
+      "completed_at": 17.959999999998967,
+      "observed_clear_s": 0.3
+    },
+    {
+      "phase": "left_ready",
+      "completed_at": 24.120000000006495,
+      "palm_errors": {
+        "left": {
+          "position": 0.0011282367749269905,
+          "angle": 0.0034784316634467014
+        },
+        "right": {
+          "position": 0.0005236727911907242,
+          "angle": 0.0021232285493628807
+        }
+      }
+    },
+    {
+      "phase": "left_lower",
+      "completed_at": 26.280000000009135,
+      "palm_errors": {
+        "left": {
+          "position": 0.0005326748831036397,
+          "angle": 0.0042573468584996416
+        },
+        "right": {
+          "position": 0.00015373683458978033,
+          "angle": 0.0013864039610570038
+        }
+      }
+    },
+    {
+      "phase": "left_insert",
+      "completed_at": 27.940000000011164,
+      "palm_errors": {
+        "left": {
+          "position": 0.0007199283957589627,
+          "angle": 0.004215453677229872
+        },
+        "right": {
+          "position": 0.00034846231821357074,
+          "angle": 0.0013325209065942747
+        }
+      }
+    },
+    {
+      "phase": "left_close",
+      "completed_at": 28.900000000012337,
+      "palm_errors": {
+        "left": {
+          "position": 0.0010342701880300667,
+          "angle": 0.005283023747880385
+        },
+        "right": {
+          "position": 0.0004281361539574925,
+          "angle": 0.002347556028202479
+        }
+      }
+    },
+    {
+      "phase": "left_lift",
+      "completed_at": 32.07000000001596,
+      "palm_errors": {
+        "left": {
+          "position": 0.0009213042511223961,
+          "angle": 0.005849593272841988
+        },
+        "right": {
+          "position": 0.0003997975554441425,
+          "angle": 0.0023113023026205934
+        }
+      }
+    },
+    {
+      "phase": "left_carry",
+      "completed_at": 35.25000000000855,
+      "palm_errors": {
+        "left": {
+          "position": 0.0004404574082024196,
+          "angle": 0.002457192810425493
+        },
+        "right": {
+          "position": 0.0004631931234566365,
+          "angle": 0.000784137771281593
+        }
+      }
+    },
+    {
+      "phase": "right_ready",
+      "completed_at": 39.429999999998806,
+      "palm_errors": {
+        "left": {
+          "position": 0.0003045088723537399,
+          "angle": 0.0008190911375943012
+        },
+        "right": {
+          "position": 0.00047990399779640225,
+          "angle": 0.006484467975109256
+        }
+      }
+    },
+    {
+      "phase": "right_insert",
+      "completed_at": 41.10999999999489,
+      "palm_errors": {
+        "left": {
+          "position": 0.0007840719147700125,
+          "angle": 0.0017742611909183957
+        },
+        "right": {
+          "position": 0.0007906469867469596,
+          "angle": 0.004476936611382352
+        }
+      }
+    },
+    {
+      "phase": "right_close",
+      "completed_at": 42.08999999999261,
+      "palm_errors": {
+        "left": {
+          "position": 0.002297710229856315,
+          "angle": 0.0072204578129512345
+        },
+        "right": {
+          "position": 0.0021983313552028094,
+          "angle": 0.00819723275309102
+        }
+      }
+    },
+    {
+      "phase": "supported_turn",
+      "completed_at": 49.26999999997587,
+      "palm_errors": {
+        "left": {
+          "position": 0.0012279857024164802,
+          "angle": 0.002863853396250698
+        },
+        "right": {
+          "position": 0.001177553404772731,
+          "angle": 0.002965776266152347
+        }
+      }
+    },
+    {
+      "phase": "dual_carry",
+      "completed_at": 53.44999999996613,
+      "palm_errors": {
+        "left": {
+          "position": 0.0012434256222854576,
+          "angle": 0.004586143120137358
+        },
+        "right": {
+          "position": 0.002144769974435963,
+          "angle": 0.005762197504410196
+        }
+      }
+    },
+    {
+      "phase": "dual_lower_cart",
+      "completed_at": 56.129999999959885,
+      "palm_errors": {
+        "left": {
+          "position": 0.0012057163004466308,
+          "angle": 0.007116306028242539
+        },
+        "right": {
+          "position": 0.0018388247802409085,
+          "angle": 0.00920332967283494
+        }
+      }
+    },
+    {
+      "phase": "dual_release",
+      "completed_at": 57.32999999995709,
+      "palm_errors": {
+        "left": {
+          "position": 0.0013587131507924257,
+          "angle": 0.005592118087397092
+        },
+        "right": {
+          "position": 0.0025115099345124426,
+          "angle": 0.007340918365713317
+        }
+      }
+    },
+    {
+      "phase": "left_clear_cart",
+      "completed_at": 59.369999999952334,
+      "palm_errors": {
+        "left": {
+          "position": 0.0011413558395414693,
+          "angle": 0.007024813536569077
+        },
+        "right": {
+          "position": 0.002308018796244116,
+          "angle": 0.00832237367501001
+        }
+      }
+    },
+    {
+      "phase": "right_clear_cart",
+      "completed_at": 60.74999999994912,
+      "palm_errors": {
+        "left": {
+          "position": 0.0007222063908360898,
+          "angle": 0.0057997782777770195
+        },
+        "right": {
+          "position": 0.0022282901924624045,
+          "angle": 0.008796107016899023
+        }
+      }
+    },
+    {
+      "phase": "both_withdraw",
+      "completed_at": 66.05999999995137,
+      "palm_errors": {
+        "left": {
+          "position": 0.0005440507060436615,
+          "angle": 0.0015510488648084512
+        },
+        "right": {
+          "position": 0.0003929400682119686,
+          "angle": 0.0032638178750924963
+        }
+      }
+    }
+  ],
+  "steps": 66060,
+  "cart_descent_m": 0.0,
+  "receiver_support_raise_m": 0.0,
+  "duration_s": 66.05999999995137,
+  "terminal_time_s": 66.05999999995137,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "complete one-plate cycle",
+  "strategy": "bimanual placement",
+  "full_one_plate_execution": true,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "46e549c2b0d70ca29343b7dc25348277a441d5637b5efba15a44fe4103c3f13e",
+  "calibration_sha256": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+  "moving_humans": true,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

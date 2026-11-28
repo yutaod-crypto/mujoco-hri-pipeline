@@ -40,3 +40,17 @@ geometry admission and attempt ledger; use the SDK when building a new adapter.
 `tests/test_checkpoints.py` checks exact restored integration state, identical future
 commands/physics, changed-model/configuration rejection, integrity and suffix rules.
 These tests do not establish the unfinished arm-posture transfer as successful.
+
+For the floating motor adapter, preserve measured velocity both in the local
+position blend and when differentiating that blend. Setting the first velocity
+sample to zero can command the wrong braking acceleration near a fixture. Loaded
+fingers preserve their calibrated grasp target; unloaded fingers start at actual
+pose/velocity. An empty hand should first clear the fixture, then unwind and lower;
+forcing the grasp orientation throughout withdrawal can create needless contortions.
+The floating trial recorder saves integration checkpoints at every completed phase.
+Its local suffix runner recomputes motor commands and restarts local evidence
+windows; it does not restore the anchored SDK's controller/filter payload. The
+public floating launcher requires matching prepared-study input fingerprints and
+the same pinned runtime. Use a separately reviewed development study when changing
+controller code. Exact issued-command replay and a complete from-reset execution
+remain separate requirements for every admitted repaired example.

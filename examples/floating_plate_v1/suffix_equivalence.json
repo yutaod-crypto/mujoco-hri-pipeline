@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "local_episode": "completion_07",
+  "full_episode": "full_05",
+  "start_index": 60750,
+  "steps": 5310,
+  "maximum_errors": {
+    "time": 0.0,
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "scope": "Comparison of the locally repaired suffix with the continuous from-reset execution; not concatenation of recordings"
+}

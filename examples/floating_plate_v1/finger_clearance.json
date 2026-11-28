@@ -1,0 +1,6 @@
+{
+  "geometry_passed": true,
+  "unused_finger_minimum_table_clearance_m": 0.018282223223486604,
+  "failures": [],
+  "change": "Fold unused left ring/pinky during approach, keep 6+ mm table clearance, reopen above table during lift. Thumb/index/middle, all arm and body references unchanged."
+}

@@ -51,3 +51,12 @@ Videos preserve recorded time; poster/MP4 encoding details are in
 The selection contains successful development cases, not the full attempt ledger or
 a benchmark success-rate evaluation. Human visual acceptance remains pending. No
 single recording completes the entire multi-batch H1-03 manual task.
+
+## Floating-base plate data
+
+The separate `floating-plate-v1` release contains the complete one-plate bimanual
+cycle. Use `python scripts/fetch_floating_plate.py --cameras`, then
+`./scripts/run.sh scripts/replay_floating_plate.py demonstrations/floating_plate_v1 episode --relocate-assets`.
+Its motor-control recording differs from the earlier anchored schemas.
+See [the floating guide](floating_plate.md) and
+[download manifest](../examples/floating_plate_v1/download.json).

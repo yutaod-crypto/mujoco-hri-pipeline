@@ -1,0 +1,112 @@
+[
+  {
+    "name": "left_ready",
+    "kind": "reach",
+    "duration_s": 6.0,
+    "source": "experiments/floating_reach_v1/design_01/reference.npz",
+    "source_sha256": "f8e8d11234d91061c17ead2e2acc3618ede715a240235fd7870b60ce437ef67f"
+  },
+  {
+    "name": "left_lower",
+    "kind": "pickup",
+    "duration_s": 2.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_07/pickup.npz",
+    "source_sha256": "3adf9eaea82db4a6026ac5f6976efe8469acf845b6a58119e8c9e0ea110cad34"
+  },
+  {
+    "name": "left_insert",
+    "kind": "pickup",
+    "duration_s": 1.5,
+    "source": "experiments/floating_plate_completion_v1/geometry_07/pickup.npz",
+    "source_sha256": "3adf9eaea82db4a6026ac5f6976efe8469acf845b6a58119e8c9e0ea110cad34"
+  },
+  {
+    "name": "left_close",
+    "kind": "pickup",
+    "duration_s": 0.7999999999999998,
+    "source": "experiments/floating_plate_completion_v1/geometry_07/pickup.npz",
+    "source_sha256": "3adf9eaea82db4a6026ac5f6976efe8469acf845b6a58119e8c9e0ea110cad34"
+  },
+  {
+    "name": "left_lift",
+    "kind": "pickup",
+    "duration_s": 3.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_07/pickup.npz",
+    "source_sha256": "3adf9eaea82db4a6026ac5f6976efe8469acf845b6a58119e8c9e0ea110cad34"
+  },
+  {
+    "name": "left_carry",
+    "kind": "handover",
+    "duration_s": 3.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_11/continuation.npz",
+    "source_sha256": "4c51cdf126fe2aeae9bedd2cce0ef36d1eac5a5375eafd59fbc1d2acacae82e1"
+  },
+  {
+    "name": "right_ready",
+    "kind": "handover",
+    "duration_s": 4.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_11/continuation.npz",
+    "source_sha256": "4c51cdf126fe2aeae9bedd2cce0ef36d1eac5a5375eafd59fbc1d2acacae82e1"
+  },
+  {
+    "name": "right_insert",
+    "kind": "handover",
+    "duration_s": 1.5,
+    "source": "experiments/floating_plate_completion_v1/geometry_11/continuation.npz",
+    "source_sha256": "4c51cdf126fe2aeae9bedd2cce0ef36d1eac5a5375eafd59fbc1d2acacae82e1"
+  },
+  {
+    "name": "right_close",
+    "kind": "handover",
+    "duration_s": 0.8000000000000007,
+    "source": "experiments/floating_plate_completion_v1/geometry_11/continuation.npz",
+    "source_sha256": "4c51cdf126fe2aeae9bedd2cce0ef36d1eac5a5375eafd59fbc1d2acacae82e1"
+  },
+  {
+    "name": "supported_turn",
+    "kind": "supported_turn",
+    "duration_s": 7.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_25/continuation.npz",
+    "source_sha256": "b3c0394713464e3849cb876831dd9138590976d6e694a203e86e57bb91cc2e26"
+  },
+  {
+    "name": "dual_carry",
+    "kind": "placement",
+    "duration_s": 4.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_32/continuation.npz",
+    "source_sha256": "8cb6430607f62d43c0e6ff293766123778a8bd542f09cad3f283f205fdf29631"
+  },
+  {
+    "name": "dual_lower_cart",
+    "kind": "placement",
+    "duration_s": 2.5,
+    "source": "experiments/floating_plate_completion_v1/geometry_39/continuation.npz",
+    "source_sha256": "c93ffee617425f930108671118a428910ea8009782bcbf65a6b2eb2a1cf34c15"
+  },
+  {
+    "name": "dual_release",
+    "kind": "placement",
+    "duration_s": 1.2000000000000002,
+    "source": "experiments/floating_plate_completion_v1/geometry_39/continuation.npz",
+    "source_sha256": "c93ffee617425f930108671118a428910ea8009782bcbf65a6b2eb2a1cf34c15"
+  },
+  {
+    "name": "left_clear_cart",
+    "kind": "placement",
+    "duration_s": 0.7999999999999998,
+    "source": "experiments/floating_plate_completion_v1/geometry_39/continuation.npz",
+    "source_sha256": "c93ffee617425f930108671118a428910ea8009782bcbf65a6b2eb2a1cf34c15"
+  },
+  {
+    "name": "right_clear_cart",
+    "duration_s": 1.2,
+    "kind": "released_hand_clearance"
+  },
+  {
+    "name": "both_withdraw",
+    "kind": "placement",
+    "duration_s": 5.0,
+    "source": "experiments/floating_plate_completion_v1/geometry_39/continuation.npz",
+    "source_sha256": "c93ffee617425f930108671118a428910ea8009782bcbf65a6b2eb2a1cf34c15"
+  }
+]

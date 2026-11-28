@@ -1,0 +1,33 @@
+{
+  "passed": true,
+  "checks": {
+    "shared_clock": true,
+    "complete_pose_clock": true,
+    "joint_limits": true,
+    "allowed_axes": true,
+    "bone_continuity": true,
+    "joint_speed": true,
+    "joint_acceleration": true,
+    "wrist_speed": true,
+    "nonadjacent_arm_body_clearance": true,
+    "opposite_arm_clearance": true,
+    "arm_fixture_clearance": true
+  },
+  "pose_source": "recorded physics execution",
+  "shared_clock_maximum_error": 0.0,
+  "scope": "Both diners, both arms, 50 Hz recorded poses through the last complete sampling interval; independent anatomical decoding and explicit arm/body/fixture geometry queries. Static seated pelvis/thigh/cushion fit and dynamic human compliance are not certified.",
+  "maximum_axis_error_rad": 9.38881321331955e-16,
+  "maximum_bone_error_m": 3.3306690738754696e-16,
+  "maximum_fk_error_m": 6.753223014464259e-16,
+  "peak_joint_speed_rad_s": 0.9444254107377509,
+  "peak_joint_acceleration_rad_s2": 1.453941487766069,
+  "peak_wrist_speed_m_s": 0.1327839334816593,
+  "worst": {},
+  "frames": 3303,
+  "human_review": "pending",
+  "artifact_sha256": {
+    "experiments/floating_plate_completion_v1/scene.xml": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+    "experiments/floating_plate_completion_v1/baseline_scene.json": "a0cda3ec7bc0a35aeb6e788190b3871e1d168249a48fa44857030b36b3b6176b",
+    "experiments/floating_plate_completion_v1/full_05/trajectory.h5": "d509cc0ee0de15f0b9d441a163c6a8488442c31e53a0055a8f11ce7c8479ed53"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "passed": true,
+  "maximum_array_errors": {
+    "both_withdraw.npz": {
+      "time": 0.0,
+      "qpos": 0.0,
+      "closed": 0.0,
+      "object_position": 0.0,
+      "object_quaternion": 0.0
+    },
+    "left_clear_cart.npz": {
+      "time": 0.0,
+      "qpos": 0.0,
+      "closed": 0.0,
+      "object_position": 0.0,
+      "object_quaternion": 0.0
+    },
+    "dual_release.npz": {
+      "time": 0.0,
+      "qpos": 0.0,
+      "closed": 0.0,
+      "object_position": 0.0,
+      "object_quaternion": 0.0
+    },
+    "dual_lower_cart.npz": {
+      "time": 0.0,
+      "qpos": 0.0,
+      "closed": 0.0,
+      "object_position": 0.0,
+      "object_quaternion": 0.0
+    }
+  },
+  "scope": "Shared object-frame implementation reproduces prior local planner numerically; no physical admission"
+}

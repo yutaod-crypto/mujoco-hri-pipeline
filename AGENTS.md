@@ -39,6 +39,11 @@ For new arm-task adapters, use the shared request/plan/sample API in
 docs/arm_planning.md. Supply task-specific frames and references; keep shared
 joint-role planning in the library. Its static proposal checks do not replace
 moving-human, coupled-hand, loaded-object or complete phase-join admission.
+Use docs/manipulation_pipeline.md for task-independent measured grasp frames,
+timing checks and state-based repair. Configure arbitrary object/effector/joint
+names; do not generalize plate angles, presets or thresholds. Check full collision
+subtrees so inactive fingers and tools are included. Reconstruct grasp frames after
+contact geometry changes, preserving the task's object goal and ownership contract.
 
 Use one component and a small explicit attempt budget. Preserve every failure.
 Resume near the faulty segment with a compatible full checkpoint where supported;
@@ -67,8 +72,9 @@ comfortable measured reference; report the actual full palm-frame error.
 The experimental floating-base G1 adapter is described in docs/floating_reach.md.
 It removes anchoring and robot gravity compensation, uses bounded motor torques,
 and requires measured foot support, slip, COM margin, contacts and command replay.
-Do not infer grasp admission from balance/position checks: the current free reach
-has a 17.6-degree orientation error. It does not validate walking or loaded motion.
+The historical free reach retains a 17.6-degree orientation error. The separate
+docs/floating_plate.md package admits one complete bimanual plate cycle after
+physical/human audits and replay; this does not validate walking or new resets.
 
 Repair from current measured pose AND velocity. Preserve the existing goal and
 unaffected trajectory; revise the local segment and screen its joins against the
@@ -76,3 +82,22 @@ current scene. Reuse a compatible full integration checkpoint for physical suffi
 execution. A qpos-only proposal is not a checkpoint, and an anchored checkpoint is
 incompatible with a floating model. Keep local proposal, geometry admission and
 physical continuation distinct; do not restart all planning for a small correction.
+
+Screen unused fingers as part of the full hand, with positive clearance margin for
+tracking error. Fold them during a clear approach when necessary; do not move the
+preferred upper-arm branch merely to rescue an unused finger. Preserve measured
+initial velocity through reference differentiation as well as the position blend.
+Keep loaded grasp targets during rejoining, but start empty fingers from their
+measured state. Clear fixtures before relaxing orientation and lowering idle arms.
+A two-hand placement must be labeled separately from a required one-hand takeover;
+never silently replace the task's ownership contract to declare success.
+
+Validate actual timed samples before and after correction using the shared
+motion_reference API or check_motion_reference.py. Long phase labels can hide
+fast jumps followed by holds. Treat these as proposal checks; cross-task physical
+success requires each adapter's execution, contact gates and independent audits.
+
+Verify idle-pose semantics from measured point heights and descent, with a fixed
+scene frame and adapter-specific bounds (`pose_contract.lowered_points`). Never
+infer lowering from a phase name or encoder preset. Keep whole-path clearance,
+posture and physical support checks active.

@@ -1,0 +1,17 @@
+{
+  "scope": "Shared functions and generic model fixtures; no cross-task physical success claim",
+  "suite": "tests/",
+  "passed": 245,
+  "skipped": 1,
+  "measured_frames_equivalence": "shared_frame_equivalence.json",
+  "timing_cli": "timing_cli.json",
+  "skill_validation": "passed",
+  "asset_files_verified": 152,
+  "lowered_pose_regression": "idle_pose_regression.json",
+  "placement_cli_geometry": "placement_cli_geometry.json",
+  "package_smoke": "package_validation.json",
+  "arm_lowering_cli": "arm_lowering_cli.json",
+  "test_command": "./scripts/run.sh -m pytest tests -q",
+  "test_duration_s": 31.05,
+  "skip_reason": "Historical rejected-human recording is not bundled; synthetic anatomical checks run"
+}

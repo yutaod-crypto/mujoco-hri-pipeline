@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "transfer_load",
+      "completed_at": 45.4399999999848,
+      "palm_errors": {
+        "left": {
+          "position": 0.0026159753598998356,
+          "angle": 0.011232566494119934
+        },
+        "right": {
+          "position": 0.003182389193947291,
+          "angle": 0.012460980199389134
+        }
+      }
+    }
+  ],
+  "steps": 1160,
+  "duration_s": 1.1599999999972965,
+  "terminal_time_s": 45.4399999999848,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "checkpoint suffix",
+  "full_one_plate_execution": false,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "42e5222bcd450051b92ef73d5e30744ac34384dd330b82bed06df33cb3d9a3e5",
+  "moving_humans": false,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

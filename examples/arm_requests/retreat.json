@@ -68,5 +68,19 @@
     ]
   },
   "maximum_joint_speed_rad_s": 0.75,
-  "samples": 61
+  "samples": 61,
+  "lowered_pose": {
+    "maximum_height_m": 0.75,
+    "minimum_drop_m": 0.01,
+    "upward_axis": [
+      0,
+      0,
+      1
+    ],
+    "height_origin": [
+      0,
+      0,
+      0
+    ]
+  }
 }

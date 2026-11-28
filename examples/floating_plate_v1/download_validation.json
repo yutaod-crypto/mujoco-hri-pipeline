@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "method": "fetch_floating_plate.py --cameras --local-archives; archive and every extracted file SHA-256 checked",
+  "parts": {
+    "core": {
+      "bytes": 305816422,
+      "sha256": "398fd2d5c02cf68ed685719fc75a9c07a3c50beb1d5ddf30f267f041459c1570",
+      "files": 99
+    },
+    "cameras": {
+      "bytes": 319127820,
+      "sha256": "48f2039b29f39d9fb8edd23ed2227227d07ff2f4252190c7220f750ccfe464f7",
+      "files": 2000
+    }
+  }
+}

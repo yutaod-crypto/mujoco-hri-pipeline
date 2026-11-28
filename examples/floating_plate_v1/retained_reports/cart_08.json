@@ -1,0 +1,6 @@
+{
+  "passed": false,
+  "steps": 0,
+  "full_task_success": false,
+  "failure": "Missing object positions in original geometry_13 execution archive; no simulator steps executed."
+}

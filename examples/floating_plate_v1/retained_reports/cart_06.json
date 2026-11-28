@@ -1,0 +1,18 @@
+{
+  "scope": "cart segment with measured receiver grip reserve",
+  "cart_descent_m": 0.0,
+  "goal_cart": [
+    0.89,
+    -0.69,
+    0.761
+  ],
+  "passed": false,
+  "failure": {
+    "reason": "contact_wrench_allocation",
+    "detail": "Grasp needs more than the bounded 8 N/contact allocation"
+  },
+  "events": [],
+  "terminal_time_s": 36.650000000005285,
+  "steps": 0,
+  "full_task_success": false
+}

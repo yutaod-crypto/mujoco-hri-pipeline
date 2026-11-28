@@ -29,3 +29,7 @@ jobs:
             ./scripts/run.sh scripts/arm_motion.py plan "examples/arm_requests/$intent.json" --output "/tmp/hri-arm-$intent"
             ./scripts/run.sh scripts/arm_motion.py sample "/tmp/hri-arm-$intent/plan.json" --time 1.0
           done
+      - name: Validate portable floating controller package
+        run: |
+          ./scripts/run.sh scripts/prepare_floating_plate.py /tmp/hri-floating-package --budget 1
+          ./scripts/run.sh scripts/run_floating_plate.py /tmp/hri-floating-package check --check

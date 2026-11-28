@@ -6,121 +6,91 @@ description: Build or extend this repository's MuJoCo G1/Sharpa HRI scenes, scri
 # HRI task builder
 
 Read repository `AGENTS.md`, `docs/capabilities.md` and `docs/controllers.md` first.
-This standalone MuJoCo workflow was adapted from the owner's robosuite task builder;
-robosuite paths, wrappers and publishing scripts do not apply. The private benchmark
-manual is not bundled. Preserve supplied task IDs and label new thresholds as local
-engineering decisions. Work in this clone using `scripts/run.sh` and bootstrap.
+This workflow was adapted from the owner's robosuite task builder; robosuite paths
+and wrappers do not apply. The private benchmark manual is not bundled. Preserve
+supplied task IDs and distinguish local engineering thresholds from benchmark rules.
+Work in the clone with `scripts/run.sh` and bootstrap.
 
 ## Scene and task
 
-Follow [scene references](references/scene-reference-workflow.md) when authoring a
-scene: use the user's picture; otherwise ask once and, if unavailable, research real
-settings online. Record dimensions, assumptions and sources. Keep asset licenses and
-hashes. Use contrasting task objects, physical support geometry, clothed human meshes,
-and head/left-wrist/right-wrist cameras with synchronized calibration.
+Use [scene references](references/scene-reference-workflow.md): use a supplied image;
+otherwise ask once and, if unavailable, research realistic settings/dimensions.
+Record assumptions, asset provenance/licenses and hashes. Use contrasting task
+objects, physical supports, clothed human meshes and calibrated head/wrist cameras.
 
-Define object initial and goal poses, support/ownership, human contribution, allowed
-contacts, protected objects and ordering before planning. See `docs/workflow.md` and
-`docs/task_contract.md`. Keep current-state policy observations separate from private
-future human schedules. A scene preview or an animation ending cannot prove success.
+Define initial/goal object poses, support/ownership, human contribution, allowed
+contacts, protected objects and ordering before motion. See `docs/task_contract.md`.
+A preview or animation ending cannot prove success. Keep future human schedules out
+of policy observations; drive all actors on one simulation clock.
 
-## Actions and coordination
+## Reusable action design
 
-Read [grasp and handover](references/grasp-and-handover.md) for new grasps. Consult
-matched human-action evidence before choosing palm orientation and approach. Fit
-object-relative contact frames, shoulder/elbow/torso posture and finger shape. Keep
-wrist adjustment and fallback available. Test full loaded paths, including inactive
-fingers, both arms, utensils, placement and withdrawal; endpoint IK is insufficient.
+Read `docs/manipulation_pipeline.md` for shared tools versus adapter responsibilities.
+Use `docs/arm_planning.md` for the joint-role request/plan/sample API. Supply task
+frames, joint mappings, posture evidence and contacts; do not copy plate joint
+angles, timings, finger shapes or numerical limits into unrelated tasks.
 
-Before connecting IK endpoints, read `docs/motion_design.md`. Choose compatible
-waiting/grasp/receiving postures, then specify palm AND torso-relative elbow routes.
-Do not substitute detour audits for motion design. Preserve bounded wrist fallback,
-but record its cost. A short hand path with more wrist bend or longer duration is
-not automatically more natural. Compare measured data from the same initial state.
-A local `allowed_stop_phase` admission cannot authorize a full or longer execution.
+For new grasps read [grasp and handover](references/grasp-and-handover.md) and consult
+matched human-action evidence. Design comfortable shoulder/elbow transport and palm
+routes before IK; checking detours afterwards does not replace motion design.
+Avoid excessive extension and side swings. Overlap wrist alignment and finger
+preshaping with transport. Wrist bend/roll are allowed; do not force upper-arm
+contortions merely to minimize wrist use. An isolated palm flip can try axial roll
+first, then the other wrist DOFs within real limits before recruiting the upper arm.
+See `docs/motion_design.md`; joint-limit compliance alone is not human naturalness.
 
-Lower or withdraw idle arms to a nearby clear posture. Check reset/rejoining paths,
-including both arms during torso turns. Do not teleport the base/cart to simulate
-mobile repositioning: the released robot is anchored. Naturalness claims require
-recorded anatomical and rate checks, not just smooth interpolation.
+Use shared `object_frames.py` to capture actual object-to-effector transforms after
+stable contact, and remeasure after grip changes. Compose goals from those frames;
+solve IK in scratch data and execute through actuators. Shared `motion_reference.py`
+checks actual timed samples and repairs position/velocity joins. The
+`check_motion_reference.py` CLI takes arbitrary model joint names and explicit rates.
+A long phase label can conceal a fast jump followed by a hold: screen before and
+after rejoining rather than shortening the correction to hide an overshoot.
 
-Drive actors on the same clock with observed-state gates. A human may reach early
-and hold, but takeover requires object alignment and sustained physical support.
-Shared-space entry requires sustained measured clearance. No sticky fingertips,
-task-object welds, state overwrites during execution, friction inflation or weakened
-success predicates. Attached incidental human props are allowed only when unrelated
-to task success, explicitly disclosed and collision-enabled.
+Screen entire hands including inactive fingers, tools and both arms. Arm requests
+can select `moving_subtrees`/`obstacle_subtrees`; direct-body lists omit descendants.
+Use positive clearance allowance for tracking error, including release and retreat.
+A released hand may need curled fingers until it clears a fixture. Clear the
+fixture before relaxing orientation and lowering; select a nearby clear rest pose
+instead of forcing every idle arm to the body's side. Check resets/rejoins too.
+Verify actual endpoint height/descent with `pose_contract.lowered_points`, using
+adapter-defined point names, a fixed scene frame and bounds. For arm CLI requests,
+supply the `lowered_pose` contract when lowering is required. A joint preset or a
+phase called "lower" does not prove the hands descend. Keep path collision and
+posture checks; endpoint semantics alone are insufficient.
+Use `contact_contract.object_contact_violations` to keep tracking task objects
+through release and withdrawal, with adapter-defined permitted supports/partners.
+Robot-only collision checks can miss a released object hitting a fixture. Clear
+each hand from the object before larger lowering or orientation changes.
 
-## Efficient repair and collection
+Keep observed clearance and sustained grasp/load/release gates in the task adapter.
+A human may reach and hold, but takeover requires aligned objects and measured
+support. Bimanual placement and one-hand takeover are different ownership contracts.
+No sticky robot fingertips, task-object attachments, friction inflation or live
+object/root pose writes. Incidental human props may be attached only when unrelated
+to success, declared, and collision-enabled. Anchored models cannot walk; floating
+balance or an in-place turn does not validate locomotion.
+
+## Repair and collection
 
 Use [bounded improvement](references/small-improvement-loop.md) and
-`docs/checkpoint_repairs.md`. Diagnose the earliest failure, save full compatible
-state, and test the affected suffix rather than repeating unchanged waiting. Check
-joins and downstream retreat. Changed models, shared grasp assumptions or current/
-past phases invalidate a cache. Checkpoint tests establish continuation equivalence,
-not a complete repaired manipulation. Do not promote the unfinished posture fix.
+`docs/checkpoint_repairs.md`. Diagnose the earliest failed segment, retain failures,
+and use a small explicit attempt budget. Restore compatible integration state once
+for a local diagnostic; qpos alone is not a physical checkpoint. Preserve current
+velocity through both blending and differentiation. Loaded fingers retain their
+calibrated command targets; empty fingers rejoin from actual state. Changes to
+model, human timing or prior grasp assumptions invalidate incompatible cached state.
 
-After a local pass, require one full from-reset physical trial, independent task,
-contact and human-motion checks, and fresh issued-command replay. Retain failures and
-provenance. Optimize unnecessary pauses only after validity; preserve clearance waits
-and evidence dwell. Record pre-action state/control pairs, external human inputs,
-terminal state, contacts, source/model hashes and camera availability. Keep visual
-acceptance separate (`human_review: pending`) until the user reviews it.
+A local pass does not establish full success. Require continuous from-reset
+execution, independent physical/human audits and fresh issued-command replay before
+promotion. Record pre-action states/commands, actor inputs, terminal state, contacts,
+source/model hashes and camera availability. Keep visual acceptance pending until
+reviewed. Optimize redundant pauses after validity; retain observed waits and evidence
+windows. No new task is validated merely because shared unit tests pass.
 
-Use the supported controller entrypoints. The pinned plate runtime is a verified
-baseline; experiment in a new study without changing it. Scale object resets before
-new task families; preserve failed attempts and held-out seeds. A component pass does
-not establish the entire H1-03 task. Keep review cards clearly labeled by scope and
-show only admitted successes in the successful gallery.
-
-Publishing and third-party messaging require the owner's explicit request; this
-skill supplies no standing authorization. Continue authorized engineering work while
-visual feedback is pending.
-
-For palm-only orientation changes, try axial wrist roll with shoulder/elbow/torso
-held at their targets before enabling more joints. Keep axial roll separate from
-wrist pitch/yaw bending. Validate the actual task frame, joint range and swept hand;
-record a reason before recruiting the upper arm. Joint-limit compliance is not
-human-like motion. See the joint-role correction in `docs/motion_design.md`.
-
-For reaching, establish a shoulder/elbow transport reference from the action and
-human evidence before solving hand alignment. Keep a comfortable elbow bend and
-direction; overlap wrist alignment and finger preshaping instead of imposing a
-wrist-first reach or sequential pauses. `try_wrist_roll` is for isolated orientation
-changes. `h103_design_reach.py` is the small experimental plate adapter; it does not
-retarget human motion or repair later transfer joins. Run admission and physical
-continuation with the study's frozen runtime first on `PYTHONPATH`, then replay and
-review. See the short workflow in `docs/motion_design.md`.
-
-For new tasks, use the shared `scripts/arm_motion.py plan REQUEST --output OUT`
-and `sample PLAN --time SECONDS` interface for free reach, empty-hand retreat and
-isolated palm flip. Map the robot's joint roles, reference posture, task frame,
-finger preshape and collision partners explicitly; do not copy H1-03 joint angles
-or rewrite its interpolation in each adapter. Read `docs/arm_planning.md` for the
-request schema and controller handoff. Proposals never grant physical admission;
-moving humans, self-collision, coupled hand limits, loaded transport and phase joins
-still require task-specific validation. Do not silently migrate pinned controllers.
-
-Current motion-review priority: correct shoulder/elbow posture, side swings and
-excessive extension. Wrist bend and roll are allowed to support a natural grasp;
-do not reject a candidate merely because it uses more wrist motion. Maintain real
-joint limits, clearance and smooth coordination, and report wrist use separately.
-
-
-For isolated palm alignment, a failed axial-roll-only test does not reject all
-three wrist DOFs. Permit wrist roll, pitch and yaw within real limits before
-recruiting large shoulder/elbow changes. Use explicit joint-role weights and a
-comfortable measured reference; report the actual full palm-frame error.
-
-The experimental floating-base G1 adapter is described in docs/floating_reach.md.
-It removes anchoring and robot gravity compensation, uses bounded motor torques,
-and requires measured foot support, slip, COM margin, contacts and command replay.
-Do not infer grasp admission from balance/position checks: the current free reach
-has a 17.6-degree orientation error. It does not validate walking or loaded motion.
-
-Repair from current measured pose AND velocity. Preserve the existing goal and
-unaffected trajectory; revise the local segment and screen its joins against the
-current scene. Reuse a compatible full integration checkpoint for physical suffix
-execution. A qpos-only proposal is not a checkpoint, and an anchored checkpoint is
-incompatible with a floating model. Keep local proposal, geometry admission and
-physical continuation distinct; do not restart all planning for a small correction.
+Use documented entrypoints; preserve pinned verified controllers while experimenting.
+Scale object resets before new task families and retain held-out failures. A plate
+component does not establish complete multi-batch H1-03. Label successful examples,
+previews and diagnostics clearly. Publishing and messaging require the owner's
+explicit request; this skill grants no standing authorization. Continue already
+authorized work while visual feedback is pending.

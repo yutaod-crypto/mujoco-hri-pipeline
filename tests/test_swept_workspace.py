@@ -46,3 +46,38 @@ def test_combined_gate_rejects_mismatched_or_missing_clock_and_no_path():
     assert not ClearanceGate().update(combined,1.)['allowed']
     m,d=model()
     with pytest.raises(ValueError):SweptHumanClearance(m,[])
+
+
+def test_full_state_sweep_includes_root_translation_and_preserves_live_state():
+    m = mujoco.MjModel.from_xml_string('''<mujoco><worldbody>
+      <body name="pelvis" pos="0 0 1"><freejoint/><geom type="sphere" size=".05"/>
+        <body name="left_arm" pos=".1 0 0"><geom type="sphere" size=".02"/></body>
+      </body>
+      <body name="human_forearm" mocap="true" pos=".6 0 1">
+        <geom type="box" size=".05 .02 .02"/></body>
+      <body name="dish_returned_plate" pos="0 2 1"><freejoint/>
+        <geom type="cylinder" size=".1 .01"/></body>
+      </worldbody></mujoco>''')
+    d = mujoco.MjData(m); mujoco.mj_forward(m, d)
+    before = d.qpos.copy(); states = np.tile(before, (2, 1))
+    states[1, 0] += .5
+    sweep = SweptHumanClearance.compile_states(m, states, ['turn', 'turn'], margin=0)
+    assert sweep.observe(d)['occupied']
+    stationary = SweptHumanClearance.compile_states(m, states[:1], ['turn'], margin=0)
+    assert not stationary.observe(d)['occupied']
+    np.testing.assert_array_equal(before, d.qpos)
+    with pytest.raises(ValueError):
+        SweptHumanClearance.compile_states(m, states, ['turn'])
+
+
+def test_explicit_tracked_bodies_do_not_require_g1_or_plate_names():
+    m=mujoco.MjModel.from_xml_string('''<mujoco><worldbody>
+      <body name="mobile_tool" pos="0 0 1"><freejoint/><geom size=".05"/></body>
+      <body name="parcel" pos="0 .2 1"><freejoint/><geom type="box" size=".03 .03 .03"/></body>
+      <body name="human_forearm" mocap="true" pos=".5 0 1"><geom size=".04"/></body>
+      </worldbody></mujoco>''')
+    d=mujoco.MjData(m);mujoco.mj_forward(m,d);states=np.tile(d.qpos,(2,1));states[1,0]=.5
+    sweep=SweptHumanClearance.compile_states(m,states,['carry']*2,
+        tracked_body_ids={m.body('mobile_tool').id,m.body('parcel').id})
+    assert {c['robot_body']for c in sweep.cells}=={'mobile_tool','parcel'}
+    assert sweep.observe(d)['occupied']

@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "preserved_until_s": 60.75,
+  "steps": 60750,
+  "maximum_errors": {
+    "time": 0.0,
+    "qpos": 0.0,
+    "qvel": 0.0,
+    "ctrl": 0.0,
+    "mocap_pos": 0.0,
+    "mocap_quat": 0.0
+  },
+  "repair": "After both hand clearance checkpoints, only the final rest pose and lowering segment change. The prior trajectory and commands are unchanged.",
+  "old_episode": "full_04",
+  "new_episode": "full_05"
+}

@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "frames": 1322,
+  "camera_samples": 993,
+  "cameras": [
+    "left_wrist",
+    "right_wrist",
+    "robot_head"
+  ],
+  "depth_and_segmentation": "All samples finite, shaped correctly, mapped to valid geometry IDs",
+  "frame_indices": "All samples match recorded simulation times",
+  "graphics": {
+    "renderer": "NVIDIA GeForce RTX 4060 Laptop GPU/PCIe/SSE2",
+    "vendor": "NVIDIA Corporation"
+  },
+  "scope": "Export integrity, not additional physical admission"
+}

@@ -60,7 +60,9 @@ Copy [reach.json](../examples/arm_requests/reach.json) and supply:
 | `posture_weights`, `continuity_weights` | Optional nonnegative seven-element weights in joint-role order; defaults are all ones. A smaller wrist weight permits alignment without pulling the upper arm toward an awkward reference. These are soft costs, not joint-limit overrides. |
 | `posture_limits` | Minimum geometric elbow bend, maximum upper-arm elevation, optional `maximum_wrist_bend_deg` and maximum outward elbow offset in torso coordinates |
 | `collision_screen` | Explicit `moving_geoms`/`obstacle_geoms`, or `moving_bodies`/`obstacle_bodies` for unnamed collision geoms; body lists select direct bodies, not descendants |
+| `collision_screen.moving_subtrees`, `obstacle_subtrees` | Optional body roots selecting all collision-enabled descendants, including inactive fingers and attached tools |
 | `finger_preshape` | Optional mapping from finger joint name to `[start, end]` radians |
+| `lowered_pose` | Optional measured lowering contract: `maximum_height_m`, `minimum_drop_m`, optional fixed `upward_axis` and `height_origin` (world Z and origin by default). A failed height/descent check rejects the proposal. |
 | `maximum_joint_speed_rad_s`, `samples` | Sampled timing target and path resolution (3–1001 samples) |
 
 Use `arm.outward_axis_torso` as a unit vector when bounding outward elbow travel.
@@ -81,6 +83,9 @@ can reject the resulting route; they do not establish anatomical naturalness.
 For a **retreat**, choose a nearby lowered empty-hand pose. The reference reverses
 the free reach so elbow retraction occurs earlier while lowering. It still needs
 a new clearance check; a previously clear outward path may now be occupied.
+When lowering is part of the task, supply `lowered_pose` so the same CLI checks
+actual palm displacement and endpoint height. A pose name or elbow encoder sign
+does not establish that the hand descended. Keep the frame fixed across the move.
 
 For a **palm flip**, provide only `goal.quaternion_wxyz`. The solver attempts axial
 wrist roll inside its real joint range while all other arm joints stay exactly
@@ -146,3 +151,7 @@ Do not copy the plate's joint angles, timing or collision lists as universal def
 The existing released fork/cup controllers have not been migrated or revalidated
 with this planner. [Current G1 pickup evidence](../examples/reach_planning_v1/)
 covers one nominal local continuation, not cross-task manipulation success.
+
+Use the [shared manipulation and repair tools](manipulation_pipeline.md) for measured
+object-to-effector frames, actual sample timing, full-hand subtree checks and local
+position/velocity repair. These components have no H1-03 task or G1 name dependency.

@@ -1,0 +1,60 @@
+{
+  "passed": false,
+  "violations": [
+    {
+      "dof": 50,
+      "peak_rate": 3.687706478327014,
+      "limit": 3.0
+    },
+    {
+      "dof": 53,
+      "peak_rate": 13.548268361197568,
+      "limit": 3.0
+    },
+    {
+      "dof": 55,
+      "peak_rate": 3.057624421429021,
+      "limit": 3.0
+    },
+    {
+      "dof": 56,
+      "peak_rate": 11.297424320569057,
+      "limit": 3.0
+    }
+  ],
+  "peak_rates": {
+    "21": 3.3450353598141903e-09,
+    "22": 2.1609727895999702e-10,
+    "23": 2.386591479997031e-08,
+    "24": 1.9151347174784357e-11,
+    "25": 1.5403256448110242e-08,
+    "26": 1.869892296557691e-08,
+    "27": 2.370126317430327e-09,
+    "50": 3.687706478327014,
+    "51": 1.621771189779754,
+    "52": 0.5540338721249933,
+    "53": 13.548268361197568,
+    "54": 1.0662359883895306e-09,
+    "55": 3.057624421429021,
+    "56": 11.297424320569057
+  },
+  "physical_admission": false,
+  "joint_rate_limits": {
+    "left_shoulder_pitch_joint": 3,
+    "left_shoulder_roll_joint": 3,
+    "left_shoulder_yaw_joint": 3,
+    "left_elbow_joint": 3,
+    "left_wrist_roll_joint": 3,
+    "left_wrist_pitch_joint": 3,
+    "left_wrist_yaw_joint": 3,
+    "right_shoulder_pitch_joint": 3,
+    "right_shoulder_roll_joint": 3,
+    "right_shoulder_yaw_joint": 3,
+    "right_elbow_joint": 3,
+    "right_wrist_roll_joint": 3,
+    "right_wrist_pitch_joint": 3,
+    "right_wrist_yaw_joint": 3
+  },
+  "model_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_sha256": "26b03676a98afc03c70a2c29194d8ae6c1ca5465f4dcb0eba2d87321d12f46b7"
+}

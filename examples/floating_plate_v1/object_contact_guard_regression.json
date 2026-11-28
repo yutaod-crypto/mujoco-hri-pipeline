@@ -1,0 +1,24 @@
+{
+  "passed": true,
+  "maximum_replay_error": 0,
+  "first_rejection": {
+    "time": 59.81099999995131,
+    "contacts": [
+      {
+        "bodies": [
+          "world",
+          "dish_returned_plate"
+        ],
+        "geoms": [
+          "fixture_cart_post_0.05_-0.79",
+          "dish_returned_plate_sector_0"
+        ],
+        "normal_force_n": 0.698275121158508,
+        "penetration_m": 1.5020060558433753e-05
+      }
+    ]
+  },
+  "rejected_steps": 4,
+  "scope": "Shared guard detects the archived task-object/cart-post collision that the old robot-focused guard missed",
+  "source_episode": "full_03"
+}

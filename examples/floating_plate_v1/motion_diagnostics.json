@@ -1,0 +1,630 @@
+{
+  "scope": "Recorded 50 Hz engineering motion diagnostics; human naturalness remains under review",
+  "human_review": "pending",
+  "arms": {
+    "left": {
+      "minimum_elbow_bend_deg": 28.71912328478188,
+      "maximum_upper_arm_elevation_deg": 79.28316102818356,
+      "joint_range_deg": {
+        "shoulder_pitch": [
+          -71.15530156972373,
+          23.02173788646547
+        ],
+        "shoulder_roll": [
+          -0.12079904837602691,
+          22.978251111825962
+        ],
+        "shoulder_yaw": [
+          -30.157706101651183,
+          15.12082230459677
+        ],
+        "elbow": [
+          -23.04784150779652,
+          46.05558414077526
+        ],
+        "wrist_roll": [
+          -112.49173631002454,
+          0.33659312488002324
+        ],
+        "wrist_pitch": [
+          -46.93965825867605,
+          0.5366004454765185
+        ],
+        "wrist_yaw": [
+          -0.28660106615259595,
+          84.68311313704136
+        ]
+      },
+      "peak_joint_speed_rad_s": {
+        "shoulder_pitch": 0.36908210679197984,
+        "shoulder_roll": 0.8963102745879192,
+        "shoulder_yaw": 2.3542695920453185,
+        "elbow": 0.4133271107723693,
+        "wrist_roll": 2.2890026063141518,
+        "wrist_pitch": 0.9187011923452607,
+        "wrist_yaw": 0.7323314812617998
+      },
+      "final_arm_coordinates_rad": [
+        0.20258957238371172,
+        0.34990581031224105,
+        0.0011182475295256832,
+        0.24895331087099082,
+        -0.0020260789851617974,
+        0.0006563615780446286,
+        0.000285787560854823
+      ]
+    },
+    "right": {
+      "minimum_elbow_bend_deg": 28.68340418600026,
+      "maximum_upper_arm_elevation_deg": 52.765673875361365,
+      "joint_range_deg": {
+        "shoulder_pitch": [
+          -44.07615879714191,
+          23.077755621641252
+        ],
+        "shoulder_roll": [
+          -23.05371646961069,
+          -0.972045278615373
+        ],
+        "shoulder_yaw": [
+          -42.06959458219734,
+          0.2404558051929791
+        ],
+        "elbow": [
+          -40.21534708125096,
+          46.09131766273189
+        ],
+        "wrist_roll": [
+          -0.31417849548544335,
+          113.01037519705896
+        ],
+        "wrist_pitch": [
+          -17.445681476149463,
+          11.08614359705904
+        ],
+        "wrist_yaw": [
+          -70.35757027892073,
+          0.26179160870569634
+        ]
+      },
+      "peak_joint_speed_rad_s": {
+        "shoulder_pitch": 0.5037254349000303,
+        "shoulder_roll": 0.16673412398425477,
+        "shoulder_yaw": 0.2365644534912716,
+        "elbow": 0.5308962690824959,
+        "wrist_roll": 2.117304084719064,
+        "wrist_pitch": 0.35862249242873284,
+        "wrist_yaw": 1.3139224844815565
+      },
+      "final_arm_coordinates_rad": [
+        0.40229624243549034,
+        -0.35176360492900927,
+        0.004262061838897193,
+        0.49709047306233456,
+        0.002538993987699407,
+        0.0013833972297975367,
+        -0.0020688573563048093
+      ]
+    }
+  },
+  "phases": [
+    {
+      "side": "left",
+      "phase": "wait_clear",
+      "start_s": 0.0,
+      "end_s": 17.939999999998943,
+      "hand_path": {
+        "length_m": 0.0018714280659635053,
+        "chord_m": 0.000659745382288228,
+        "length_to_chord": 2.8365913823795745,
+        "excess_length_m": 0.0012116826836752774,
+        "maximum_distance_from_segment_m": 0.00046652195635072286
+      },
+      "minimum_elbow_bend_deg": 97.64423889917218,
+      "maximum_upper_arm_elevation_deg": 25.686179908820264
+    },
+    {
+      "side": "left",
+      "phase": "left_ready",
+      "start_s": 17.959999999998967,
+      "end_s": 24.10000000000647,
+      "hand_path": {
+        "length_m": 0.2037021180857872,
+        "chord_m": 0.17856541422531638,
+        "length_to_chord": 1.140770282809374,
+        "excess_length_m": 0.025136703860470816,
+        "maximum_distance_from_segment_m": 0.03408725062258174
+      },
+      "minimum_elbow_bend_deg": 37.38868924027448,
+      "maximum_upper_arm_elevation_deg": 58.818197347678684
+    },
+    {
+      "side": "left",
+      "phase": "left_lower",
+      "start_s": 24.120000000006495,
+      "end_s": 26.26000000000911,
+      "hand_path": {
+        "length_m": 0.025464560557421106,
+        "chord_m": 0.024614537720768024,
+        "length_to_chord": 1.0345333658627232,
+        "excess_length_m": 0.0008500228366530825,
+        "maximum_distance_from_segment_m": 0.0006812872525493365
+      },
+      "minimum_elbow_bend_deg": 37.33277243002572,
+      "maximum_upper_arm_elevation_deg": 58.85526159974542
+    },
+    {
+      "side": "left",
+      "phase": "left_insert",
+      "start_s": 26.280000000009135,
+      "end_s": 27.92000000001114,
+      "hand_path": {
+        "length_m": 0.027900206476587638,
+        "chord_m": 0.02761871018481865,
+        "length_to_chord": 1.0101922316388157,
+        "excess_length_m": 0.0002814962917689866,
+        "maximum_distance_from_segment_m": 0.0008128070357247697
+      },
+      "minimum_elbow_bend_deg": 46.72632755798715,
+      "maximum_upper_arm_elevation_deg": 59.89879734954733
+    },
+    {
+      "side": "left",
+      "phase": "left_close",
+      "start_s": 27.940000000011164,
+      "end_s": 28.880000000012313,
+      "hand_path": {
+        "length_m": 0.006518558485971347,
+        "chord_m": 0.0007483778447114059,
+        "length_to_chord": 8.710250486483968,
+        "excess_length_m": 0.005770180641259942,
+        "maximum_distance_from_segment_m": 0.0026496935263009666
+      },
+      "minimum_elbow_bend_deg": 46.47840913358871,
+      "maximum_upper_arm_elevation_deg": 60.00918092753707
+    },
+    {
+      "side": "left",
+      "phase": "left_lift",
+      "start_s": 28.900000000012337,
+      "end_s": 32.06000000001598,
+      "hand_path": {
+        "length_m": 0.12246068988386785,
+        "chord_m": 0.1196100787864282,
+        "length_to_chord": 1.0238325325621564,
+        "excess_length_m": 0.0028506110974396565,
+        "maximum_distance_from_segment_m": 0.006603401662667359
+      },
+      "minimum_elbow_bend_deg": 40.10578187093795,
+      "maximum_upper_arm_elevation_deg": 71.68736959979152
+    },
+    {
+      "side": "left",
+      "phase": "left_carry",
+      "start_s": 32.080000000015936,
+      "end_s": 35.24000000000857,
+      "hand_path": {
+        "length_m": 0.08146811492248124,
+        "chord_m": 0.07922763495360283,
+        "length_to_chord": 1.0282790212050439,
+        "excess_length_m": 0.0022404799688784116,
+        "maximum_distance_from_segment_m": 0.000995182537239597
+      },
+      "minimum_elbow_bend_deg": 28.721272185008534,
+      "maximum_upper_arm_elevation_deg": 79.02239269435283
+    },
+    {
+      "side": "left",
+      "phase": "right_ready",
+      "start_s": 35.260000000008525,
+      "end_s": 39.41999999999883,
+      "hand_path": {
+        "length_m": 0.043626614322112255,
+        "chord_m": 0.00013569863515177906,
+        "length_to_chord": 321.496338362695,
+        "excess_length_m": 0.04349091568696047,
+        "maximum_distance_from_segment_m": 0.012211935904933621
+      },
+      "minimum_elbow_bend_deg": 28.71912328478188,
+      "maximum_upper_arm_elevation_deg": 79.28316102818356
+    },
+    {
+      "side": "left",
+      "phase": "right_insert",
+      "start_s": 39.43999999999878,
+      "end_s": 41.099999999994914,
+      "hand_path": {
+        "length_m": 0.0035049051023742614,
+        "chord_m": 0.0005096272836291346,
+        "length_to_chord": 6.877389054634773,
+        "excess_length_m": 0.0029952778187451266,
+        "maximum_distance_from_segment_m": 0.0004096445621429422
+      },
+      "minimum_elbow_bend_deg": 28.83713894585763,
+      "maximum_upper_arm_elevation_deg": 78.97917110103828
+    },
+    {
+      "side": "left",
+      "phase": "right_close",
+      "start_s": 41.11999999999487,
+      "end_s": 42.07999999999263,
+      "hand_path": {
+        "length_m": 0.003770772129713257,
+        "chord_m": 0.0015504874824180434,
+        "length_to_chord": 2.4319913398027544,
+        "excess_length_m": 0.0022202846472952134,
+        "maximum_distance_from_segment_m": 0.0007350530973290794
+      },
+      "minimum_elbow_bend_deg": 28.802396900369672,
+      "maximum_upper_arm_elevation_deg": 78.98059078173578
+    },
+    {
+      "side": "left",
+      "phase": "supported_turn",
+      "start_s": 42.09999999999258,
+      "end_s": 49.259999999975896,
+      "hand_path": {
+        "length_m": 0.9000793701319505,
+        "chord_m": 0.7293576264447715,
+        "length_to_chord": 1.2340713766432472,
+        "excess_length_m": 0.17072174368717896,
+        "maximum_distance_from_segment_m": 0.2230117305951518
+      },
+      "minimum_elbow_bend_deg": 28.91598292958711,
+      "maximum_upper_arm_elevation_deg": 79.0754712782184
+    },
+    {
+      "side": "left",
+      "phase": "dual_carry",
+      "start_s": 49.27999999997585,
+      "end_s": 53.439999999966155,
+      "hand_path": {
+        "length_m": 0.1863528655915651,
+        "chord_m": 0.18448782877279915,
+        "length_to_chord": 1.0101092675390677,
+        "excess_length_m": 0.0018650368187659583,
+        "maximum_distance_from_segment_m": 0.0025509429353208542
+      },
+      "minimum_elbow_bend_deg": 28.947000210142125,
+      "maximum_upper_arm_elevation_deg": 78.898589116919
+    },
+    {
+      "side": "left",
+      "phase": "dual_lower_cart",
+      "start_s": 53.45999999996611,
+      "end_s": 56.11999999995991,
+      "hand_path": {
+        "length_m": 0.034885467153193184,
+        "chord_m": 0.03379809166823762,
+        "length_to_chord": 1.0321726887905167,
+        "excess_length_m": 0.0010873754849555634,
+        "maximum_distance_from_segment_m": 0.0012381478079308513
+      },
+      "minimum_elbow_bend_deg": 47.05472985776931,
+      "maximum_upper_arm_elevation_deg": 38.27544776530581
+    },
+    {
+      "side": "left",
+      "phase": "dual_release",
+      "start_s": 56.13999999995986,
+      "end_s": 57.31999999995711,
+      "hand_path": {
+        "length_m": 0.003789066943379329,
+        "chord_m": 0.0006176016918802808,
+        "length_to_chord": 6.135130446038062,
+        "excess_length_m": 0.003171465251499048,
+        "maximum_distance_from_segment_m": 0.0015547241231378271
+      },
+      "minimum_elbow_bend_deg": 47.04418652328886,
+      "maximum_upper_arm_elevation_deg": 38.31901434249296
+    },
+    {
+      "side": "left",
+      "phase": "left_clear_cart",
+      "start_s": 57.339999999957065,
+      "end_s": 59.35999999995236,
+      "hand_path": {
+        "length_m": 0.06537015082088399,
+        "chord_m": 0.06356347335559831,
+        "length_to_chord": 1.0284232023504825,
+        "excess_length_m": 0.0018066774652856776,
+        "maximum_distance_from_segment_m": 0.0008904510317830841
+      },
+      "minimum_elbow_bend_deg": 47.15597635052225,
+      "maximum_upper_arm_elevation_deg": 38.212524142238436
+    },
+    {
+      "side": "left",
+      "phase": "right_clear_cart",
+      "start_s": 59.37999999995231,
+      "end_s": 60.73999999994914,
+      "hand_path": {
+        "length_m": 0.0037000909023958725,
+        "chord_m": 0.0007355728377122256,
+        "length_to_chord": 5.030216876827417,
+        "excess_length_m": 0.0029645180646836466,
+        "maximum_distance_from_segment_m": 0.0008533303633435009
+      },
+      "minimum_elbow_bend_deg": 51.102297523150575,
+      "maximum_upper_arm_elevation_deg": 32.02145532714503
+    },
+    {
+      "side": "left",
+      "phase": "both_withdraw",
+      "start_s": 60.759999999949095,
+      "end_s": 66.03999999995128,
+      "hand_path": {
+        "length_m": 0.2103771966597648,
+        "chord_m": 0.17921781916603002,
+        "length_to_chord": 1.1738631662785064,
+        "excess_length_m": 0.031159377493734763,
+        "maximum_distance_from_segment_m": 0.03681546072954233
+      },
+      "minimum_elbow_bend_deg": 51.2307296042897,
+      "maximum_upper_arm_elevation_deg": 31.93713392642269
+    },
+    {
+      "side": "right",
+      "phase": "wait_clear",
+      "start_s": 0.0,
+      "end_s": 17.939999999998943,
+      "hand_path": {
+        "length_m": 0.0020135046923015786,
+        "chord_m": 0.0006949501952784914,
+        "length_to_chord": 2.8973366810763976,
+        "excess_length_m": 0.0013185544970230872,
+        "maximum_distance_from_segment_m": 0.0004505378774176162
+      },
+      "minimum_elbow_bend_deg": 97.64415837207751,
+      "maximum_upper_arm_elevation_deg": 25.686933689782546
+    },
+    {
+      "side": "right",
+      "phase": "left_ready",
+      "start_s": 17.959999999998967,
+      "end_s": 24.10000000000647,
+      "hand_path": {
+        "length_m": 0.059621413343554364,
+        "chord_m": 0.05801728288116218,
+        "length_to_chord": 1.0276491828422567,
+        "excess_length_m": 0.0016041304623921823,
+        "maximum_distance_from_segment_m": 0.004315140026628332
+      },
+      "minimum_elbow_bend_deg": 97.7426864503727,
+      "maximum_upper_arm_elevation_deg": 25.68186558317963
+    },
+    {
+      "side": "right",
+      "phase": "left_lower",
+      "start_s": 24.120000000006495,
+      "end_s": 26.26000000000911,
+      "hand_path": {
+        "length_m": 0.03280816897167915,
+        "chord_m": 0.03187931124817457,
+        "length_to_chord": 1.0291366935839232,
+        "excess_length_m": 0.0009288577235045808,
+        "maximum_distance_from_segment_m": 0.0010964221207964164
+      },
+      "minimum_elbow_bend_deg": 97.76181536289106,
+      "maximum_upper_arm_elevation_deg": 25.727156337307303
+    },
+    {
+      "side": "right",
+      "phase": "left_insert",
+      "start_s": 26.280000000009135,
+      "end_s": 27.92000000001114,
+      "hand_path": {
+        "length_m": 0.0021917228739105573,
+        "chord_m": 0.0003441369979207647,
+        "length_to_chord": 6.3687510705117125,
+        "excess_length_m": 0.0018475858759897925,
+        "maximum_distance_from_segment_m": 0.0007222607583581273
+      },
+      "minimum_elbow_bend_deg": 114.83904964254046,
+      "maximum_upper_arm_elevation_deg": 25.637275571637588
+    },
+    {
+      "side": "right",
+      "phase": "left_close",
+      "start_s": 27.940000000011164,
+      "end_s": 28.880000000012313,
+      "hand_path": {
+        "length_m": 0.001913307869982067,
+        "chord_m": 0.00021909329810982815,
+        "length_to_chord": 8.732845260392013,
+        "excess_length_m": 0.001694214571872239,
+        "maximum_distance_from_segment_m": 0.0005865540748560579
+      },
+      "minimum_elbow_bend_deg": 114.85351895691646,
+      "maximum_upper_arm_elevation_deg": 25.671294838607317
+    },
+    {
+      "side": "right",
+      "phase": "left_lift",
+      "start_s": 28.900000000012337,
+      "end_s": 32.06000000001598,
+      "hand_path": {
+        "length_m": 0.053091329072780705,
+        "chord_m": 0.05041160535955687,
+        "length_to_chord": 1.053156881121141,
+        "excess_length_m": 0.002679723713223836,
+        "maximum_distance_from_segment_m": 0.0027913767663384852
+      },
+      "minimum_elbow_bend_deg": 114.80118457674536,
+      "maximum_upper_arm_elevation_deg": 25.623135418187328
+    },
+    {
+      "side": "right",
+      "phase": "left_carry",
+      "start_s": 32.080000000015936,
+      "end_s": 35.24000000000857,
+      "hand_path": {
+        "length_m": 0.003194719099871941,
+        "chord_m": 0.00035727651822312426,
+        "length_to_chord": 8.941866976762222,
+        "excess_length_m": 0.0028374425816488167,
+        "maximum_distance_from_segment_m": 0.0008336484486506143
+      },
+      "minimum_elbow_bend_deg": 114.89199097100605,
+      "maximum_upper_arm_elevation_deg": 25.691659682510256
+    },
+    {
+      "side": "right",
+      "phase": "right_ready",
+      "start_s": 35.260000000008525,
+      "end_s": 39.41999999999883,
+      "hand_path": {
+        "length_m": 0.22320927050763625,
+        "chord_m": 0.16737592014663363,
+        "length_to_chord": 1.3335805431993353,
+        "excess_length_m": 0.05583335036100262,
+        "maximum_distance_from_segment_m": 0.06235569846385885
+      },
+      "minimum_elbow_bend_deg": 65.64373201585573,
+      "maximum_upper_arm_elevation_deg": 48.237547433934424
+    },
+    {
+      "side": "right",
+      "phase": "right_insert",
+      "start_s": 39.43999999999878,
+      "end_s": 41.099999999994914,
+      "hand_path": {
+        "length_m": 0.07004189283937112,
+        "chord_m": 0.05616999120750174,
+        "length_to_chord": 1.246962859236067,
+        "excess_length_m": 0.013871901631869382,
+        "maximum_distance_from_segment_m": 0.019200809971052783
+      },
+      "minimum_elbow_bend_deg": 45.1395814592849,
+      "maximum_upper_arm_elevation_deg": 52.60619641425498
+    },
+    {
+      "side": "right",
+      "phase": "right_close",
+      "start_s": 41.11999999999487,
+      "end_s": 42.07999999999263,
+      "hand_path": {
+        "length_m": 0.006712393710408998,
+        "chord_m": 0.004607753532426393,
+        "length_to_chord": 1.4567605804371928,
+        "excess_length_m": 0.002104640177982605,
+        "maximum_distance_from_segment_m": 0.0017891640531406026
+      },
+      "minimum_elbow_bend_deg": 45.09089643490354,
+      "maximum_upper_arm_elevation_deg": 52.765673875361365
+    },
+    {
+      "side": "right",
+      "phase": "supported_turn",
+      "start_s": 42.09999999999258,
+      "end_s": 49.259999999975896,
+      "hand_path": {
+        "length_m": 0.8937982307525839,
+        "chord_m": 0.7240935177001834,
+        "length_to_chord": 1.2343685020015165,
+        "excess_length_m": 0.16970471305240054,
+        "maximum_distance_from_segment_m": 0.22150907391886704
+      },
+      "minimum_elbow_bend_deg": 46.312151200037846,
+      "maximum_upper_arm_elevation_deg": 52.7575192229601
+    },
+    {
+      "side": "right",
+      "phase": "dual_carry",
+      "start_s": 49.27999999997585,
+      "end_s": 53.439999999966155,
+      "hand_path": {
+        "length_m": 0.13400577848468592,
+        "chord_m": 0.13241137703845804,
+        "length_to_chord": 1.0120412722976577,
+        "excess_length_m": 0.0015944014462278833,
+        "maximum_distance_from_segment_m": 0.0017781649964083229
+      },
+      "minimum_elbow_bend_deg": 28.68340418600026,
+      "maximum_upper_arm_elevation_deg": 52.66619335469334
+    },
+    {
+      "side": "right",
+      "phase": "dual_lower_cart",
+      "start_s": 53.45999999996611,
+      "end_s": 56.11999999995991,
+      "hand_path": {
+        "length_m": 0.027265021744049982,
+        "chord_m": 0.025730781241395356,
+        "length_to_chord": 1.0596266583692515,
+        "excess_length_m": 0.0015342405026546255,
+        "maximum_distance_from_segment_m": 0.0021578593915414952
+      },
+      "minimum_elbow_bend_deg": 31.604027882230096,
+      "maximum_upper_arm_elevation_deg": 27.87027881873673
+    },
+    {
+      "side": "right",
+      "phase": "dual_release",
+      "start_s": 56.13999999995986,
+      "end_s": 57.31999999995711,
+      "hand_path": {
+        "length_m": 0.0013699762253489385,
+        "chord_m": 0.0007890405748203401,
+        "length_to_chord": 1.7362557377494485,
+        "excess_length_m": 0.0005809356505285984,
+        "maximum_distance_from_segment_m": 0.0004403866466301549
+      },
+      "minimum_elbow_bend_deg": 31.60235356136398,
+      "maximum_upper_arm_elevation_deg": 27.86691971641985
+    },
+    {
+      "side": "right",
+      "phase": "left_clear_cart",
+      "start_s": 57.339999999957065,
+      "end_s": 59.35999999995236,
+      "hand_path": {
+        "length_m": 0.007108380939946226,
+        "chord_m": 0.00034791477164493984,
+        "length_to_chord": 20.43138584296903,
+        "excess_length_m": 0.006760466168301286,
+        "maximum_distance_from_segment_m": 0.001806500540507344
+      },
+      "minimum_elbow_bend_deg": 29.540909219540172,
+      "maximum_upper_arm_elevation_deg": 27.851667354275424
+    },
+    {
+      "side": "right",
+      "phase": "right_clear_cart",
+      "start_s": 59.37999999995231,
+      "end_s": 60.73999999994914,
+      "hand_path": {
+        "length_m": 0.05986840792377486,
+        "chord_m": 0.051275003529718914,
+        "length_to_chord": 1.1675944183811753,
+        "excess_length_m": 0.008593404394055947,
+        "maximum_distance_from_segment_m": 0.01043457058590999
+      },
+      "minimum_elbow_bend_deg": 29.612571993304776,
+      "maximum_upper_arm_elevation_deg": 24.088997417152903
+    },
+    {
+      "side": "right",
+      "phase": "both_withdraw",
+      "start_s": 60.759999999949095,
+      "end_s": 66.03999999995128,
+      "hand_path": {
+        "length_m": 0.13660436231502393,
+        "chord_m": 0.09615171199676928,
+        "length_to_chord": 1.4207169012197503,
+        "excess_length_m": 0.04045265031825465,
+        "maximum_distance_from_segment_m": 0.03207872338214452
+      },
+      "minimum_elbow_bend_deg": 45.53280995304681,
+      "maximum_upper_arm_elevation_deg": 23.253026707277026
+    }
+  ],
+  "flags": [],
+  "peak_base_translation_m": [
+    0.01941977374873416,
+    0.005886402302826166,
+    0.03526315546532088
+  ],
+  "peak_base_yaw_change_deg": 35.03814974049581,
+  "trajectory_sha256": "d509cc0ee0de15f0b9d441a163c6a8488442c31e53a0055a8f11ce7c8479ed53"
+}

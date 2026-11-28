@@ -1,0 +1,75 @@
+{
+  "full_04": {
+    "passed": false,
+    "points": {
+      "left": {
+        "height_m": 1.0101253521191025,
+        "drop_m": -0.08448560349031498,
+        "position": [
+          0.704394210626774,
+          -0.33080172801037394,
+          1.0101253521191025
+        ]
+      },
+      "right": {
+        "height_m": 1.007535117506918,
+        "drop_m": -0.18092500211388074,
+        "position": [
+          0.6128542564420817,
+          -0.6893911554185591,
+          1.007535117506918
+        ]
+      }
+    },
+    "violations": [
+      {
+        "point": "left",
+        "reason": "above_height_bound",
+        "measured_m": 1.0101253521191025,
+        "limit_m": 0.885
+      },
+      {
+        "point": "left",
+        "reason": "insufficient_lowering",
+        "measured_m": -0.08448560349031498,
+        "limit_m": 0.045
+      },
+      {
+        "point": "right",
+        "reason": "above_height_bound",
+        "measured_m": 1.007535117506918,
+        "limit_m": 0.785
+      },
+      {
+        "point": "right",
+        "reason": "insufficient_lowering",
+        "measured_m": -0.18092500211388074,
+        "limit_m": 0.045
+      }
+    ]
+  },
+  "completion_07": {
+    "passed": true,
+    "points": {
+      "left": {
+        "height_m": 0.8635310564710004,
+        "drop_m": 0.06210869215778714,
+        "position": [
+          0.7946479491802267,
+          -0.2903608564695066,
+          0.8635310564710004
+        ]
+      },
+      "right": {
+        "height_m": 0.7592439181402681,
+        "drop_m": 0.06736619725276916,
+        "position": [
+          0.595698086322363,
+          -0.7678938675723087,
+          0.7592439181402681
+        ]
+      }
+    },
+    "violations": []
+  }
+}

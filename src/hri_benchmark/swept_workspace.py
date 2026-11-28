@@ -21,6 +21,53 @@ class SweptHumanClearance:
         if self.lower.shape!=(len(cells),3) or not cells or not np.isfinite(np.r_[self.lower,self.upper]).all() or np.any(self.lower>self.upper):raise ValueError('Finite nonempty swept path required')
 
     @classmethod
+    def compile_states(cls, model, qpos, phases, *, object_name='returned_plate', margin=.025,
+                       tracked_body_ids=None):
+        """Compile full-body proposals, including floating root and every joint.
+
+        States are offline proposals. This method never edits the execution data
+        and never consumes a human timeline. Include desired object poses in qpos.
+        Supply tracked_body_ids for other tasks/models; the omitted-argument path
+        preserves the existing G1/dining adapter's robot and object selection.
+        """
+        qpos = np.asarray(qpos, float)
+        if (qpos.ndim != 2 or qpos.shape[1] != model.nq or
+                len(qpos) != len(phases) or not len(qpos) or
+                not np.isfinite(qpos).all()):
+            raise ValueError('Finite full states and matching phase labels required')
+        if tracked_body_ids is None:
+            from .floating_base import robot_bodies
+            tracked = set(robot_bodies(model)) | {model.body('dish_'+object_name).id}
+        else:
+            tracked = set(tracked_body_ids)
+            if not tracked or any(not isinstance(b, (int, np.integer)) or not 0 <= b < model.nbody for b in tracked):
+                raise ValueError('Explicit valid tracked body IDs required')
+        geometry = ConvexClearance(model); data = mujoco.MjData(model)
+        gids = [g for g in range(model.ngeom) if (model.geom_contype[g] or model.geom_conaffinity[g]) and
+                model.geom_bodyid[g] in tracked]
+        bounds = {}; counts = defaultdict(int)
+        for state, phase in zip(qpos, phases):
+            phase = str(phase); counts[phase] += 1
+            data.qpos[:] = state; mujoco.mj_kinematics(model, data)
+            for g in gids:
+                if g in geometry.vertices:
+                    vertices = geometry.world_vertices(data, g)
+                    lo, hi = vertices.min(0), vertices.max(0)
+                else:
+                    lo = data.geom_xpos[g] - model.geom_rbound[g]
+                    hi = data.geom_xpos[g] + model.geom_rbound[g]
+                key = phase, g
+                if key in bounds:
+                    lo = np.minimum(lo, bounds[key][0]); hi = np.maximum(hi, bounds[key][1])
+                bounds[key] = lo, hi
+        cells = [dict(phase=phase, robot_geom_id=int(g),
+                      robot_body=model.body(int(model.geom_bodyid[g])).name,
+                      lower=lo.tolist(), upper=hi.tolist(), samples=counts[phase])
+                 for (phase, g), (lo, hi) in bounds.items()]
+        digest = hashlib.sha256(qpos.tobytes() + json.dumps(list(map(str, phases))).encode()).hexdigest()
+        return cls(model, cells, margin, digest)
+
+    @classmethod
     def compile(cls, env, rows, object_name='returned_plate', margin=.025):
         if not rows:raise ValueError('A proposed path is required')
         m=env.model;d=mujoco.MjData(m);d.qpos[:]=env.data.qpos;d.mocap_pos[:]=env.data.mocap_pos;d.mocap_quat[:]=env.data.mocap_quat

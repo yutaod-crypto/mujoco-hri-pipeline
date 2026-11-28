@@ -1,0 +1,161 @@
+{
+  "geometry_passed": true,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "files": {
+    "supported_turn.npz": "005ccd6d96a76e6dfd2602c47e09cc67173c599fec3c97cd4e7677d4494186fc",
+    "right_insert.npz": "f408aaf8278a6352886d1fe8f35394f08c8c4b2a9c9e417f5b5f18186fd9a1ee",
+    "right_ready.npz": "94b08daf96ad71480dd17ef05721bef4d9c3fbe6517138d22ea17e677caf1da0",
+    "left_carry.npz": "ce6c78ea4c87f87606c503d6bf4e52dd726157ce2a5c667cb65dbf69f8d85350",
+    "left_lift.npz": "512e5d4f00eed6634c7cd31a0348d122a18357362473e4a0e099b7eba2e7c7d9",
+    "dual_release.npz": "b9aa925a93a39405506cdb157a5b7bc9fc762d70e8bfd20e91770d564f9897dc",
+    "right_clear_cart.npz": "46b93fffbb7b69282780851951ca376b07cd4815aeb450a4d99cc368053be740",
+    "phases.json": "a7d096182d010ac573bf5db6702ebfeae11e4522e8283a40190d83d435f6596b",
+    "right_close.npz": "1f528285f15c73cc20b3393cda3d562f3ea89b5c07100cb8e05eb0ae1b22aec0",
+    "left_lower.npz": "e730f44d73be3cd72c10d7e3967c3935dac35504e02a86f9bf756ce205baa76c",
+    "left_ready.npz": "e650413ff7a18941dcae71ed113ec4746971b842058f885754729f6c267ad296",
+    "dual_carry.npz": "5d067e96d860b287432287485b1dd3e388c24625de530571c95852a12cdc07c2",
+    "entry_sweep.json": "b0e0669af52ee1d140fe34ca2ee6c7692fae1b98eaa59a486f8d723136325dc8",
+    "left_close.npz": "b7d5af5911239b8e8f86b2e9004c44d8526bd37156ef808d1e064638c28c284a",
+    "left_insert.npz": "2485051f6168cd39a160813ac3ff42d4a9ca196bf4c64790ff742643e5194310",
+    "left_clear_cart.npz": "3827a99c2302b719c0ecec6c142f8dc59953589d57b30dcb7cd1384f98e1b4b5",
+    "both_withdraw.npz": "9c497f921acc622b1bb79c3364716002d9b1659bf48ca6a831898bfffc408144",
+    "dual_lower_cart.npz": "59ce004be7f9708c508528cd98b35cd3ca914ebbbdbf0f3e0cb5be47c7a59fd9"
+  },
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "note": "Component sweep certificates; every measured phase rejoin is screened before execution. No physical success claim.",
+  "strategy": "left pickup, both hands support the torso turn and cart placement, release only after cart support",
+  "finger_repair": {
+    "geometry_passed": true,
+    "unused_finger_minimum_table_clearance_m": 0.018282223223486604,
+    "failures": [],
+    "change": "Fold unused left ring/pinky during approach, keep 6+ mm table clearance, reopen above table during lift. Thumb/index/middle, all arm and body references unchanged."
+  },
+  "insertion_timing_repair": {
+    "geometry_passed": true,
+    "failures": [],
+    "peak_right_arm_reference_speed_rad_s": 0.42333321222493353,
+    "repair": "Reparameterize the same right insertion endpoints over intended 1.5 seconds, then screen measured qpos/qvel rejoin. No model/goal/grasp changes."
+  },
+  "receiver_approach_repair": {
+    "geometry_passed": true,
+    "failures": [],
+    "repair": "Lower receiving fingers while still outside the rim, then advance horizontally 4 mm below the prior insertion frame. Close while rising 4 mm back to the unchanged grasp goal. Left pickup and later goals unchanged."
+  },
+  "placement_repair": "Reconstruct measured hand-to-object frames after the receiver grip changed; level the object and place from current dual-carry checkpoint.",
+  "release_finger_repair": {
+    "geometry_passed": true,
+    "failures": [],
+    "repair": "Keep released left index DIP 0.17 rad more flexed and MCP abduction at 0.15 rad while clearing cart. Grasped target and all arm paths unchanged."
+  },
+  "released_hand_clearance": {
+    "geometry_passed": true,
+    "failures": [],
+    "rates": [
+      {
+        "passed": true,
+        "violations": [],
+        "peak_rates": {
+          "21": 0.0017381977791071832,
+          "22": 0.0013453177778640266,
+          "23": 0.0017114319893152263,
+          "24": 0.0009494473890055607,
+          "25": 0.0035535134894034335,
+          "26": 0.003259155727164398,
+          "27": 0.004760036357594663,
+          "50": 0.23575021504691268,
+          "51": 0.08090745402241321,
+          "52": 0.07992340527992833,
+          "53": 0.5404579275220451,
+          "54": 0.11494323600696725,
+          "55": 0.15781390403442327,
+          "56": 0.41693065143764535
+        }
+      },
+      {
+        "passed": true,
+        "violations": [],
+        "peak_rates": {
+          "21": 0.1608903235806364,
+          "22": 0.0614736896880777,
+          "23": 0.09874331990120035,
+          "24": 0.4442494370094119,
+          "25": 0.8936058460266848,
+          "26": 0.27549320768436736,
+          "27": 0.5920337494468807,
+          "50": 0.08936688277310566,
+          "51": 0.052405173804471926,
+          "52": 0.14626228902128666,
+          "53": 0.4830273961124121,
+          "54": 0.9024154652572413,
+          "55": 0.06435270558740208,
+          "56": 0.5151262453062007
+        }
+      }
+    ],
+    "max_ik_weighted_error": 6.789607986945612e-08,
+    "clear_direction_world": [
+      -0.8924627756705062,
+      -0.45112104145394916,
+      0.0
+    ],
+    "clear_distance_m": 0.05,
+    "clear_late_raise_m": 0.012,
+    "checkpoint": "experiments/floating_plate_completion_v1/full_03/left_clear_cart_checkpoint.npz",
+    "scope": "Released right hand translates away before lowering; no physical admission"
+  },
+  "idle_pose_contract": {
+    "maximum_palm_height_m": {
+      "left": 0.885,
+      "right": 0.785
+    },
+    "minimum_drop_from_clearance_m": 0.045,
+    "minimum_elbow_bend_deg": 20
+  },
+  "idle_pose_design": {
+    "mode": "transport",
+    "geometry_passed": true,
+    "failures": [],
+    "rates": {
+      "passed": true,
+      "violations": [],
+      "peak_rates": {
+        "21": 0.1815312398877887,
+        "22": 0.0785487987633559,
+        "23": 0.1493595964449644,
+        "24": 0.09541701192504752,
+        "25": 0.893791866357018,
+        "26": 0.2754596824319886,
+        "27": 0.5923895077053926,
+        "50": 0.13367199984702013,
+        "51": 0.06655170982878261,
+        "52": 0.22245911559962675,
+        "53": 0.009751545640057646,
+        "54": 0.903059425299734,
+        "55": 0.06673726955075532,
+        "56": 0.5165724292231051
+      }
+    },
+    "final": {
+      "left": {
+        "palm_position": [
+          0.7951723297820594,
+          -0.290722416100866,
+          0.8636373185745905
+        ],
+        "elbow_bend_deg": 60.44405154269032
+      },
+      "right": {
+        "palm_position": [
+          0.5957994515430746,
+          -0.7682671458705317,
+          0.7596221657338247
+        ],
+        "elbow_bend_deg": 46.122210924378656
+      }
+    }
+  }
+}

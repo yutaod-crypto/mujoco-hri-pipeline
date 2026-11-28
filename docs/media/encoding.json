@@ -46,5 +46,12 @@
     "simulation_duration_s": 50.9,
     "video_duration_s": 50.96,
     "final_frame_padding_s": 0.06
+  },
+  "floating_plate": {
+    "source": "continuous 1 kHz trajectory.h5; full_05",
+    "simulation_duration_s": 66.05999999995137,
+    "video_hz": 20,
+    "frame_policy": "Sample recorded state at the first timestamp at or after each 20 Hz output time; no motion interpolation or speed-up",
+    "human_review": "pending"
   }
 }

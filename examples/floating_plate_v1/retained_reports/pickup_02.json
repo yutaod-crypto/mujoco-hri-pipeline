@@ -1,0 +1,22 @@
+{
+  "scope": "floating pickup suffix only",
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "left_close",
+      "completed_at": 12.779999999998356,
+      "position_error_m": 0.0007300748880438866,
+      "orientation_error_rad": 0.004446659155796476
+    },
+    {
+      "phase": "left_lift",
+      "completed_at": 15.939999999996605,
+      "position_error_m": 0.00030592150067418734,
+      "orientation_error_rad": 0.004271193431584403
+    }
+  ],
+  "terminal_time_s": 15.939999999996605,
+  "steps": 4120,
+  "full_task_success": false
+}

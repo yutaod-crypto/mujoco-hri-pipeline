@@ -15,6 +15,7 @@ from scipy.spatial.transform import Rotation
 
 from .arm_posture import ARM_JOINTS, elbow_geometry
 from .checkpoints import model_digest
+from .pose_contract import lowered_points
 from .joint_roles import fit_pose_frame, transport_reach, transport_retreat, try_wrist_roll, sampled_speed_duration, smooth_fraction
 
 
@@ -178,6 +179,18 @@ def plan_arm(request, base_directory):
     def geometry_set(role):
         selected = {model.geom(name).id for name in collision.get(role+'_geoms', [])}
         bodies = {model.body(name).id for name in collision.get(role+'_bodies', [])}
+        # Opt-in subtree selection includes every inactive finger/tool descendant.
+        # Keep the existing direct-body contract for previously released requests.
+        roots = {model.body(name).id for name in collision.get(role+'_subtrees', [])}
+        for body in range(1, model.nbody):
+            ancestor = body
+            while ancestor:
+                if ancestor in roots:
+                    bodies.add(body)
+                    break
+                ancestor = int(model.body_parentid[ancestor])
+        if 0 in roots:
+            bodies.update(range(model.nbody))
         selected.update(g for g in range(model.ngeom) if model.geom_bodyid[g] in bodies
                         and (model.geom_contype[g] or model.geom_conaffinity[g]))
         return selected
@@ -216,6 +229,16 @@ def plan_arm(request, base_directory):
     duration = sampled_speed_duration(timed, u, request['maximum_joint_speed_rad_s'], quintic=True)
     checks = dict(task_frame=bool(frame_passed), joint_bounds=bool(np.all(q >= arm.lo) and np.all(q <= arm.hi)),
                   no_sampled_static_contacts=not contacts, **elbow_checks)
+    lowered_pose = None
+    if 'lowered_pose' in request:
+        contract = request['lowered_pose']
+        before, after = arm.forward(q[0])[0], arm.forward(q[-1])[0]
+        lowered_pose = lowered_points({'palm': after}, {'palm': before},
+            maximum_heights={'palm': contract['maximum_height_m']},
+            minimum_drop=contract['minimum_drop_m'],
+            upward_axis=contract.get('upward_axis', [0., 0., 1.]),
+            height_origin=contract.get('height_origin', [0., 0., 0.]))
+        checks['lowered_pose'] = lowered_pose['passed']
     plan = dict(schema='hri-arm-plan-v1', intent=intent, joint_names=arm.names, progress=u.tolist(),
                 joint_positions_rad=q.tolist(), duration_s=duration,
                 interpolation='quintic_progress_linear_joint_interpolation', finger_preshape=fingers,
@@ -231,4 +254,6 @@ def plan_arm(request, base_directory):
                   human_review='pending', request_sha256=hashlib.sha256(json.dumps(request, sort_keys=True).encode()).hexdigest(),
                   model_xml_sha256=hashlib.sha256(source.read_bytes()).hexdigest(),
                   compiled_model_sha256=model_digest(model))
+    if lowered_pose is not None:
+        report['lowered_pose'] = lowered_pose
     return plan, report

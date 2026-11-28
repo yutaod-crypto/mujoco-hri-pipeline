@@ -1,0 +1,6 @@
+{
+  "geometry_passed": true,
+  "failures": [],
+  "peak_right_arm_reference_speed_rad_s": 0.42333321222493353,
+  "repair": "Reparameterize the same right insertion endpoints over intended 1.5 seconds, then screen measured qpos/qvel rejoin. No model/goal/grasp changes."
+}

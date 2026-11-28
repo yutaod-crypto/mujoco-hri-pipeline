@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "failure": null,
+  "events": [
+    {
+      "phase": "both_withdraw",
+      "completed_at": 66.05999999995137,
+      "palm_errors": {
+        "left": {
+          "position": 0.0006457491906820819,
+          "angle": 0.00264979362247462
+        },
+        "right": {
+          "position": 0.0005410016986345426,
+          "angle": 0.0015386320373226494
+        }
+      }
+    }
+  ],
+  "steps": 5310,
+  "cart_descent_m": 0.0,
+  "receiver_support_raise_m": 0.0,
+  "duration_s": 5.310000000002255,
+  "terminal_time_s": 66.05999999995137,
+  "goal_cart": [
+    0.9,
+    -0.68,
+    0.761
+  ],
+  "scope": "checkpoint suffix",
+  "strategy": "checkpoint diagnostic",
+  "full_one_plate_execution": false,
+  "full_h103_multibatch_success": false,
+  "scene_sha256": "f5d2d3261c6c35de7d1c5acac0f4dbf20f9951d667aa8a16e8cb46aff973fe79",
+  "reference_admission_sha256": "a7a3e38ba8b91304b8c95c2ef50773a221b6d9065864c8478fc1b3761dd323cd",
+  "calibration_sha256": "94b4c2a8d35002811a51de799e5cd6f21fc629734e8a16fc8120b4477cc46c8b",
+  "idle_pose_contract": {
+    "maximum_palm_height_m": {
+      "left": 0.885,
+      "right": 0.785
+    },
+    "minimum_drop_from_clearance_m": 0.045,
+    "minimum_elbow_bend_deg": 20
+  },
+  "idle_pose_initial": {
+    "left": [
+      0.8215389873412936,
+      -0.45628281328573966,
+      0.9256397486287875
+    ],
+    "right": [
+      0.653641721042856,
+      -0.8044100915044904,
+      0.8266101153930373
+    ]
+  },
+  "idle_pose_result": {
+    "passed": true,
+    "points": {
+      "left": {
+        "height_m": 0.8635310564710004,
+        "drop_m": 0.06210869215778714,
+        "position": [
+          0.7946479491802267,
+          -0.2903608564695066,
+          0.8635310564710004
+        ]
+      },
+      "right": {
+        "height_m": 0.7592439181402681,
+        "drop_m": 0.06736619725276916,
+        "position": [
+          0.595698086322363,
+          -0.7678938675723087,
+          0.7592439181402681
+        ]
+      }
+    },
+    "violations": [],
+    "elbow_bend_deg": {
+      "left": 60.50401503973355,
+      "right": 46.288884757410734
+    }
+  },
+  "moving_humans": true,
+  "object_attachments": false,
+  "state_writes_after_reset": false,
+  "replay": "pending",
+  "independent_audit": "pending",
+  "human_visual_review": "pending"
+}

@@ -1,0 +1,27 @@
+{
+  "scope": "local palm alignment continuation",
+  "passed": true,
+  "checks": {
+    "position": true,
+    "orientation": true,
+    "no_unexpected_contact": true,
+    "double_support": true,
+    "com_margin": true,
+    "foot_slip": true,
+    "pelvis_tilt": true,
+    "exact_replay": true
+  },
+  "position_error_m": 0.0009543852487124621,
+  "orientation_error_deg": 0.18211994740048362,
+  "replay_errors": {
+    "qpos": 0.0,
+    "qvel": 0.0
+  },
+  "commands": 500,
+  "physics_steps": 5000,
+  "initial_time_s": 3,
+  "terminal_time_s": 8.000000000001005,
+  "unexpected_contacts": [],
+  "full_task_success": false,
+  "metadata_recovery": "Original terminal report serialization failed on numpy bool. This report reconstructs all substep audits through exact issued-command replay; no new controller trial."
+}

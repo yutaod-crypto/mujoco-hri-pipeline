@@ -40,6 +40,21 @@ def test_model_joint_names_are_not_hardcoded(tmp_path):
     assert all(name.startswith('different_robot_') for name in plan['joint_names'])
 
 
+@pytest.mark.parametrize('required_fraction,expected', [(.5, True), (2., False)])
+def test_lowering_request_checks_measured_motion(required_fraction, expected):
+    r = request(); r['intent'] = 'retreat'
+    r['start_joints_rad'], r['goal']['joints_rad'] = r['goal']['joints_rad'], r['start_joints_rad']
+    arm = ArmKinematics(mujoco.MjModel.from_xml_path(r['model']), r['arm'])
+    before = arm.forward(r['start_joints_rad'])[0]
+    after = arm.forward(r['goal']['joints_rad'])[0]
+    distance = np.linalg.norm(before-after); axis = (before-after)/distance
+    r['lowered_pose'] = dict(maximum_height_m=float(after@axis+.01),
+                            minimum_drop_m=float(required_fraction*distance), upward_axis=axis.tolist())
+    _, report = plan_arm(r, ROOT)
+    assert report['checks']['lowered_pose'] == expected
+    assert report['geometry_candidate_passed'] == expected
+
+
 def test_isolated_flip_does_not_move_shoulder_or_elbow():
     r = request(); r['intent'] = 'palm_flip'
     start = np.array(r['start_joints_rad']); start[4] = -.7
@@ -76,6 +91,23 @@ def test_obstacle_inside_hand_path_is_not_a_success(tmp_path):
     _, report = plan_arm(r, ROOT)
     assert report['contacts']
     assert not report['checks']['no_sampled_static_contacts']
+
+
+def test_full_hand_subtree_checks_an_unused_finger(tmp_path):
+    r = request()
+    xml = Path(r['model']).read_text().replace(
+        '<geom name="hand" type="sphere" size=".03"/>',
+        '<geom name="hand" type="sphere" size=".03"/>'
+        '<body name="unused_digit" pos=".15 0 0"><geom name="unused_tip" size=".02"/></body>')
+    path = tmp_path/'finger.xml'; path.write_text(xml); r['model'] = str(path)
+    model = mujoco.MjModel.from_xml_path(str(path)); arm = ArmKinematics(model, r['arm'])
+    arm.forward(np.array(r['start_joints_rad']))
+    point = arm.data.xpos[model.body('unused_digit').id]
+    path.write_text(xml.replace('pos="2 0 1"', 'pos="'+' '.join(map(str, point))+'"'))
+    r['collision_screen']['moving_subtrees'] = ['palm']
+    _, report = plan_arm(r, ROOT)
+    assert not report['geometry_candidate_passed']
+    assert any('unused_tip' in contact['geoms'] for contact in report['contacts'])
     assert not report['geometry_candidate_passed']
 
 

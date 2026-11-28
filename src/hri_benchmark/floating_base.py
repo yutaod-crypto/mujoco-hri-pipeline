@@ -11,6 +11,42 @@ import numpy as np
 from scipy.spatial.transform import Rotation
 
 
+def joint_friction_forces(model, data):
+    """Measured joint-friction loss only; exclude contact and limit constraints."""
+    forces = np.where(data.efc_type == int(mujoco.mjtConstraint.mjCNSTR_FRICTION_DOF),
+                      data.efc_force, 0.)
+    generalized = np.zeros(model.nv)
+    mujoco.mj_mulJacTVec(model, data, generalized, forces)
+    return generalized
+
+
+def measured_object_load(model, data, object_body, receiving_bodies):
+    """Return the measured object-contact wrench on selected robot bodies.
+
+    This is inverse-dynamics feedforward, not a force applied to the simulator.
+    Human, fixture, foot and self contacts cannot enter through this selector.
+    """
+    receiving_bodies = set(receiving_bodies)
+    result = np.zeros(model.nv)
+    if object_body in receiving_bodies:
+        raise ValueError('Payload and receiving bodies must be disjoint')
+    for i, contact in enumerate(data.contact):
+        pair = model.geom_bodyid[[contact.geom1, contact.geom2]]
+        if object_body not in pair:
+            continue
+        other = 1 if pair[0] == object_body else 0
+        body = int(pair[other])
+        if body not in receiving_bodies:
+            continue
+        wrench = np.zeros(6)
+        mujoco.mj_contactForce(model, data, i, wrench)
+        rotation = contact.frame.reshape(3, 3).T
+        sign = 1 if other == 1 else -1
+        mujoco.mj_applyFT(model, data, sign*rotation@wrench[:3],
+                          sign*rotation@wrench[3:], contact.pos, body, result)
+    return result
+
+
 def robot_bodies(model, root='pelvis'):
     root = model.body(root).id
     selected = []
@@ -77,8 +113,9 @@ class DoubleSupportController:
     joint actuator torques. Foot-contact acceleration constraints and COM feedback
     are local standing assumptions; loss of support must terminate the experiment.
     """
-    def __init__(self, model, data):
+    def __init__(self, model, data, *, compensate_joint_friction=False):
         self.m = model
+        self.compensate_joint_friction = bool(compensate_joint_friction)
         self.root = model.body('pelvis').id
         bodies = set(robot_bodies(model))
         if model.neq or np.any(model.body_mocapid[list(bodies)] >= 0):
@@ -135,18 +172,31 @@ class DoubleSupportController:
         fn(self.m, data, p, r, point, body)
         return np.vstack([p, r])[:, self.dofs]
 
-    def command(self, data, reference_qpos, reference_qvel=None, reference_qacc=None):
+    def command(self, data, reference_qpos, reference_qvel=None, reference_qacc=None,
+                *, actuator_efforts=None, measured_load=None):
         import quadprog
         if np.any(data.xfrc_applied) or np.any(data.qfrc_applied):
             raise ValueError('Applied support forces are not allowed')
         m, n = self.m, self.n
         self.reference.qpos[:] = reference_qpos
-        mujoco.mj_kinematics(m, self.reference); mujoco.mj_comPos(m, self.reference)
         v = data.qvel[self.dofs]
-        vref = np.zeros(n) if reference_qvel is None else np.asarray(reference_qvel)[self.dofs]
-        aref = np.zeros(n) if reference_qacc is None else np.asarray(reference_qacc)[self.dofs]
+        vref = np.zeros(n) if reference_qvel is None else np.asarray(reference_qvel)[self.dofs].copy()
+        aref = np.zeros(n) if reference_qacc is None else np.asarray(reference_qacc)[self.dofs].copy()
         if not np.isfinite(np.r_[reference_qpos, vref, aref]).all():
             raise ValueError('Finite position, velocity and acceleration references required')
+        if actuator_efforts:
+            # Effort-controlled joints have no prescribed trajectory acceleration.
+            # In particular, preparing a hand must not feed finger-target jumps
+            # into the COM task while a separate contact servo controls the fingers.
+            for aid in actuator_efforts:
+                indices = np.flatnonzero(self.aids == aid)
+                if len(indices) != 1:
+                    raise ValueError('Finite robot motor effort inside original limits required')
+                i = indices[0]
+                self.reference.qpos[self.qa[i]] = data.qpos[self.qa[i]]
+                vref[6+i] = 0.
+                aref[6+i] = 0.
+        mujoco.mj_kinematics(m, self.reference); mujoco.mj_comPos(m, self.reference)
         desired = np.zeros(n)
         desired[6:] = aref[6:]+90*(reference_qpos[self.qa]-data.qpos[self.qa])+19*(vref[6:]-v[6:])
         # A positive definite objective is required by quadprog.
@@ -173,7 +223,17 @@ class DoubleSupportController:
         Jc = np.vstack(Jc)
         mujoco.mj_fullM(m, self.mass, data.qM)
         M = self.mass[np.ix_(self.dofs, self.dofs)]
-        h = (data.qfrc_bias-data.qfrc_passive)[self.dofs]
+        friction = np.zeros(m.nv)
+        if self.compensate_joint_friction:
+            # Friction-loss constraints are separate from qfrc_passive. Use only
+            # those measured joint forces; never cancel foot or grasp contacts.
+            friction = joint_friction_forces(m, data)
+        h = (data.qfrc_bias-data.qfrc_passive-friction)[self.dofs]
+        if measured_load is not None:
+            measured_load = np.asarray(measured_load, float)
+            if measured_load.shape != (m.nv,) or not np.isfinite(measured_load).all():
+                raise ValueError('Finite full generalized measured load required')
+            h -= measured_load[self.dofs]
         equalities = [np.column_stack([M[:6], -Jc[:, :6].T])]
         equality_targets = [-h[:6]]
         for i, body in enumerate(self.feet):
@@ -183,10 +243,21 @@ class DoubleSupportController:
                            Rotation.from_matrix(self.foot_rotations[i]@data.xmat[body].reshape(3, 3).T).as_rotvec()]
             equalities.append(np.column_stack([J, np.zeros((6, 24))]))
             equality_targets.append(100*error-20*(J@v)-Jdot@v)
-        Aeq = np.vstack(equalities); beq = np.concatenate(equality_targets)
         # tau = M_actuated*qdd + h_actuated - Jc_actuated.T*f
         T = np.column_stack([M[6:], -Jc[:, 6:].T])
         effort = m.actuator_forcerange[self.aids]
+        if actuator_efforts:
+            # A contact-hand servo can supply bounded motor efforts. The floating
+            # dynamics include these efforts rather than assuming unloaded fingers.
+            for aid, value in actuator_efforts.items():
+                indices = np.flatnonzero(self.aids == aid)
+                if (len(indices) != 1 or not np.isfinite(value) or
+                        not effort[indices[0], 0] <= value <= effort[indices[0], 1]):
+                    raise ValueError('Finite robot motor effort inside original limits required')
+                i = indices[0]
+                equalities.append(T[i:i+1])
+                equality_targets.append(np.array([value-h[6+i]]))
+        Aeq = np.vstack(equalities); beq = np.concatenate(equality_targets)
         G = [T, -T]; bound = [effort[:, 1]-h[6:], h[6:]-effort[:, 0]]
         for i in range(8):
             C = np.zeros((6, size)); ix = n+3*i

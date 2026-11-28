@@ -7,8 +7,11 @@ import numpy as np
 import pytest
 from scipy.spatial.transform import Rotation
 
-from hri_benchmark.floating_base import floating_variant, DoubleSupportController, robot_bodies
+from hri_benchmark.floating_base import (floating_variant, DoubleSupportController,
+                                         robot_bodies, joint_friction_forces,
+                                         measured_object_load)
 from hri_benchmark.floating_reference import reanchor_suffix, bind_reference, require_reference
+from hri_benchmark.floating_reference import reference_rate_check
 from hri_benchmark.joint_roles import fit_pose_frame
 
 
@@ -27,6 +30,17 @@ def test_wrist_can_align_without_unnecessary_upper_arm_twist():
     assert np.array_equal(frozen[1:6],np.zeros(5))
     with pytest.raises(ValueError,match='weights'):
         fit_pose_frame(*args,active_indices=range(7),posture_weights=[-1]*7)
+
+
+def test_long_phase_does_not_hide_instant_motion_then_hold():
+    m=mujoco.MjModel.from_xml_string('<mujoco><worldbody><body><joint/><geom size=".1"/></body></worldbody></mujoco>')
+    t=np.linspace(0,1.5,151);q=np.full((len(t),m.nq),.3);q[0]=0
+    abrupt=reference_rate_check(m,t,q,{0:3.})
+    assert not abrupt['passed'] and abrupt['violations'][0]['peak_rate']==pytest.approx(30.)
+    q[:,0]=.3*(10*(t/1.5)**3-15*(t/1.5)**4+6*(t/1.5)**5)
+    assert reference_rate_check(m,t,q,{0:3.})['passed']
+    with pytest.raises(ValueError,match='positive limits'):
+        reference_rate_check(m,t,q,{m.nv:3.})
 
 
 @pytest.fixture
@@ -69,6 +83,57 @@ def test_variant_preserves_physical_properties_and_unactuated_root(floating_g1):
     with pytest.raises(ValueError,match='gravity compensation'):DoubleSupportController(m,d)
 
 
+def test_measured_joint_friction_does_not_include_contact_or_limits():
+    m=mujoco.MjModel.from_xml_string('''<mujoco><worldbody>
+      <geom type="plane" size="1 1 .1"/>
+      <body pos="0 0 .09"><joint type="slide" axis="0 0 1" frictionloss=".3"/>
+        <geom type="sphere" size=".1" mass="1"/>
+      </body></worldbody></mujoco>''')
+    d=mujoco.MjData(m);d.qvel[0]=-.1;mujoco.mj_forward(m,d)
+    assert d.ncon>0
+    selected=np.flatnonzero(d.efc_type==int(mujoco.mjtConstraint.mjCNSTR_FRICTION_DOF))
+    assert len(selected)==1
+    expected=np.array(d.efc_J).reshape(d.nefc,m.nv)[selected].T@d.efc_force[selected]
+    actual=joint_friction_forces(m,d)
+    assert np.allclose(actual,expected)
+    assert np.max(abs(actual))<=.3+1e-8
+    assert np.max(abs(d.qfrc_constraint-actual))>1.
+
+
+def test_selected_bounded_effort_participates_in_floating_dynamics(floating_g1):
+    _,m,d=floating_g1
+    c=DoubleSupportController(m,d,compensate_joint_friction=True)
+    aid=int(c.aids[-1]);command,evidence=c.command(d,d.qpos.copy(),actuator_efforts={aid:.1})
+    assert command[aid]==pytest.approx(.1,abs=1e-7)
+    assert evidence['dynamics_residual']<1e-8
+    acceleration=np.zeros(m.nv)
+    acceleration[m.jnt_dofadr[m.actuator_trnid[aid,0]]]=1e5
+    other,_=c.command(d,d.qpos.copy(),reference_qacc=acceleration,
+                      actuator_efforts={aid:.1})
+    assert np.allclose(command,other,atol=1e-8)
+    for invalid in ({-1:0.},{aid:float('nan')},{aid:1e10}):
+        with pytest.raises(ValueError,match='motor effort'):
+            c.command(d,d.qpos.copy(),actuator_efforts=invalid)
+
+
+def test_payload_load_has_correct_sign_excludes_floor_and_is_read_only():
+    m=mujoco.MjModel.from_xml_string('''<mujoco><worldbody>
+      <geom type="plane" size="1 1 .1"/>
+      <body name="robot" pos="0 0 .09"><freejoint/><geom size=".1" mass="1"/></body>
+      <body name="payload" pos="0 0 .28"><freejoint/><geom size=".1" mass=".1"/></body>
+      </worldbody></mujoco>''')
+    d=mujoco.MjData(m);mujoco.mj_forward(m,d)
+    before=d.qpos.copy();robot=m.body('robot').id;payload=m.body('payload').id
+    force=measured_object_load(m,d,payload,[robot])
+    assert force[2]<0 # The payload presses down on the robot, despite floor support.
+    assert np.array_equal(force[6:],np.zeros(6))
+    assert np.array_equal(d.qpos,before)
+    assert not np.any(d.qfrc_applied) and not np.any(d.xfrc_applied)
+    assert not np.any(measured_object_load(m,d,payload,[]))
+    with pytest.raises(ValueError,match='disjoint'):
+        measured_object_load(m,d,payload,[payload])
+
+
 def test_local_repair_keeps_goal_matches_measured_state_and_rejoins():
     m=mujoco.MjModel.from_xml_string('''<mujoco><worldbody><body><freejoint/>
         <geom size=".1"/><body><joint name="hinge"/><geom pos=".2 0 0" size=".1"/></body>
@@ -99,3 +164,15 @@ def test_reference_gate_rejects_stale_and_failed_proposals(tmp_path):
     with pytest.raises(ValueError,match='duration'):require_reference(tmp_path,proposal,3)
     (tmp_path/'scene.xml').write_text('modified')
     with pytest.raises(ValueError,match='stale'):require_reference(tmp_path,proposal,2)
+def test_measured_descending_velocity_produces_upward_braking_acceleration():
+    from hri_benchmark.floating_reference import reference_derivatives
+    m=mujoco.MjModel.from_xml_string('''<mujoco><worldbody><body>
+        <joint type="slide" axis="0 0 1"/><geom type="sphere" size=".02"/>
+        </body></worldbody></mujoco>''')
+    t=np.linspace(0,.2,21)
+    # Known upward acceleration while initially descending toward an obstacle.
+    q=(-.01*t+.1*t*t)[:,None]
+    v,a=reference_derivatives(m,t,q,[-.01],[.03])
+    np.testing.assert_allclose(v[:,0],-.01+.2*t,atol=1e-12)
+    np.testing.assert_allclose(a[:,0],.2,atol=1e-12)
+    assert a[0,0]>0
